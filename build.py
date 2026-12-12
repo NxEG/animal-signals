@@ -158,12 +158,12 @@ def results_block():
         return '<p class="lead">لا نتائج بعد.</p>'
     r = results["result"]
     rows = [
-        ("المجموعة", results["dataset"]),
+        ("المجموعة", "ESC-50 بترخيص CC BY-NC 3.0، صنفا الكلب والقطة"),
         ("المقام (عدد المقاطع)", f'{results["denominator_clips"]} مقطعاً: {results["dog_clips"]} كلب و{results["cat_clips"]} قطة'),
         ("عدد المصادر المستقلة", str(results["unique_source_ids"])),
-        ("التقسيم", results["split"]),
-        ("ما تنبأ به النموذج", results["predicted"]),
-        ("النموذج", results["model"]),
+        ("التقسيم", "خمس طيات مجمّعة حسب معرّف مصدر المقطع (src_file)؛ لا يظهر مصدر واحد في التدريب والاختبار معاً"),
+        ("ما تنبأ به النموذج", "صنف واحد فقط: كلب أو قطة"),
+        ("النموذج", "انحدار لوجستي على 15 ميزة طيفية محسوبة يدوياً"),
         ("الدقة", f'{r["accuracy"]:.2f}'),
         ("الدقة المتوازنة", f'{r["balanced_accuracy"]:.2f}'),
         ("F1 ماكرو", f'{r["macro_f1"]:.2f}'),
@@ -183,7 +183,7 @@ def results_block():
     out.append(f'<div class="barrow"><div class="barlabel"><b>نموذج صفري</b><span class="muted">علامات مخلوطة</span></div>'
                f'<div class="bartrack"><div class="barfill" style="width:{null:.1f}%;background:#8a6114"></div><span class="barpct">{null:.0f}%</span></div></div>')
     out.append('</div>')
-    out.append(f'<div class="note" style="margin-top:14px">{esc(results["limits"])}. المهمة هنا تمييز نوع من نوع، وهي مهمة سمعية سهلة نسبياً؛ نجاحها لا يقول شيئاً عن فهم إشارة داخل النوع الواحد.</div>')
+    out.append('<div class="note" style="margin-top:14px">الحد: هذا تمييز نوع من نوع فقط، ولا يقول شيئاً عن المعنى أو السياق أو النية داخل النوع الواحد. المهمة نفسها سمعية سهلة نسبياً، والرقم هنا يثبت أن المسار سليم لا أن النموذج «فهم» إشارة.</div>')
     return "\n".join(out)
 
 def evidence_table():

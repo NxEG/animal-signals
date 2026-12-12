@@ -316,12 +316,12 @@ a{color:#0b5c43;font-weight:600}
   <h2><span class="n">07</span>نتائج التحليل الآلي</h2>
   <p class="lead">أول رقم حقيقي في المشروع، بمقام وتقسيم مذكورين معه. الملفان الصوتيان في سجل الوسائط اختبار دخان فقط ولا يدخلان أي قياس.</p>
   <table class="tbl"><tbody>
-<tr><th style="width:230px">المجموعة</th><td class="claim">ESC-50 (CC BY-NC 3.0), categories dog and cat</td></tr>
+<tr><th style="width:230px">المجموعة</th><td class="claim">ESC-50 بترخيص CC BY-NC 3.0، صنفا الكلب والقطة</td></tr>
 <tr><th style="width:230px">المقام (عدد المقاطع)</th><td class="claim">80 مقطعاً: 40 كلب و40 قطة</td></tr>
 <tr><th style="width:230px">عدد المصادر المستقلة</th><td class="claim">65</td></tr>
-<tr><th style="width:230px">التقسيم</th><td class="claim">5 folds grouped by Freesound src_file id; no source appears in both train and test</td></tr>
-<tr><th style="width:230px">ما تنبأ به النموذج</th><td class="claim">binary species class only (dog vs cat)</td></tr>
-<tr><th style="width:230px">النموذج</th><td class="claim">logistic regression on 15 hand-built spectral features</td></tr>
+<tr><th style="width:230px">التقسيم</th><td class="claim">خمس طيات مجمّعة حسب معرّف مصدر المقطع (src_file)؛ لا يظهر مصدر واحد في التدريب والاختبار معاً</td></tr>
+<tr><th style="width:230px">ما تنبأ به النموذج</th><td class="claim">صنف واحد فقط: كلب أو قطة</td></tr>
+<tr><th style="width:230px">النموذج</th><td class="claim">انحدار لوجستي على 15 ميزة طيفية محسوبة يدوياً</td></tr>
 <tr><th style="width:230px">الدقة</th><td class="claim">0.85</td></tr>
 <tr><th style="width:230px">الدقة المتوازنة</th><td class="claim">0.85</td></tr>
 <tr><th style="width:230px">F1 ماكرو</th><td class="claim">0.85</td></tr>
@@ -333,7 +333,7 @@ a{color:#0b5c43;font-weight:600}
 <div class="barrow"><div class="barlabel"><b>النموذج</b><span class="muted">دقة متوازنة</span></div><div class="bartrack"><div class="barfill" style="width:85.0%"></div><span class="barpct">85%</span></div></div>
 <div class="barrow"><div class="barlabel"><b>نموذج صفري</b><span class="muted">علامات مخلوطة</span></div><div class="bartrack"><div class="barfill" style="width:48.1%;background:#8a6114"></div><span class="barpct">48%</span></div></div>
 </div>
-<div class="note" style="margin-top:14px">species-level discrimination only; says nothing about meaning, context or intent inside a species. المهمة هنا تمييز نوع من نوع، وهي مهمة سمعية سهلة نسبياً؛ نجاحها لا يقول شيئاً عن فهم إشارة داخل النوع الواحد.</div>
+<div class="note" style="margin-top:14px">الحد: هذا تمييز نوع من نوع فقط، ولا يقول شيئاً عن المعنى أو السياق أو النية داخل النوع الواحد. المهمة نفسها سمعية سهلة نسبياً، والرقم هنا يثبت أن المسار سليم لا أن النموذج «فهم» إشارة.</div>
 </section>
 
 
