@@ -39,6 +39,11 @@ n_lic = sum(1 for r in register if r["checked"].strip() == "نعم")
 def esc(s):
     return html.escape(str(s), quote=True)
 
+AR_DIGITS = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
+
+def ar(n):
+    return str(n).translate(AR_DIGITS)
+
 # ---------- mind map (HTML tree) ----------
 def mindmap():
     groups = {}
@@ -170,8 +175,8 @@ def log_timeline():
     return "\n".join(out)
 
 KPI = [
-    ("مهام مكتبية منجزة", f"{ms_done} / {ms_total}", "عدّاد مهام محددة، كل واحدة قابلة للتحقق"),
-    ("جولات تحقق مع حيوان", f"0 / {state['live']['total']}", "لم تُنفذ أي جولة، والصفر مقصود"),
+    ("مهام مكتبية منجزة", f"{ar(ms_done)} من {ar(ms_total)}", "عدّاد مهام محددة، كل واحدة قابلة للتحقق"),
+    ("جولات تحقق مع حيوان", f"٠ من {ar(state['live']['total'])}", "لم تُنفذ أي جولة، والصفر مقصود"),
     ("مصادر في السجل", str(len(sources)), f"{n_full} مقروء كاملاً · {n_part} جزئي · {n_title} عنوان فقط"),
     ("صفوف أدلة", str(len(evidence)), "كل صف بمصدر وحالة"),
     ("موارد مرشحة", str(len(register)), f"منها {n_lic} قرأت نص ترخيصها"),
