@@ -1,0 +1,238 @@
+{
+ "core5": {
+  "variant": "core5",
+  "source": "Smirnova et al. 2016 PLOS ONE, S1 Table (figshare 3915636, CC BY 4.0)",
+  "target": "call type (7 classes) - NOT behavioural context",
+  "n_calls": 194,
+  "n_individuals": 13,
+  "n_features": 5,
+  "features": [
+   "duration",
+   "fpeak",
+   "q25",
+   "q50",
+   "q75"
+  ],
+  "classes": [
+   "chirp",
+   "chirr",
+   "growl",
+   "hiss",
+   "howl",
+   "meow",
+   "purr"
+  ],
+  "support": {
+   "chirp": 6,
+   "chirr": 11,
+   "growl": 33,
+   "hiss": 43,
+   "howl": 19,
+   "meow": 60,
+   "purr": 22
+  },
+  "missing_cells_imputed": 31,
+  "rows_skipped": 0,
+  "folds": 5,
+  "grouped_by": "individual",
+  "seed": 20261213,
+  "balanced_accuracy": 0.4467,
+  "macro_f1": 0.4146,
+  "null_majority_balanced_accuracy": 0.1429,
+  "null_permutation_mean": 0.1368,
+  "null_permutation_sd": 0.017,
+  "null_permutations": 200,
+  "confusion": {
+   "chirp": {
+    "chirp": 0,
+    "chirr": 0,
+    "growl": 0,
+    "hiss": 0,
+    "howl": 0,
+    "meow": 6,
+    "purr": 0
+   },
+   "chirr": {
+    "chirp": 0,
+    "chirr": 0,
+    "growl": 0,
+    "hiss": 6,
+    "howl": 1,
+    "meow": 4,
+    "purr": 0
+   },
+   "growl": {
+    "chirp": 0,
+    "chirr": 0,
+    "growl": 22,
+    "hiss": 3,
+    "howl": 5,
+    "meow": 0,
+    "purr": 3
+   },
+   "hiss": {
+    "chirp": 0,
+    "chirr": 1,
+    "growl": 0,
+    "hiss": 35,
+    "howl": 0,
+    "meow": 1,
+    "purr": 6
+   },
+   "howl": {
+    "chirp": 0,
+    "chirr": 1,
+    "growl": 13,
+    "hiss": 2,
+    "howl": 1,
+    "meow": 0,
+    "purr": 2
+   },
+   "meow": {
+    "chirp": 0,
+    "chirr": 0,
+    "growl": 0,
+    "hiss": 8,
+    "howl": 0,
+    "meow": 52,
+    "purr": 0
+   },
+   "purr": {
+    "chirp": 0,
+    "chirr": 0,
+    "growl": 0,
+    "hiss": 6,
+    "howl": 0,
+    "meow": 0,
+    "purr": 16
+   }
+  },
+  "caveats": [
+   "الميزات قياسات أخذتها الورقة نفسها، لا معالجة صوتية مستقلة.",
+   "نوع النداء ليس سياقاً سلوكياً؛ هذا لا يغلق مهمة نموذج السياق.",
+   "الطيات مجمّعة حسب الفرد، فلا يظهر الفرد في التدريب والاختبار معاً.",
+   "7 أصناف و194 نداءً؛ chirp فيه 6 نداءات فقط."
+  ]
+ },
+ "full10": {
+  "variant": "full10",
+  "source": "Smirnova et al. 2016 PLOS ONE, S1 Table (figshare 3915636, CC BY 4.0)",
+  "target": "call type (7 classes) - NOT behavioural context",
+  "n_calls": 194,
+  "n_individuals": 13,
+  "n_features": 10,
+  "features": [
+   "duration",
+   "fpeak",
+   "q25",
+   "q50",
+   "q75",
+   "f0beg",
+   "f0end",
+   "f0max",
+   "f0min",
+   "pulse_rate"
+  ],
+  "classes": [
+   "chirp",
+   "chirr",
+   "growl",
+   "hiss",
+   "howl",
+   "meow",
+   "purr"
+  ],
+  "support": {
+   "chirp": 6,
+   "chirr": 11,
+   "growl": 33,
+   "hiss": 43,
+   "howl": 19,
+   "meow": 60,
+   "purr": 22
+  },
+  "missing_cells_imputed": 463,
+  "rows_skipped": 0,
+  "folds": 5,
+  "grouped_by": "individual",
+  "seed": 20261213,
+  "balanced_accuracy": 0.8207,
+  "macro_f1": 0.8395,
+  "null_majority_balanced_accuracy": 0.1429,
+  "null_permutation_mean": 0.1386,
+  "null_permutation_sd": 0.0215,
+  "null_permutations": 200,
+  "confusion": {
+   "chirp": {
+    "chirp": 4,
+    "chirr": 0,
+    "growl": 0,
+    "hiss": 0,
+    "howl": 0,
+    "meow": 2,
+    "purr": 0
+   },
+   "chirr": {
+    "chirp": 0,
+    "chirr": 6,
+    "growl": 0,
+    "hiss": 0,
+    "howl": 1,
+    "meow": 1,
+    "purr": 3
+   },
+   "growl": {
+    "chirp": 0,
+    "chirr": 0,
+    "growl": 30,
+    "hiss": 0,
+    "howl": 3,
+    "meow": 0,
+    "purr": 0
+   },
+   "hiss": {
+    "chirp": 0,
+    "chirr": 0,
+    "growl": 0,
+    "hiss": 41,
+    "howl": 0,
+    "meow": 2,
+    "purr": 0
+   },
+   "howl": {
+    "chirp": 0,
+    "chirr": 0,
+    "growl": 0,
+    "hiss": 2,
+    "howl": 17,
+    "meow": 0,
+    "purr": 0
+   },
+   "meow": {
+    "chirp": 1,
+    "chirr": 0,
+    "growl": 0,
+    "hiss": 7,
+    "howl": 0,
+    "meow": 52,
+    "purr": 0
+   },
+   "purr": {
+    "chirp": 0,
+    "chirr": 0,
+    "growl": 0,
+    "hiss": 2,
+    "howl": 0,
+    "meow": 0,
+    "purr": 20
+   }
+  },
+  "caveats": [
+   "الميزات قياسات أخذتها الورقة نفسها، لا معالجة صوتية مستقلة.",
+   "نوع النداء ليس سياقاً سلوكياً؛ هذا لا يغلق مهمة نموذج السياق.",
+   "الطيات مجمّعة حسب الفرد، فلا يظهر الفرد في التدريب والاختبار معاً.",
+   "7 أصناف و194 نداءً؛ chirp فيه 6 نداءات فقط."
+  ]
+ },
+ "_note": "كل نتيجة لمجموعة ميزات مختلفة؛ core5 هي المعتمدة لأن تعويض القيم الناقص فيها 3%، وfull10 فيها pulse_rate ناقص في 128 من 194 نداءً."
+}
