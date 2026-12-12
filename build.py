@@ -137,7 +137,7 @@ def media_cards():
         if m["file"].lower().endswith(".svg"):
             out.append(f'<img class="mmedia" src="{esc(m["file"])}" alt="{esc(m["signal"])}">')
         elif m["embed"].strip() == "نعم" and m["file"]:
-            out.append(f'<audio class="mmedia" controls preload="none" src="{esc(m["file"])}"></audio>')
+            out.append(f'<audio class="mmedia" controls preload="metadata" src="{esc(m["file"])}"></audio>')
         else:
             out.append('<div class="mlink">لا يوجد ملف منسوخ في المستودع — الأصل على كومنز بالرابط أدناه</div>')
         out.append(f'<div class="mrow"><b>السياق:</b> {esc(m["context"])}</div>')
