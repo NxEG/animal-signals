@@ -399,7 +399,7 @@ a{color:#0b5c43;font-weight:600}
 <div class="mrow"><b>السياق:</b> تسجيل منشور مع دراسة محكمة عن أصوات نمر سومطرة في الأسر؛ الورقة تصنف النداءات إلى moan وarf وmrr</div>
 <div class="mrow"><b>التوقيت:</b> 2018</div>
 <div class="mrow"><b>التفسير:</b> نداء نمر حقيقي بلا استدعاء ولا اقتراب؛ لا أنسبه إلى نوع نداء محدد لأن الملفات الإضافية لا تحمل مفتاحاً يربط كل ملف بنوعه</div>
-<div class="mrow"><b>الثقة:</b> متوسط: صوت موثق وترخيص واضح، ونوع النداء غير منسوب | قياس: 2.81 ثانية، طاقة منخفضة (RMS 0.0015) أي تسجيل خافت</div>
+<div class="mrow"><b>الثقة:</b> متوسط: صوت موثق وترخيص واضح، ونوع النداء غير منسوب | قياس: 2.81 ثانية، مستوى إشارة منخفض (RMS 0.0015) أي تسجيل خافت</div>
 <div class="mrow small"><b>الترخيص:</b> CC BY 4.0 · <b>النسب:</b> بيانات إضافية لدراسة في Bioacoustics (Taylor &amp; Francis)، ملف sm1556</div>
 <div class="mrow small"><a href="https://figshare.com/articles/dataset/Quantitative_analysis_of_vocalizations_of_captive_Sumatran_tigers_i_Panthera_tigris_sumatrae_i_/4738078" target="_blank" rel="noopener">المصدر الأصلي</a></div>
 </div>
@@ -409,7 +409,7 @@ a{color:#0b5c43;font-weight:600}
 <div class="mrow"><b>السياق:</b> السياق نفسه: تسجيل منشور لنمر سومطرة، مدة 5.18 ثانية</div>
 <div class="mrow"><b>التوقيت:</b> 2018</div>
 <div class="mrow"><b>التفسير:</b> مثال ثانٍ من المجموعة نفسها يبين تنوعاً في المدة والبنية داخل النوع</div>
-<div class="mrow"><b>الثقة:</b> متوسط: صوت موثق ونوع النداء غير منسوب | قياس: 5.18 ثانية، طاقة أعلى (RMS 0.0089)</div>
+<div class="mrow"><b>الثقة:</b> متوسط: صوت موثق ونوع النداء غير منسوب | قياس: 5.18 ثانية، مستوى إشارة أعلى (RMS 0.0089)</div>
 <div class="mrow small"><b>الترخيص:</b> CC BY 4.0 · <b>النسب:</b> بيانات إضافية لدراسة في Bioacoustics (Taylor &amp; Francis)، ملف sm1553</div>
 <div class="mrow small"><a href="https://figshare.com/articles/dataset/Quantitative_analysis_of_vocalizations_of_captive_Sumatran_tigers_i_Panthera_tigris_sumatrae_i_/4738078" target="_blank" rel="noopener">المصدر الأصلي</a></div>
 </div>
@@ -444,7 +444,7 @@ a{color:#0b5c43;font-weight:600}
 </div>
 <div class="note" style="margin-top:14px">الحد: هذا تمييز نوع من نوع فقط، ولا يقول شيئاً عن المعنى أو السياق أو النية داخل النوع الواحد. المهمة نفسها سمعية سهلة نسبياً، والرقم هنا يثبت أن المسار سليم لا أن النموذج «فهم» إشارة.</div>
   <h2 style="margin-top:26px;font-size:19px">قياس وصفي لكل مقطع في سجل الوسائط</h2>
-  <p class="lead">مدة، طاقة، مركز طيف، تردد ذروة، وتردد أساسي تقديري، محسوبة من الملفات نفسها.</p>
+  <p class="lead">مدة، مستوى إشارة (RMS)، مركز طيف، تردد ذروة، ودورية تشخيصية، محسوبة من الملفات نفسها.</p>
   <table class="tbl"><thead><tr><th>الملف</th><th>المدة</th><th>مستوى الإشارة (RMS)</th><th>مركز الطيف</th><th>تردد الذروة</th><th>دورية (تشخيص)</th></tr></thead><tbody>
 <tr><td class="mono">Lionroar.wav</td><td>42.61 ث</td><td><span dir="ltr" class="ltrnum">0.0346</span></td><td>996 هرتز</td><td>15.6 هرتز</td><td><span dir="ltr" class="ltrnum">0.93</span></td></tr>
 <tr><td class="mono">Meow_of_a_Siamese_cat_-_freemaster2.wav</td><td>1.52 ث</td><td><span dir="ltr" class="ltrnum">0.1720</span></td><td>2674 هرتز</td><td>753.7 هرتز</td><td><span dir="ltr" class="ltrnum">0.23</span></td></tr>
@@ -508,6 +508,7 @@ a{color:#0b5c43;font-weight:600}
   <h2><span class="n">10</span>سجل التشغيل</h2>
   <p class="lead">الذاكرة التراكمية للمشروع: ماذا تغيّر في كل دورة.</p>
   <ol class="log">
+<li><div class="logt mono">2026-12-13 00:22</div><div class="logtitle">تنظيف مصطلحات متبقية: «طاقة» صارت «مستوى إشارة» في كل موضع يصف RMS</div><div class="logbody">سطر الشرح فوق جدول القياس كان لا يزال يذكر «طاقة» و«تردد أساسي تقديري»، وبطاقتا نداءي النمر كانتا تقولان «طاقة منخفضة/أعلى (RMS)». صُحّح ذلك إلى «مستوى إشارة»، وحُذف ذكر التردد الأساسي من سطر الشرح لأنه لم يعد عموداً في الجدول. لا تغيير في أي رقم.</div></li>
 <li><div class="logt mono">2026-12-13 00:17</div><div class="logtitle">تصحيح: هدف الأدلة 24 من 25، وحذف التردد الأساسي غير الموثوق</div><div class="logbody">أُعيد فتح هدف 25 صف أدلة لأنه لم يتحقق (24). وفي جدول القياس الوصفي: سُمّي RMS «مستوى الإشارة»، وحُذف عمود التردد الأساسي التقديري بعد أن فشل التشخيص في التمييز بين نغمة وضجيج (الضابط الضجيجي 0.97 مقابل 0.93 لزئير الأسد)، وبقي التشخيص ظاهراً كعمود مع شرح سبب الحذف.</div></li>
 <li><div class="logt mono">2026-12-13 00:13</div><div class="logtitle">24 صف أدلة وجدول قياس وصفي لكل مقاطع الوسائط</div><div class="logbody">أُضيفت أربعة صفوف وصفية من جدول أنواع نداء النمر، ووصل جدول الأدلة إلى 24 صفاً. وأُضيف جدول قياس وصفي لكل ملف صوتي في سجل الوسائط (مدة، طاقة، مركز طيف، تردد ذروة، تردد أساسي تقديري) مع تنبيه أن الملفات غير مطبَّعة ولا تصلح للمقارنة كدليل.</div></li>
 <li><div class="logt mono">2026-12-12 23:45</div><div class="logtitle">صوت نمر سومطرة بمصدر مفتوح، وفصل التقارير عن نسبة البحث</div><div class="logbody">نُزّلت بيانات إضافية لنمر سومطرة من figshare بترخيص CC BY 4.0 (خمسة ملفات صوتية + جدول أنواع النداء)، وأُضيف ملفان إلى سجل الوسائط كدليل رصد سلبي بلا أي استدعاء. أُزيل بند تسليم التقرير من عدّاد مهام البحث، وأصبح عدد التقارير المسلّمة حقلاً منفصلاً.</div></li>
