@@ -124,7 +124,7 @@ def history():
     return "\n".join(out)
 
 def evidence_table():
-    out = ['<table class="tbl"><thead><tr><th>#</th><th>النوع</th><th>القناة</th><th>الإشارة</th><th>الادعاء</th><th>الحالة</th><th>المصدر</th></tr></thead><tbody>']
+    out = ['<div class="tablewrap"><table class="tbl"><thead><tr><th>#</th><th>النوع</th><th>القناة</th><th>الإشارة</th><th>الادعاء</th><th>الحالة</th><th>المصدر</th></tr></thead><tbody>']
     for e in evidence:
         out.append(
             f'<tr><td class="mono">{esc(e["id"])}</td><td>{esc(e["species"])}</td><td>{esc(e["modality"])}</td>'
@@ -132,11 +132,11 @@ def evidence_table():
             f'<td><span class="chip" style="background:{color(e["status"])}">{esc(e["status"])}</span></td>'
             f'<td class="mono">{esc(e["source_ids"]).replace(" ", " · ")}</td></tr>'
         )
-    out.append('</tbody></table>')
+    out.append('</tbody></table></div>')
     return "\n".join(out)
 
 def register_table():
-    out = ['<table class="tbl"><thead><tr><th>#</th><th>المورد</th><th>النوع</th><th>نطاق الترخيص</th><th>الترخيص المقروء</th><th>الاستخدام المخطط</th><th>قرأت الترخيص</th></tr></thead><tbody>']
+    out = ['<div class="tablewrap"><table class="tbl"><thead><tr><th>#</th><th>المورد</th><th>النوع</th><th>نطاق الترخيص</th><th>الترخيص المقروء</th><th>الاستخدام المخطط</th><th>قرأت الترخيص</th></tr></thead><tbody>']
     for r in register:
         mark = "✓" if r["checked"].strip() == "نعم" else "—"
         out.append(
@@ -144,11 +144,11 @@ def register_table():
             f'<td class="mono">{esc(r["scope"])}</td><td class="claim">{esc(r["license"])}</td>'
             f'<td class="claim">{esc(r["use"])}</td><td class="mono">{mark}</td></tr>'
         )
-    out.append('</tbody></table>')
+    out.append('</tbody></table></div>')
     return "\n".join(out)
 
 def sources_table():
-    out = ['<table class="tbl"><thead><tr><th>#</th><th>المصدر</th><th>الدورية والسنة</th><th>النوع</th><th>ما قرأته</th><th>الرابط</th></tr></thead><tbody>']
+    out = ['<div class="tablewrap"><table class="tbl"><thead><tr><th>#</th><th>المصدر</th><th>الدورية والسنة</th><th>النوع</th><th>ما قرأته</th><th>الرابط</th></tr></thead><tbody>']
     for s in sources:
         label = {"نعم": "النص كاملاً", "جزئي": "جزءاً منه", "لا": "العنوان فقط"}.get(s["verified"].strip(), s["verified"])
         out.append(
@@ -157,7 +157,7 @@ def sources_table():
             f'<td>{esc(label)}</td>'
             f'<td><a href="{esc(s["url"])}" target="_blank" rel="noopener">فتح</a></td></tr>'
         )
-    out.append('</tbody></table>')
+    out.append('</tbody></table></div>')
     return "\n".join(out)
 
 def log_timeline():
@@ -243,6 +243,8 @@ h2 .n{{color:var(--gold);font-family:'IBM Plex Mono',monospace;font-size:15px;ma
 .axis{{font-size:12.5px;fill:#4a5a52;font-family:'IBM Plex Mono',monospace}}
 .line{{stroke:#0f6b4f;stroke-width:2.6;fill:none}}
 .dot{{fill:#8a6114;stroke:#fffdf8;stroke-width:2}}
+.tablewrap{{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px}}
+.tablewrap table.tbl{{min-width:760px}}
 table.tbl{{width:100%;border-collapse:collapse;font-size:14px}}
 table.tbl th{{text-align:right;font-size:12.5px;color:#3b4d45;border-bottom:2px solid var(--line);padding:9px 6px;white-space:nowrap;font-weight:700}}
 table.tbl td{{border-bottom:1px solid #ebe4d4;padding:11px 6px;vertical-align:top}}

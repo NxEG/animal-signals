@@ -59,6 +59,8 @@ h2 .n{color:var(--gold);font-family:'IBM Plex Mono',monospace;font-size:15px;mar
 .axis{font-size:12.5px;fill:#4a5a52;font-family:'IBM Plex Mono',monospace}
 .line{stroke:#0f6b4f;stroke-width:2.6;fill:none}
 .dot{fill:#8a6114;stroke:#fffdf8;stroke-width:2}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px}
+.tablewrap table.tbl{min-width:760px}
 table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 table.tbl th{text-align:right;font-size:12.5px;color:#3b4d45;border-bottom:2px solid var(--line);padding:9px 6px;white-space:nowrap;font-weight:700}
 table.tbl td{border-bottom:1px solid #ebe4d4;padding:11px 6px;vertical-align:top}
@@ -233,7 +235,7 @@ a{color:#0b5c43;font-weight:600}
 <section>
   <h2><span class="n">05</span>جدول الأدلة</h2>
   <p class="lead">الادعاء وحالته ومصدره. عمود «ما قرأته» في جدول المصادر يقول بالضبط: النص كاملاً، أو جزءاً منه، أو العنوان فقط.</p>
-  <table class="tbl"><thead><tr><th>#</th><th>النوع</th><th>القناة</th><th>الإشارة</th><th>الادعاء</th><th>الحالة</th><th>المصدر</th></tr></thead><tbody>
+  <div class="tablewrap"><table class="tbl"><thead><tr><th>#</th><th>النوع</th><th>القناة</th><th>الإشارة</th><th>الادعاء</th><th>الحالة</th><th>المصدر</th></tr></thead><tbody>
 <tr><td class="mono">E01</td><td>كلاب</td><td>بصري</td><td><b>الإشارة بالإصبع والنظر</b></td><td class="claim">الكلب يتابع إشارات الإنسان البصرية (الإصبع والنظر) ويستخدمها لتحديد هدف أو مكان، وهذا من أقوى ما ثبت في تواصل الكلب مع الإنسان</td><td><span class="chip" style="background:#0f6b4f">مُثبت</span></td><td class="mono">S02</td></tr>
 <tr><td class="mono">E02</td><td>كلاب</td><td>صوتي</td><td><b>الكلمات المفهومة</b></td><td class="claim">متوسط كلب البيت يفهم عدداً محدوداً من أوامر الحركة؛ التقارير الشعبية تتكلم عن 30 إلى 150 كلمة بينما التجارب المحكمة تعطي أرقاماً أقل بكثير، والاستثناءات (ريكو 200 اسم ولعبة وتشيسر أكثر من 1000) حالات نادرة</td><td><span class="chip" style="background:#1f7a58">مُثبت بحدود</span></td><td class="mono">S02</td></tr>
 <tr><td class="mono">E03</td><td>كلاب</td><td>صوتي</td><td><b>الكلام الموجّه للكلب</b></td><td class="claim">الإنسان يبطئ كلامه ويقصّر جمله حين يكلم كلبه؛ معدل إنتاج الكلب 2 ± 1.1 حدث/ثانية مقابل 4 ± 1.9 مقطع/ثانية لكلام البشر، والكلام الموجّه للكلب يقع بينهما عند 3 ± 1.6 هرتز، وفهم الكلب يعتمد على تتبع إيقاع أبطأ (دلتا) من الإنسان (ثيتا)</td><td><span class="chip" style="background:#0f6b4f">مُثبت</span></td><td class="mono">S05</td></tr>
@@ -248,13 +250,13 @@ a{color:#0b5c43;font-weight:600}
 <tr><td class="mono">E12</td><td>سباع</td><td>صوتي</td><td><b>مخزون النداءات</b></td><td class="claim">مراجعة منهجية وجدت 51 دراسة فقط تغطي 40 نوعاً غير مستأنس، و32 نوعاً بلا أي دراسة صوتية خاصة به؛ المخزون الأساسي مشترك بين الأنواع مع تنويعات، وأكثر ما دُرس هو الأسد والفهد</td><td><span class="chip" style="background:#0f6b4f">مُثبت</span></td><td class="mono">S01</td></tr>
 <tr><td class="mono">E13</td><td>سباع</td><td>صوتي</td><td><b>الزفير الاجتماعي (chuff/prusten)</b></td><td class="claim">يوصف في النمور كإشارة تحية اجتماعية، لكن الأدلة المنشورة وصفية وقليلة ولا تكفي لبناء بروتوكول إرسال ورد عليها</td><td><span class="chip" style="background:#9c352a">غير مُثبت</span></td><td class="mono">S01</td></tr>
 <tr><td class="mono">E14</td><td>سباع</td><td>ثنائي الاتجاه</td><td><b>حوار ثنائي الاتجاه مع سبر</b></td><td class="claim">لا يوجد دليل منشور على تبادل إشارات ثنائي الاتجاه مع سباع برية، والتفاعل المباشر محظور قانونياً وأخلاقياً في معظم الولايات القضائية</td><td><span class="chip" style="background:#9c352a">غير مُثبت</span></td><td class="mono">S01</td></tr>
-</tbody></table>
+</tbody></table></div>
 </section>
 
 <section>
   <h2><span class="n">06</span>الموارد المرشحة</h2>
   <p class="lead">10 مورداً مرشحاً، منها 8 قرأت نص ترخيصها. عمود «نطاق الترخيص» يفصل بين ترخيص الكود وترخيص الصوت: ترخيص مفتوح على مكتبة برمجية لا يجعل التسجيلات الصوتية حرة.</p>
-  <table class="tbl"><thead><tr><th>#</th><th>المورد</th><th>النوع</th><th>نطاق الترخيص</th><th>الترخيص المقروء</th><th>الاستخدام المخطط</th><th>قرأت الترخيص</th></tr></thead><tbody>
+  <div class="tablewrap"><table class="tbl"><thead><tr><th>#</th><th>المورد</th><th>النوع</th><th>نطاق الترخيص</th><th>الترخيص المقروء</th><th>الاستخدام المخطط</th><th>قرأت الترخيص</th></tr></thead><tbody>
 <tr><td class="mono">R01</td><td><b>AudioSet</b></td><td>بيانات صوتية موسومة</td><td class="mono">بيانات صوتية</td><td class="claim">CC BY 4.0 للمجموعة و CC BY-SA 4.0 للتصنيف</td><td class="claim">تمثيلات ومقاطع مرشحة للتصنيف</td><td class="mono">✓</td></tr>
 <tr><td class="mono">R02</td><td><b>ESC-50</b></td><td>2000 مقطع بيئي 5 ثوان</td><td class="mono">بيانات صوتية</td><td class="claim">CC BY-NC 3.0 للمجموعة وتراخيص فردية CC0 و CC-BY للمقاطع</td><td class="claim">خط أساس للتصنيف غير تجاري</td><td class="mono">✓</td></tr>
 <tr><td class="mono">R03</td><td><b>BEANS</b></td><td>معيار تقييم أصوات الحيوان</td><td class="mono">كود فقط</td><td class="claim">كود MIT</td><td class="claim">تقييم منصف للنماذج</td><td class="mono">✓</td></tr>
@@ -265,13 +267,13 @@ a{color:#0b5c43;font-weight:600}
 <tr><td class="mono">R08</td><td><b>DASA</b></td><td>أرشيف أصوات الحيوان الرقمي</td><td class="mono">بيانات صوتية</td><td class="claim">ترخيص لكل مجموعة وقد يوجد حجب مؤقت</td><td class="claim">مصدر محتمل للأسود</td><td class="mono">✓</td></tr>
 <tr><td class="mono">R09</td><td><b>Meowsic corpus</b></td><td>مدونة مواء قطط</td><td class="mono">بيانات صوتية</td><td class="claim">بحسب اتفاق بحثي</td><td class="claim">تحليل لحن المواء</td><td class="mono">—</td></tr>
 <tr><td class="mono">R10</td><td><b>Wikimedia Commons</b></td><td>تسجيلات حرة</td><td class="mono">بيانات صوتية</td><td class="claim">ترخيص لكل ملف CC0 أو CC BY</td><td class="claim">مجموعة صغيرة قابلة لإعادة الإنتاج</td><td class="mono">—</td></tr>
-</tbody></table>
+</tbody></table></div>
 </section>
 
 <section>
   <h2><span class="n">07</span>المصادر</h2>
   <p class="lead">16 مصدراً: 13 قرأت نصها كاملاً، 1 جزءاً منها، 2 وقفت عند عنوانها فقط. ما لم يُفتح لا يُدرج كدليل.</p>
-  <table class="tbl"><thead><tr><th>#</th><th>المصدر</th><th>الدورية والسنة</th><th>النوع</th><th>ما قرأته</th><th>الرابط</th></tr></thead><tbody>
+  <div class="tablewrap"><table class="tbl"><thead><tr><th>#</th><th>المصدر</th><th>الدورية والسنة</th><th>النوع</th><th>ما قرأته</th><th>الرابط</th></tr></thead><tbody>
 <tr><td class="mono">S01</td><td><b>Felidae review 2026</b><div class="sub">Form and function of acoustic communication in the Felidae - a systematic review and conservation outlook</div></td><td>Bioacoustics 35(3):341-378 · 2026</td><td>مراجعة منهجية</td><td>النص كاملاً</td><td><a href="https://www.tandfonline.com/doi/full/10.1080/09524622.2026.2648721" target="_blank" rel="noopener">فتح</a></td></tr>
 <tr><td class="mono">S02</td><td><b>Dogs understand 2025</b><div class="sub">Do dogs understand? Contrasting anecdotal reports neuroimaging and behavioural evidence on language comprehension</div></td><td>Biologia Futura 76:249-257 · 2025</td><td>مراجعة</td><td>النص كاملاً</td><td><a href="https://doi.org/10.1007/s42977-025-00275-1" target="_blank" rel="noopener">فتح</a></td></tr>
 <tr><td class="mono">S03</td><td><b>Soundboard two-button 2024</b><div class="sub">Soundboard-trained dogs produce non-accidental non-random and non-imitative two-button combinations</div></td><td>Scientific Reports · 2024</td><td>تجريبي</td><td>النص كاملاً</td><td><a href="https://www.nature.com/articles/s41598-024-79517-6" target="_blank" rel="noopener">فتح</a></td></tr>
@@ -288,7 +290,7 @@ a{color:#0b5c43;font-weight:600}
 <tr><td class="mono">S14</td><td><b>Big Cat Public Safety Act</b><div class="sub">50 CFR Part 14 Subpart K - Captive Wildlife Safety Act as amended by the Big Cat Public Safety Act</div></td><td>eCFR · 2022</td><td>قانون</td><td>النص كاملاً</td><td><a href="https://www.ecfr.gov/current/title-50/chapter-I/subchapter-B/part-14/subpart-K" target="_blank" rel="noopener">فتح</a></td></tr>
 <tr><td class="mono">S15</td><td><b>DASA policy</b><div class="sub">Digital Animal Sound Archive Data Policy v1.1</div></td><td>DASA · 2025</td><td>سياسة بيانات</td><td>النص كاملاً</td><td><a href="https://dasa.naturalsciences.be/content/dasa_datapolicy.pdf" target="_blank" rel="noopener">فتح</a></td></tr>
 <tr><td class="mono">S16</td><td><b>Macaulay terms</b><div class="sub">Request and download media from the Macaulay Library</div></td><td>Cornell Lab help center · 2025</td><td>سياسة بيانات</td><td>النص كاملاً</td><td><a href="https://support.ebird.org/en/support/solutions/articles/48001064551-using-and-requesting-media" target="_blank" rel="noopener">فتح</a></td></tr>
-</tbody></table>
+</tbody></table></div>
 </section>
 
 <section>
