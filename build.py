@@ -210,6 +210,8 @@ def docs_block():
         ("docs/05-ethics-limits.md", "الأخلاق والقانون والحدود"),
         ("docs/07-ml-log.md", "سجل التحليل الآلي ونتائجه"),
         ("docs/09-contested-claims.md", "الادعاءات المتنازع عليها"),
+        ("docs/10-coding-sheet.md", "ورقة الترميز السلوكي"),
+        ("docs/11-preregistration.md", "التسجيل المسبق وحساب حجم العينة"),
         ("media/CREDITS.md", "نسب كل ملف وسائط"),
     ]
     out = ['<ul class="doclist">']
