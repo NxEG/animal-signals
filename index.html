@@ -97,14 +97,14 @@ a{color:#0b5c43;font-weight:600}
   <h1>مختبر إشارات الحيوان</h1>
   <p class="hero-sub">مشروع بحثي تراكمي لفهم إشارات الكلاب والقطط والسباع وبناء طريقة تواصل قابلة للاختبار</p>
   <div class="meta">
-    <span>آخر تحديث: 2026-12-12 18:35</span>
+    <span>آخر تحديث: 2026-12-12 19:16</span>
     <span>الدورة: 1</span>
     <span>تجارب حية: صفر</span>
     <span><a href="https://github.com/NxEG/animal-signals" style="color:#f0d9a8">المستودع على GitHub</a></span>
   </div>
 </header>
 
-<div class="kpis"><div class="kpi"><div class="kval">٨ من ٢٠</div><div class="klab">مهام مكتبية منجزة</div><div class="ksub">عدّاد مهام محددة، كل واحدة قابلة للتحقق</div></div>
+<div class="kpis"><div class="kpi"><div class="kval">١٠ من ٢٠</div><div class="klab">مهام مكتبية منجزة</div><div class="ksub">عدّاد مهام محددة، كل واحدة قابلة للتحقق</div></div>
 <div class="kpi"><div class="kval">٠ من ٢</div><div class="klab">جولات تحقق مع حيوان</div><div class="ksub">لم تُنفذ أي جولة، والصفر مقصود</div></div>
 <div class="kpi"><div class="kval">16</div><div class="klab">مصادر في السجل</div><div class="ksub">13 مقروء كاملاً · 1 جزئي · 2 عنوان فقط</div></div>
 <div class="kpi"><div class="kval">14</div><div class="klab">صفوف أدلة</div><div class="ksub">كل صف بمصدر وحالة</div></div>
@@ -177,11 +177,11 @@ a{color:#0b5c43;font-weight:600}
 <li class="todo"><span class="msmark">○</span>تنزيل مجموعتين والتحقق من محتواهما</li>
 </ul></div>
 <div class="msgroup">
-<div class="msghead">التحليل الآلي <span class="mscount">1/4</span></div>
+<div class="msghead">التحليل الآلي <span class="mscount">3/4</span></div>
 <ul>
 <li class="done"><span class="msmark">✓</span>خطة تحليل مكتوبة</li>
-<li class="todo"><span class="msmark">○</span>سكربت ميزات قابل لإعادة التشغيل</li>
-<li class="todo"><span class="msmark">○</span>نموذج خط أساس بأرقام منشورة</li>
+<li class="done"><span class="msmark">✓</span>سكربت ميزات قابل لإعادة التشغيل</li>
+<li class="done"><span class="msmark">✓</span>نموذج خط أساس بأرقام منشورة</li>
 <li class="todo"><span class="msmark">○</span>نموذج سياق مع تقسيم حسب الفرد ونموذج صفري</li>
 </ul></div>
 <div class="msgroup">
@@ -217,12 +217,15 @@ a{color:#0b5c43;font-weight:600}
 <text x="38" y="90" text-anchor="end" class="axis">15</text>
 <line x1="48" y1="48" x2="1032" y2="48" class="grid"/>
 <text x="38" y="52" text-anchor="end" class="axis">20</text>
-<path d="M48,148 L1032,140" class="line"/>
+<path d="M48,148 L540,140 L1032,125" class="line"/>
 <circle cx="48" cy="148" r="6" class="dot"/>
 <text x="48" y="134" text-anchor="middle" class="axis">7</text>
 <text x="48" y="234" text-anchor="middle" class="axis">2026-12-12</text>
-<circle cx="1032" cy="140" r="6" class="dot"/>
-<text x="1032" y="126" text-anchor="middle" class="axis">8</text>
+<circle cx="540" cy="140" r="6" class="dot"/>
+<text x="540" y="126" text-anchor="middle" class="axis">8</text>
+<text x="540" y="234" text-anchor="middle" class="axis">2026-12-12</text>
+<circle cx="1032" cy="125" r="6" class="dot"/>
+<text x="1032" y="111" text-anchor="middle" class="axis">10</text>
 <text x="1032" y="234" text-anchor="middle" class="axis">2026-12-12</text>
 </svg>
     </div>
@@ -309,9 +312,33 @@ a{color:#0b5c43;font-weight:600}
 </div>
 </section>
 
+<section>
+  <h2><span class="n">07</span>نتائج التحليل الآلي</h2>
+  <p class="lead">أول رقم حقيقي في المشروع، بمقام وتقسيم مذكورين معه. الملفان الصوتيان في سجل الوسائط اختبار دخان فقط ولا يدخلان أي قياس.</p>
+  <table class="tbl"><tbody>
+<tr><th style="width:230px">المجموعة</th><td class="claim">ESC-50 (CC BY-NC 3.0), categories dog and cat</td></tr>
+<tr><th style="width:230px">المقام (عدد المقاطع)</th><td class="claim">80 مقطعاً: 40 كلب و40 قطة</td></tr>
+<tr><th style="width:230px">عدد المصادر المستقلة</th><td class="claim">65</td></tr>
+<tr><th style="width:230px">التقسيم</th><td class="claim">5 folds grouped by Freesound src_file id; no source appears in both train and test</td></tr>
+<tr><th style="width:230px">ما تنبأ به النموذج</th><td class="claim">binary species class only (dog vs cat)</td></tr>
+<tr><th style="width:230px">النموذج</th><td class="claim">logistic regression on 15 hand-built spectral features</td></tr>
+<tr><th style="width:230px">الدقة</th><td class="claim">0.85</td></tr>
+<tr><th style="width:230px">الدقة المتوازنة</th><td class="claim">0.85</td></tr>
+<tr><th style="width:230px">F1 ماكرو</th><td class="claim">0.85</td></tr>
+<tr><th style="width:230px">نموذج صفري (علامات مخلوطة)</th><td class="claim">0.481 ± 0.064</td></tr>
+<tr><th style="width:230px">مصفوفة الالتباس</th><td class="claim">كلب صحيح 34 · كلب كقطة 6 · قطة صحيحة 34 · قطة ككلب 6</td></tr>
+<tr><th style="width:230px">البذرة</th><td class="claim">20261212</td></tr>
+</tbody></table>
+<div class="bars" style="margin-top:18px">
+<div class="barrow"><div class="barlabel"><b>النموذج</b><span class="muted">دقة متوازنة</span></div><div class="bartrack"><div class="barfill" style="width:85.0%"></div><span class="barpct">85%</span></div></div>
+<div class="barrow"><div class="barlabel"><b>نموذج صفري</b><span class="muted">علامات مخلوطة</span></div><div class="bartrack"><div class="barfill" style="width:48.1%;background:#8a6114"></div><span class="barpct">48%</span></div></div>
+</div>
+<div class="note" style="margin-top:14px">species-level discrimination only; says nothing about meaning, context or intent inside a species. المهمة هنا تمييز نوع من نوع، وهي مهمة سمعية سهلة نسبياً؛ نجاحها لا يقول شيئاً عن فهم إشارة داخل النوع الواحد.</div>
+</section>
+
 
 <section>
-  <h2><span class="n">07</span>الموارد المرشحة</h2>
+  <h2><span class="n">08</span>الموارد المرشحة</h2>
   <p class="lead">10 مورداً مرشحاً، منها 8 قرأت نص ترخيصها. عمود «نطاق الترخيص» يفصل بين ترخيص الكود وترخيص الصوت: ترخيص مفتوح على مكتبة برمجية لا يجعل التسجيلات الصوتية حرة.</p>
   <div class="tablewrap"><table class="tbl"><thead><tr><th>#</th><th>المورد</th><th>النوع</th><th>نطاق الترخيص</th><th>الترخيص المقروء</th><th>الاستخدام المخطط</th><th>قرأت الترخيص</th></tr></thead><tbody>
 <tr><td class="mono">R01</td><td><b>AudioSet</b></td><td>بيانات صوتية موسومة</td><td class="mono">بيانات صوتية</td><td class="claim">CC BY 4.0 للمجموعة و CC BY-SA 4.0 للتصنيف</td><td class="claim">تمثيلات ومقاطع مرشحة للتصنيف</td><td class="mono">✓</td></tr>
@@ -328,7 +355,7 @@ a{color:#0b5c43;font-weight:600}
 </section>
 
 <section>
-  <h2><span class="n">08</span>المصادر</h2>
+  <h2><span class="n">09</span>المصادر</h2>
   <p class="lead">16 مصدراً: 13 قرأت نصها كاملاً، 1 جزءاً منها، 2 وقفت عند عنوانها فقط. ما لم يُفتح لا يُدرج كدليل.</p>
   <div class="tablewrap"><table class="tbl"><thead><tr><th>#</th><th>المصدر</th><th>الدورية والسنة</th><th>النوع</th><th>ما قرأته</th><th>الرابط</th></tr></thead><tbody>
 <tr><td class="mono">S01</td><td><b>Felidae review 2026</b><div class="sub">Form and function of acoustic communication in the Felidae - a systematic review and conservation outlook</div></td><td>Bioacoustics 35(3):341-378 · 2026</td><td>مراجعة منهجية</td><td>النص كاملاً</td><td><a href="https://www.tandfonline.com/doi/full/10.1080/09524622.2026.2648721" target="_blank" rel="noopener">فتح</a></td></tr>
@@ -351,16 +378,17 @@ a{color:#0b5c43;font-weight:600}
 </section>
 
 <section>
-  <h2><span class="n">09</span>سجل التشغيل</h2>
+  <h2><span class="n">10</span>سجل التشغيل</h2>
   <p class="lead">الذاكرة التراكمية للمشروع: ماذا تغيّر في كل دورة.</p>
   <ol class="log">
+<li><div class="logt mono">2026-12-12 19:16</div><div class="logtitle">أول نتيجة تحليل آلي بمقام معلن</div><div class="logbody">ESC-50، صنفا الكلب والقطة: 80 مقطعاً من 65 مصدراً مستقلاً، تقسيم مجمّع حسب المصدر، انحدار لوجستي على 15 ميزة طيفية. الدقة المتوازنة 0.85 وF1 ماكرو 0.85 مقابل نموذج صفري 0.481. المهمة تمييز نوع من نوع فقط، ولا تقول شيئاً عن معنى داخل النوع.</div></li>
 <li><div class="logt mono">2026-12-12 18:35</div><div class="logtitle">تصحيح المقاييس والصفحة</div><div class="logbody">استُبدلت النسبة الموزونة بعدّاد مهام محدد: 20 مهمة مكتبية قابلة للتحقق، وجولات التحقق الحي على حدة بصفر. صُنّف سجل الموارد إلى مرشحات ونطاق ترخيص لكل مورد، ورُفع تباين النصوص الصغيرة.</div></li>
 <li><div class="logt mono">2026-12-12 18:20</div><div class="logtitle">بدء المشروع وتأسيس المتتبع</div><div class="logbody">أنشئ المستودع العام وصفحة المتتبع، وكُتبت مراجعة الأدلة الأولى وسجل الموارد ونسخة أولى من البروتوكول. لا تجارب حية ولا تفاعل مع أي حيوان.</div></li>
 </ol>
 </section>
 
 <section>
-  <h2><span class="n">10</span>الحدود</h2>
+  <h2><span class="n">11</span>الحدود</h2>
   <div class="note">
     لا يوجد دليل منشور على لغة حيوانية بقواعد لأي من الأنواع الثلاثة. ما يثبت عادة إشارة واحدة في سياق واحد.
     لا تفاعل مباشر مع أي سبع، ولا تجربة حية في هذه المرحلة. الاستجابة ليست فهماً، والتفسير البشري لسلوك الحيوان

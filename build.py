@@ -13,6 +13,8 @@ state = json.load(open(os.path.join(BASE, "data", "state.json"), encoding="utf-8
 evidence = rows("evidence.csv")
 register = rows("register.csv")
 media = rows("media.csv")
+RES = os.path.join(BASE, "analysis", "results", "esc50_dog_cat.json")
+results = json.load(open(RES, encoding="utf-8")) if os.path.exists(RES) else None
 sources = rows("sources.csv")
 
 STATUS = {
@@ -149,6 +151,39 @@ def media_cards():
         out.append(f'<div class="mrow small"><a href="{esc(m["source_url"])}" target="_blank" rel="noopener">المصدر الأصلي</a></div>')
         out.append('</div>')
     out.append('</div>')
+    return "\n".join(out)
+
+def results_block():
+    if not results:
+        return '<p class="lead">لا نتائج بعد.</p>'
+    r = results["result"]
+    rows = [
+        ("المجموعة", results["dataset"]),
+        ("المقام (عدد المقاطع)", f'{results["denominator_clips"]} مقطعاً: {results["dog_clips"]} كلب و{results["cat_clips"]} قطة'),
+        ("عدد المصادر المستقلة", str(results["unique_source_ids"])),
+        ("التقسيم", results["split"]),
+        ("ما تنبأ به النموذج", results["predicted"]),
+        ("النموذج", results["model"]),
+        ("الدقة", f'{r["accuracy"]:.2f}'),
+        ("الدقة المتوازنة", f'{r["balanced_accuracy"]:.2f}'),
+        ("F1 ماكرو", f'{r["macro_f1"]:.2f}'),
+        ("نموذج صفري (علامات مخلوطة)", f'{results["null_model_accuracy_mean"]:.3f} ± {results["null_model_accuracy_sd"]:.3f}'),
+        ("مصفوفة الالتباس", f'كلب صحيح {r["confusion"]["tp_dog"]} · كلب كقطة {r["confusion"]["fn_dog"]} · قطة صحيحة {r["confusion"]["tn_cat"]} · قطة ككلب {r["confusion"]["fp_cat"]}'),
+        ("البذرة", str(results["seed"])),
+    ]
+    out = ['<table class="tbl"><tbody>']
+    for k, v in rows:
+        out.append(f'<tr><th style="width:230px">{esc(k)}</th><td class="claim">{esc(v)}</td></tr>')
+    out.append('</tbody></table>')
+    acc = r["balanced_accuracy"] * 100
+    null = results["null_model_accuracy_mean"] * 100
+    out.append('<div class="bars" style="margin-top:18px">')
+    out.append(f'<div class="barrow"><div class="barlabel"><b>النموذج</b><span class="muted">دقة متوازنة</span></div>'
+               f'<div class="bartrack"><div class="barfill" style="width:{acc:.1f}%"></div><span class="barpct">{acc:.0f}%</span></div></div>')
+    out.append(f'<div class="barrow"><div class="barlabel"><b>نموذج صفري</b><span class="muted">علامات مخلوطة</span></div>'
+               f'<div class="bartrack"><div class="barfill" style="width:{null:.1f}%;background:#8a6114"></div><span class="barpct">{null:.0f}%</span></div></div>')
+    out.append('</div>')
+    out.append(f'<div class="note" style="margin-top:14px">{esc(results["limits"])}. المهمة هنا تمييز نوع من نوع، وهي مهمة سمعية سهلة نسبياً؛ نجاحها لا يقول شيئاً عن فهم إشارة داخل النوع الواحد.</div>')
     return "\n".join(out)
 
 def evidence_table():
@@ -365,27 +400,33 @@ a{{color:#0b5c43;font-weight:600}}
   {media_cards()}
 </section>
 
+<section>
+  <h2><span class="n">07</span>نتائج التحليل الآلي</h2>
+  <p class="lead">أول رقم حقيقي في المشروع، بمقام وتقسيم مذكورين معه. الملفان الصوتيان في سجل الوسائط اختبار دخان فقط ولا يدخلان أي قياس.</p>
+  {results_block()}
+</section>
+
 
 <section>
-  <h2><span class="n">07</span>الموارد المرشحة</h2>
+  <h2><span class="n">08</span>الموارد المرشحة</h2>
   <p class="lead">{len(register)} مورداً مرشحاً، منها {n_lic} قرأت نص ترخيصها. عمود «نطاق الترخيص» يفصل بين ترخيص الكود وترخيص الصوت: ترخيص مفتوح على مكتبة برمجية لا يجعل التسجيلات الصوتية حرة.</p>
   {register_table()}
 </section>
 
 <section>
-  <h2><span class="n">08</span>المصادر</h2>
+  <h2><span class="n">09</span>المصادر</h2>
   <p class="lead">{len(sources)} مصدراً: {n_full} قرأت نصها كاملاً، {n_part} جزءاً منها، {n_title} وقفت عند عنوانها فقط. ما لم يُفتح لا يُدرج كدليل.</p>
   {sources_table()}
 </section>
 
 <section>
-  <h2><span class="n">09</span>سجل التشغيل</h2>
+  <h2><span class="n">10</span>سجل التشغيل</h2>
   <p class="lead">الذاكرة التراكمية للمشروع: ماذا تغيّر في كل دورة.</p>
   {log_timeline()}
 </section>
 
 <section>
-  <h2><span class="n">10</span>الحدود</h2>
+  <h2><span class="n">11</span>الحدود</h2>
   <div class="note">
     لا يوجد دليل منشور على لغة حيوانية بقواعد لأي من الأنواع الثلاثة. ما يثبت عادة إشارة واحدة في سياق واحد.
     لا تفاعل مباشر مع أي سبع، ولا تجربة حية في هذه المرحلة. الاستجابة ليست فهماً، والتفسير البشري لسلوك الحيوان

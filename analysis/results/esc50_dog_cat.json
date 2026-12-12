@@ -1,0 +1,26 @@
+{
+ "dataset": "ESC-50 (CC BY-NC 3.0), categories dog and cat",
+ "denominator_clips": 80,
+ "dog_clips": 40,
+ "cat_clips": 40,
+ "unique_source_ids": 65,
+ "split": "5 folds grouped by Freesound src_file id; no source appears in both train and test",
+ "predicted": "binary species class only (dog vs cat)",
+ "model": "logistic regression on 15 hand-built spectral features",
+ "result": {
+  "accuracy": 0.85,
+  "balanced_accuracy": 0.85,
+  "macro_f1": 0.85,
+  "confusion": {
+   "tp_dog": 34,
+   "fn_dog": 6,
+   "tn_cat": 34,
+   "fp_cat": 6
+  }
+ },
+ "null_model_accuracy_mean": 0.4812,
+ "null_model_accuracy_sd": 0.0635,
+ "failed_files": [],
+ "limits": "species-level discrimination only; says nothing about meaning, context or intent inside a species",
+ "seed": 20261212
+}
