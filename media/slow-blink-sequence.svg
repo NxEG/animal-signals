@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" width="720" height="220" role="img" aria-label="رسم أصلي: مراحل الرمش البطيء">
+  <rect width="720" height="220" fill="#fbf7ef"/>
+  <text x="700" y="28" text-anchor="end" font-family="Tajawal,sans-serif" font-size="15" fill="#12241d">رسم أصلي من إعداد المشروع — ليس تصويراً لقطة حقيقية</text>
+  <g stroke="#12241d" stroke-width="3" fill="none">
+    <g transform="translate(90,120)"><ellipse rx="56" ry="26" fill="#fff"/><circle r="14" fill="#0f6b4f"/><line x1="-56" y1="-26" x2="56" y2="-26"/><line x1="-56" y1="26" x2="56" y2="26"/></g>
+    <g transform="translate(255,120)"><ellipse rx="56" ry="20" fill="#fff"/><circle r="14" cy="4" fill="#0f6b4f"/><path d="M-56,-12 Q0,-22 56,-12"/><path d="M-56,12 Q0,22 56,12"/></g>
+    <g transform="translate(420,120)"><path d="M-56,0 Q0,-26 56,0" fill="#fff"/><circle r="14" cy="6" fill="#0f6b4f"/><path d="M-56,-6 Q0,-26 56,-6"/><path d="M-56,10 Q0,26 56,10"/></g>
+    <g transform="translate(585,120)"><ellipse rx="56" ry="6" fill="#fff"/><path d="M-56,-4 Q0,4 56,-4"/><path d="M-56,6 Q0,14 56,6"/></g>
+  </g>
+  <g font-family="Tajawal,sans-serif" font-size="14" fill="#3b4d45" text-anchor="middle">
+    <text x="90" y="196">عيون مفتوحة</text><text x="255" y="196">نصف رمشة</text>
+    <text x="420" y="196">تضييق مطوّل</text><text x="585" y="196">إغلاق كامل</text>
+  </g>
+</svg>

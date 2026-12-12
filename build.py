@@ -12,6 +12,7 @@ def rows(name):
 state = json.load(open(os.path.join(BASE, "data", "state.json"), encoding="utf-8"))
 evidence = rows("evidence.csv")
 register = rows("register.csv")
+media = rows("media.csv")
 sources = rows("sources.csv")
 
 STATUS = {
@@ -126,6 +127,28 @@ def history():
         out.append(f'<text x="{x:.0f}" y="{y-14:.0f}" text-anchor="middle" class="axis">{h["desk_done"]}</text>')
         out.append(f'<text x="{x:.0f}" y="{H-16}" text-anchor="middle" class="axis">{esc(h["t"][:10])}</text>')
     out.append('</svg>')
+    return "\n".join(out)
+
+def media_cards():
+    out = ['<div class="mgrid">']
+    for m in media:
+        out.append('<div class="mcard">')
+        out.append(f'<div class="mtop"><span class="mkind">{esc(m["kind"])}</span><span class="msp">{esc(m["species"])} · {esc(m["signal"])}</span></div>')
+        if m["file"].lower().endswith(".svg"):
+            out.append(f'<img class="mmedia" src="{esc(m["file"])}" alt="{esc(m["signal"])}">')
+        elif m["embed"].strip() == "نعم" and m["file"]:
+            out.append(f'<audio class="mmedia" controls preload="none" src="{esc(m["file"])}"></audio>')
+        else:
+            out.append('<div class="mlink">لا يوجد ملف منسوخ في المستودع — الأصل على كومنز بالرابط أدناه</div>')
+        out.append(f'<div class="mrow"><b>السياق:</b> {esc(m["context"])}</div>')
+        if m["when"].strip():
+            out.append(f'<div class="mrow"><b>التوقيت:</b> {esc(m["when"])}</div>')
+        out.append(f'<div class="mrow"><b>التفسير:</b> {esc(m["interpretation"])}</div>')
+        out.append(f'<div class="mrow"><b>الثقة:</b> {esc(m["confidence"])}</div>')
+        out.append(f'<div class="mrow small"><b>الترخيص:</b> {esc(m["license"])} · <b>النسب:</b> {esc(m["attribution"])}</div>')
+        out.append(f'<div class="mrow small"><a href="{esc(m["source_url"])}" target="_blank" rel="noopener">المصدر الأصلي</a></div>')
+        out.append('</div>')
+    out.append('</div>')
     return "\n".join(out)
 
 def evidence_table():
@@ -266,6 +289,15 @@ table.tbl tr:hover td{{background:#faf5e8}}
 .logbody{{font-size:14px;color:#28392f}}
 .grid2{{display:grid;grid-template-columns:1fr 1fr;gap:26px}}
 @media(max-width:860px){{.grid2{{grid-template-columns:1fr}}.mm{{grid-template-columns:1fr}}.mm-core{{width:120px;height:120px;font-size:16px}}h1{{font-size:26px}}}}
+.mgrid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}}
+.mcard{{background:#f6f1e3;border:1px solid var(--line);border-radius:14px;padding:14px 16px}}
+.mtop{{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}}
+.mkind{{background:#0b4c39;color:#fbf7ef;border-radius:999px;padding:2px 11px;font-size:12px;font-weight:700}}
+.msp{{font-weight:700;color:var(--ink)}}
+.mmedia{{width:100%;margin:6px 0 10px;border-radius:10px;background:#efe7d4}}
+.mlink{{font-size:13px;color:#3b4d45;background:#efe7d4;border-radius:10px;padding:10px;margin:6px 0 10px}}
+.mrow{{font-size:13.5px;color:#28392f;margin-bottom:4px}}
+.mrow.small{{font-size:12px;color:#46574f}}
 footer{{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}}
 a{{color:#0b5c43;font-weight:600}}
 .note{{background:#f4eeda;border-inline-start:4px solid var(--gold);padding:13px 15px;border-radius:10px;font-size:14px;color:#28392f}}
@@ -328,25 +360,32 @@ a{{color:#0b5c43;font-weight:600}}
 </section>
 
 <section>
-  <h2><span class="n">06</span>الموارد المرشحة</h2>
+  <h2><span class="n">06</span>سجل الوسائط</h2>
+  <p class="lead">كل مثال مصنّف بنوعه: دليل رصد، أو مثال توضيحي، أو مادة اختبار، أو رسم أصلي. لا يُنسخ في المستودع إلا ما يسمح ترخيصه بالنسخ مع النسب، وما لا يسمح يُشار إليه برابط أصله. السباع بلا أي إشارة استدعاء أو استفزاز: تسجيل منشور فقط.</p>
+  {media_cards()}
+</section>
+
+
+<section>
+  <h2><span class="n">07</span>الموارد المرشحة</h2>
   <p class="lead">{len(register)} مورداً مرشحاً، منها {n_lic} قرأت نص ترخيصها. عمود «نطاق الترخيص» يفصل بين ترخيص الكود وترخيص الصوت: ترخيص مفتوح على مكتبة برمجية لا يجعل التسجيلات الصوتية حرة.</p>
   {register_table()}
 </section>
 
 <section>
-  <h2><span class="n">07</span>المصادر</h2>
+  <h2><span class="n">08</span>المصادر</h2>
   <p class="lead">{len(sources)} مصدراً: {n_full} قرأت نصها كاملاً، {n_part} جزءاً منها، {n_title} وقفت عند عنوانها فقط. ما لم يُفتح لا يُدرج كدليل.</p>
   {sources_table()}
 </section>
 
 <section>
-  <h2><span class="n">08</span>سجل التشغيل</h2>
+  <h2><span class="n">09</span>سجل التشغيل</h2>
   <p class="lead">الذاكرة التراكمية للمشروع: ماذا تغيّر في كل دورة.</p>
   {log_timeline()}
 </section>
 
 <section>
-  <h2><span class="n">09</span>الحدود</h2>
+  <h2><span class="n">10</span>الحدود</h2>
   <div class="note">
     لا يوجد دليل منشور على لغة حيوانية بقواعد لأي من الأنواع الثلاثة. ما يثبت عادة إشارة واحدة في سياق واحد.
     لا تفاعل مباشر مع أي سبع، ولا تجربة حية في هذه المرحلة. الاستجابة ليست فهماً، والتفسير البشري لسلوك الحيوان
