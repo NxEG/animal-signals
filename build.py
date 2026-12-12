@@ -33,36 +33,34 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 # ---------- mind map ----------
-import math
 def mindmap():
-    W, H = 1160, 640
-    cx, cy = 580, 320
+    W, H = 1160, 600
+    cx, cy = 1010, 300
     out = [f'<svg viewBox="0 0 {W} {H}" class="mind" role="img" aria-label="خريطة ذهنية لإشارات الأنواع الثلاثة">']
     groups = {}
     for e in evidence:
         groups.setdefault(e["species"], []).append(e)
-    angles = {"كلاب": -90, "قطط": 38, "سباع": 142}
-    for sp, items in groups.items():
-        a0 = angles.get(sp, 0)
-        sx = cx + 175 * math.cos(math.radians(a0))
-        sy = cy + 175 * math.sin(math.radians(a0))
-        out.append(f'<path d="M{cx},{cy} Q{(cx+sx)/2+10},{(cy+sy)/2-10} {sx:.0f},{sy:.0f}" class="link main"/>')
-        out.append(f'<circle cx="{sx:.0f}" cy="{sy:.0f}" r="46" class="spnode"/>')
-        out.append(f'<text x="{sx:.0f}" y="{sy+6:.0f}" class="sptext">{esc(sp)}</text>')
+    order = ["كلاب", "قطط", "سباع"]
+    ys = {"كلاب": 105, "قطط": 300, "سباع": 495}
+    for sp in order:
+        items = groups.get(sp, [])
+        if not items:
+            continue
+        sy = ys[sp]
+        sx = 790
+        out.append(f'<path d="M{cx-64},{cy} C{cx-220},{cy} {sx+180},{sy} {sx+46},{sy}" class="link main"/>')
+        out.append(f'<circle cx="{sx}" cy="{sy}" r="46" class="spnode"/>')
+        out.append(f'<text x="{sx}" y="{sy+7}" class="sptext">{esc(sp)}</text>')
         n = len(items)
         for i, e in enumerate(items[:6]):
-            ang = a0 - 52 + (104 * i / max(1, n - 1)) if n > 1 else a0
-            lx = sx + 190 * math.cos(math.radians(ang))
-            ly = sy + 150 * math.sin(math.radians(ang))
-            out.append(f'<path d="M{sx:.0f},{sy:.0f} L{lx:.0f},{ly:.0f}" class="link" stroke="{color(e["status"])}"/>')
-            out.append(f'<circle cx="{lx:.0f}" cy="{ly:.0f}" r="7" fill="{color(e["status"])}"/>')
-            label = e["signal"]
-            anchor = "end" if lx > cx else "start"
-            dx = -14 if lx > cx else 14
-            out.append(f'<text x="{lx+dx:.0f}" y="{ly+5:.0f}" text-anchor="{anchor}" class="leaf">{esc(label)}</text>')
-    out.append(f'<circle cx="{cx}" cy="{cy}" r="66" class="core"/>')
-    out.append(f'<text x="{cx}" y="{cy-4}" text-anchor="middle" class="coretext">إشارات</text>')
-    out.append(f'<text x="{cx}" y="{cy+22}" text-anchor="middle" class="coretext">الحيوان</text>')
+            ly = sy - (n - 1) * 16 + i * 32
+            lx = 690
+            out.append(f'<path d="M{sx-46},{sy} C{sx-120},{sy} {lx+90},{ly} {lx+9},{ly}" class="link" stroke="{color(e["status"])}"/>')
+            out.append(f'<circle cx="{lx}" cy="{ly}" r="6.5" fill="{color(e["status"])}"/>')
+            out.append(f'<text x="{lx-14}" y="{ly+5}" text-anchor="end" class="leaf">{esc(e["signal"])}</text>')
+    out.append(f'<circle cx="{cx}" cy="{cy}" r="64" class="core"/>')
+    out.append(f'<text x="{cx}" y="{cy-3}" text-anchor="middle" class="coretext">إشارات</text>')
+    out.append(f'<text x="{cx}" y="{cy+23}" text-anchor="middle" class="coretext">الحيوان</text>')
     out.append('</svg>')
     return "\n".join(out)
 
