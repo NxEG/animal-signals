@@ -211,7 +211,7 @@ def docs_block():
         ("docs/07-ml-log.md", "سجل التحليل الآلي ونتائجه"),
         ("docs/09-contested-claims.md", "الادعاءات المتنازع عليها"),
         ("docs/10-coding-sheet.md", "ورقة الترميز السلوكي"),
-        ("docs/11-preregistration.md", "التسجيل المسبق وحساب حجم العينة"),
+        ("docs/11-preregistration.md", "مسودة تسجيل مسبق (غير مسجّلة)"),
         ("media/CREDITS.md", "نسب كل ملف وسائط"),
     ]
     out = ['<ul class="doclist">']
