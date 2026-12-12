@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """يبني index.html من data/*.csv و data/state.json. لا يعتمد على أي مكتبة خارجية."""
-import csv, json, html, os, datetime
+import csv, json, html, os
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 
@@ -16,18 +16,25 @@ sources = rows("sources.csv")
 
 STATUS = {
     "مُثبت": "#0f6b4f",
-    "مُثبت بحدود": "#2f8f6b",
-    "مُرجّح": "#b8862b",
-    "مُرجّح جزئياً": "#c99a3f",
-    "قيد التحقق": "#8a8f8b",
-    "غير مُثبت": "#a8443a",
+    "مُثبت بحدود": "#1f7a58",
+    "مُرجّح": "#8a6114",
+    "مُرجّح جزئياً": "#a37212",
+    "قيد التحقق": "#5d6b64",
+    "غير مُثبت": "#9c352a",
 }
-def color(status):
-    return STATUS.get(status.strip(), "#8a8f8b")
 
-overall = sum(p["weight"] * p["pct"] for p in state["phases"]) / 100.0
-n_verified = sum(1 for s in sources if s["verified"].strip() == "نعم")
-n_species = len({e["species"] for e in evidence})
+def color(status):
+    return STATUS.get(status.strip(), "#5d6b64")
+
+ms = state["milestones"]
+ms_total = len(ms)
+ms_done = sum(1 for m in ms if m["done"])
+desk_pct = 100.0 * ms_done / ms_total
+
+n_full = sum(1 for s in sources if s["verified"].strip() == "نعم")
+n_part = sum(1 for s in sources if s["verified"].strip() == "جزئي")
+n_title = sum(1 for s in sources if s["verified"].strip() == "لا")
+n_lic = sum(1 for r in register if r["checked"].strip() == "نعم")
 
 def esc(s):
     return html.escape(str(s), quote=True)
@@ -55,17 +62,22 @@ def mindmap():
     out.append('</div></div>')
     return "\n".join(out)
 
-# ---------- phase bars ----------
-def phasebars():
-    out = ['<div class="bars">']
-    for p in state["phases"]:
-        w = max(1.5, p["pct"])
-        out.append(
-            f'<div class="barrow"><div class="barlabel"><b>{esc(p["name"])}</b>'
-            f'<span class="muted">{esc(p["note"])}</span></div>'
-            f'<div class="bartrack"><div class="barfill" style="width:{w:.1f}%"></div>'
-            f'<span class="barpct">{p["pct"]}%</span></div></div>'
-        )
+# ---------- milestone checklist ----------
+def milestones():
+    groups = {}
+    for m in ms:
+        groups.setdefault(m["group"], []).append(m)
+    out = ['<div class="msgrid">']
+    for g, items in groups.items():
+        done = sum(1 for m in items if m["done"])
+        out.append('<div class="msgroup">')
+        out.append(f'<div class="msghead">{esc(g)} <span class="mscount">{done}/{len(items)}</span></div>')
+        out.append('<ul>')
+        for m in items:
+            mark = "✓" if m["done"] else "○"
+            cls = "done" if m["done"] else "todo"
+            out.append(f'<li class="{cls}"><span class="msmark">{mark}</span>{esc(m["name"])}</li>')
+        out.append('</ul></div>')
     out.append('</div>')
     return "\n".join(out)
 
@@ -89,25 +101,25 @@ def statusbars():
 # ---------- history chart ----------
 def history():
     hist = state["history"]
-    W, H, pad = 1080, 240, 46
+    W, H, pad = 1080, 250, 48
     n = len(hist)
     pts = []
     for i, h in enumerate(hist):
         x = pad + (W - 2 * pad) * (i / max(1, n - 1)) if n > 1 else W / 2
-        y = H - pad - (H - 2 * pad) * (h["overall"] / 100.0)
+        y = H - pad - (H - 2 * pad) * (h["desk_done"] / ms_total)
         pts.append((x, y, h))
     out = [f'<svg viewBox="0 0 {W} {H}" class="chart">']
-    for gy in range(0, 101, 25):
-        y = H - pad - (H - 2 * pad) * (gy / 100.0)
+    for gy in range(0, ms_total + 1, 5):
+        y = H - pad - (H - 2 * pad) * (gy / ms_total)
         out.append(f'<line x1="{pad}" y1="{y:.0f}" x2="{W-pad}" y2="{y:.0f}" class="grid"/>')
-        out.append(f'<text x="{pad-10}" y="{y+4:.0f}" text-anchor="end" class="axis">{gy}%</text>')
+        out.append(f'<text x="{pad-10}" y="{y+4:.0f}" text-anchor="end" class="axis">{gy}</text>')
     if n > 1:
         d = " ".join(f"{'M' if i == 0 else 'L'}{x:.0f},{y:.0f}" for i, (x, y, _) in enumerate(pts))
         out.append(f'<path d="{d}" class="line"/>')
     for x, y, h in pts:
         out.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="6" class="dot"/>')
-        out.append(f'<text x="{x:.0f}" y="{y-14:.0f}" text-anchor="middle" class="axis">{h["overall"]}%</text>')
-        out.append(f'<text x="{x:.0f}" y="{H-14}" text-anchor="middle" class="axis">{esc(h["t"][:10])}</text>')
+        out.append(f'<text x="{x:.0f}" y="{y-14:.0f}" text-anchor="middle" class="axis">{h["desk_done"]}</text>')
+        out.append(f'<text x="{x:.0f}" y="{H-16}" text-anchor="middle" class="axis">{esc(h["t"][:10])}</text>')
     out.append('</svg>')
     return "\n".join(out)
 
@@ -124,24 +136,25 @@ def evidence_table():
     return "\n".join(out)
 
 def register_table():
-    out = ['<table class="tbl"><thead><tr><th>#</th><th>المورد</th><th>النوع</th><th>الترخيص</th><th>الاستخدام</th><th>تحقق</th></tr></thead><tbody>']
+    out = ['<table class="tbl"><thead><tr><th>#</th><th>المورد</th><th>النوع</th><th>نطاق الترخيص</th><th>الترخيص المقروء</th><th>الاستخدام المخطط</th><th>قرأت الترخيص</th></tr></thead><tbody>']
     for r in register:
         mark = "✓" if r["checked"].strip() == "نعم" else "—"
         out.append(
             f'<tr><td class="mono">{esc(r["id"])}</td><td><b>{esc(r["name"])}</b></td><td>{esc(r["kind"])}</td>'
-            f'<td class="claim">{esc(r["license"])}</td><td class="claim">{esc(r["use"])}</td>'
-            f'<td class="mono">{mark}</td></tr>'
+            f'<td class="mono">{esc(r["scope"])}</td><td class="claim">{esc(r["license"])}</td>'
+            f'<td class="claim">{esc(r["use"])}</td><td class="mono">{mark}</td></tr>'
         )
     out.append('</tbody></table>')
     return "\n".join(out)
 
 def sources_table():
-    out = ['<table class="tbl"><thead><tr><th>#</th><th>المصدر</th><th>الدورية والسنة</th><th>النوع</th><th>قرأت النص</th><th>الرابط</th></tr></thead><tbody>']
+    out = ['<table class="tbl"><thead><tr><th>#</th><th>المصدر</th><th>الدورية والسنة</th><th>النوع</th><th>ما قرأته</th><th>الرابط</th></tr></thead><tbody>']
     for s in sources:
+        label = {"نعم": "النص كاملاً", "جزئي": "جزءاً منه", "لا": "العنوان فقط"}.get(s["verified"].strip(), s["verified"])
         out.append(
             f'<tr><td class="mono">{esc(s["id"])}</td><td><b>{esc(s["short"])}</b><div class="sub">{esc(s["title"])}</div></td>'
             f'<td>{esc(s["venue"])} · {esc(s["year"])}</td><td>{esc(s["type"])}</td>'
-            f'<td class="mono">{esc(s["verified"])}</td>'
+            f'<td>{esc(label)}</td>'
             f'<td><a href="{esc(s["url"])}" target="_blank" rel="noopener">فتح</a></td></tr>'
         )
     out.append('</tbody></table>')
@@ -157,16 +170,16 @@ def log_timeline():
     return "\n".join(out)
 
 KPI = [
-    ("التقدم الكلي", f"{overall:.0f}%"),
-    ("مصادر في السجل", str(len(sources))),
-    ("مصادر قرأتها كاملة", str(n_verified)),
-    ("صفوف أدلة", str(len(evidence))),
-    ("موارد قابلة لإعادة الاستخدام", str(len(register))),
-    ("أنواع مغطاة", str(n_species)),
-    ("تجارب حية", "0"),
+    ("مهام مكتبية منجزة", f"{ms_done} / {ms_total}", "عدّاد مهام محددة، كل واحدة قابلة للتحقق"),
+    ("جولات تحقق مع حيوان", f"0 / {state['live']['total']}", "لم تُنفذ أي جولة، والصفر مقصود"),
+    ("مصادر في السجل", str(len(sources)), f"{n_full} مقروء كاملاً · {n_part} جزئي · {n_title} عنوان فقط"),
+    ("صفوف أدلة", str(len(evidence)), "كل صف بمصدر وحالة"),
+    ("موارد مرشحة", str(len(register)), f"منها {n_lic} قرأت نص ترخيصها"),
+    ("أنواع مغطاة", "3", "كلاب، قطط، سباع"),
 ]
 kpi_html = "\n".join(
-    f'<div class="kpi"><div class="kval">{esc(v)}</div><div class="klab">{esc(k)}</div></div>' for k, v in KPI
+    f'<div class="kpi"><div class="kval">{esc(v)}</div><div class="klab">{esc(k)}</div>'
+    f'<div class="ksub">{esc(sub)}</div></div>' for k, v, sub in KPI
 )
 
 PAGE = f"""<!DOCTYPE html>
@@ -180,67 +193,75 @@ PAGE = f"""<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{{--bg:#fbf7ef;--ink:#152a22;--green:#0f6b4f;--gold:#b8862b;--muted:#6d7b74;--line:#e2dbcb;--card:#fffdf8}}
+:root{{--bg:#fbf7ef;--ink:#12241d;--green:#0f6b4f;--gold:#8a6114;--muted:#46574f;--line:#ded5c1;--card:#fffdf8}}
 *{{box-sizing:border-box}}
-body{{margin:0;background:var(--bg);color:var(--ink);font-family:'Tajawal',system-ui,'Segoe UI',Tahoma,sans-serif;line-height:1.75}}
-.wrap{{max-width:1200px;margin:0 auto;padding:28px 20px 80px}}
-header.hero{{background:linear-gradient(135deg,#0f6b4f 0%,#0b4c39 55%,#123b30 100%);color:#f7f3e8;border-radius:22px;padding:34px 30px;position:relative;overflow:hidden}}
-header.hero:after{{content:"";position:absolute;inset:auto -60px -90px auto;width:320px;height:320px;border-radius:50%;background:rgba(184,134,43,.22)}}
-h1{{margin:0 0 6px;font-size:34px;letter-spacing:-.5px}}
-.sub{{margin:0;opacity:.9;font-size:17px;max-width:820px}}
-.meta{{margin-top:16px;display:flex;gap:18px;flex-wrap:wrap;font-size:13px;opacity:.85}}
-.kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:22px 0 6px}}
-.kpi{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px;text-align:center}}
-.kval{{font-size:26px;font-weight:800;color:var(--green);font-family:'IBM Plex Mono',monospace}}
-.klab{{font-size:12.5px;color:var(--muted)}}
+body{{margin:0;background:var(--bg);color:var(--ink);font-family:'Tajawal',system-ui,'Segoe UI',Tahoma,sans-serif;line-height:1.8;font-size:16px}}
+.wrap{{max-width:1200px;margin:0 auto;padding:28px 18px 80px}}
+header.hero{{background:linear-gradient(135deg,#0f6b4f 0%,#0b4c39 55%,#123b30 100%);color:#fbf7ef;border-radius:22px;padding:32px 28px;position:relative;overflow:hidden}}
+header.hero:after{{content:"";position:absolute;inset:auto -60px -90px auto;width:300px;height:300px;border-radius:50%;background:rgba(184,134,43,.18)}}
+h1{{margin:0 0 8px;font-size:33px;letter-spacing:-.5px}}
+.sub{{margin:0;color:#e9f0ea;font-size:17.5px;max-width:860px}}
+.meta{{margin-top:16px;display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:#dbe8e0}}
+.kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:20px 0 6px}}
+.kpi{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px;text-align:center}}
+.kval{{font-size:25px;font-weight:800;color:var(--green);font-family:'IBM Plex Mono',monospace}}
+.klab{{font-size:13.5px;color:var(--ink);font-weight:700}}
+.ksub{{font-size:12px;color:var(--muted);margin-top:2px}}
 section{{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:22px}}
-h2{{margin:0 0 4px;font-size:22px}}
+h2{{margin:0 0 6px;font-size:22px}}
 h2 .n{{color:var(--gold);font-family:'IBM Plex Mono',monospace;font-size:15px;margin-inline-end:8px}}
-.lead{{color:var(--muted);margin:0 0 18px;font-size:14.5px}}
+.lead{{color:#3b4d45;margin:0 0 18px;font-size:15px}}
 .mm{{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}}
-.mm-core{{width:150px;height:150px;border-radius:50%;background:linear-gradient(140deg,#0f6b4f,#0b4c39);color:#f7f3e8;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:19px;line-height:1.35;box-shadow:0 10px 24px rgba(15,107,79,.18)}}
+.mm-core{{width:150px;height:150px;border-radius:50%;background:linear-gradient(140deg,#0f6b4f,#0b4c39);color:#fbf7ef;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:19px;line-height:1.35;box-shadow:0 10px 24px rgba(15,107,79,.18)}}
 .mm-branches{{display:grid;gap:14px}}
-.mm-branch{{position:relative;background:#f7f2e6;border:1px solid #e6ddc9;border-radius:14px;padding:12px 16px}}
-.mm-branch:before{{content:"";position:absolute;inset-inline-end:-26px;top:50%;width:26px;height:2px;background:#cdbf9f}}
-.mm-species{{font-weight:800;font-size:16px;color:#0f6b4f;margin-bottom:6px}}
-.mm-leaves{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 18px}}
-.mm-leaves li{{display:flex;align-items:center;gap:8px;font-size:13.5px}}
-.mm-leaves i{{width:9px;height:9px;border-radius:50%;flex:none}}
-.mm-name{{flex:1}}
-.mm-leaves em{{font-style:normal;font-size:11px;opacity:.9}}
-@media(max-width:760px){{.mm{{grid-template-columns:1fr}}.mm-branch:before{{display:none}}}}
-.legend{{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--muted)}}
+.mm-branch{{position:relative;background:#f6f1e3;border:1px solid #ded5c1;border-radius:14px;padding:12px 16px}}
+.mm-species{{font-weight:800;font-size:16.5px;color:#0b4c39;margin-bottom:6px}}
+.mm-leaves{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:5px 18px}}
+.mm-leaves li{{display:flex;align-items:center;gap:8px;font-size:14px}}
+.mm-leaves i{{width:10px;height:10px;border-radius:50%;flex:none}}
+.mm-name{{flex:1;color:var(--ink)}}
+.mm-leaves em{{font-style:normal;font-size:12px;font-weight:700}}
+.legend{{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:13.5px;color:#3b4d45}}
 .legend i{{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px}}
+.msgrid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}}
+.msgroup{{background:#f6f1e3;border:1px solid var(--line);border-radius:14px;padding:14px 16px}}
+.msghead{{font-weight:800;color:#0b4c39;margin-bottom:8px;font-size:15.5px}}
+.mscount{{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--gold);margin-inline-start:6px}}
+.msgroup ul{{list-style:none;margin:0;padding:0;display:grid;gap:6px}}
+.msgroup li{{display:flex;gap:8px;font-size:14px;align-items:flex-start;color:var(--ink)}}
+.msgroup li.done{{color:#2c3d35}}
+.msgroup li.todo{{color:#4a5a52}}
+.msmark{{font-family:'IBM Plex Mono',monospace;font-weight:700;color:var(--green)}}
+.msgroup li.todo .msmark{{color:#8a6114}}
 .bars{{display:grid;gap:14px}}
-.barrow{{display:grid;grid-template-columns:1fr;gap:6px}}
-.barlabel{{display:flex;justify-content:space-between;gap:12px;font-size:14px;flex-wrap:wrap}}
-.barlabel .muted{{color:var(--muted);font-size:12.5px}}
-.bartrack{{position:relative;background:#efe8d9;border-radius:10px;height:22px;overflow:hidden}}
+.barlabel{{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;flex-wrap:wrap;color:var(--ink)}}
+.bartrack{{position:relative;background:#ece5d4;border-radius:10px;height:24px;overflow:hidden}}
 .barfill{{height:100%;background:linear-gradient(90deg,#0f6b4f,#2f8f6b);border-radius:10px}}
-.barpct{{position:absolute;inset-inline-start:8px;top:0;font-size:12px;line-height:22px;font-family:'IBM Plex Mono',monospace;color:#152a22;font-weight:600}}
+.barpct{{position:absolute;inset-inline-start:9px;top:0;font-size:12.5px;line-height:24px;font-family:'IBM Plex Mono',monospace;color:#12241d;font-weight:700}}
 .chart{{width:100%;height:auto}}
-.grid{{stroke:#e6dfd0;stroke-width:1}}
-.axis{{font-size:12px;fill:#7c8a83;font-family:'IBM Plex Mono',monospace}}
+.grid{{stroke:#e4dcc9;stroke-width:1}}
+.axis{{font-size:12.5px;fill:#4a5a52;font-family:'IBM Plex Mono',monospace}}
 .line{{stroke:#0f6b4f;stroke-width:2.6;fill:none}}
-.dot{{fill:#b8862b;stroke:#fffdf8;stroke-width:2}}
-table.tbl{{width:100%;border-collapse:collapse;font-size:13.5px}}
-table.tbl th{{text-align:right;font-size:12px;color:var(--muted);border-bottom:2px solid var(--line);padding:8px 6px;white-space:nowrap}}
-table.tbl td{{border-bottom:1px solid #efe9db;padding:10px 6px;vertical-align:top}}
-table.tbl tr:hover td{{background:#fbf6ea}}
-.claim{{font-size:12.8px;color:#3c4c45;max-width:520px}}
-.sub{{font-size:11.5px;color:var(--muted);font-weight:400}}
-.mono{{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5c6a63;white-space:nowrap}}
-.chip{{display:inline-block;color:#fff;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:700;white-space:nowrap}}
+.dot{{fill:#8a6114;stroke:#fffdf8;stroke-width:2}}
+table.tbl{{width:100%;border-collapse:collapse;font-size:14px}}
+table.tbl th{{text-align:right;font-size:12.5px;color:#3b4d45;border-bottom:2px solid var(--line);padding:9px 6px;white-space:nowrap;font-weight:700}}
+table.tbl td{{border-bottom:1px solid #ebe4d4;padding:11px 6px;vertical-align:top}}
+table.tbl tr:hover td{{background:#faf5e8}}
+.claim{{font-size:13.5px;color:#28392f;max-width:520px}}
+.sub{{font-size:12px;color:var(--muted);font-weight:400;margin-top:2px}}
+.mono{{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#3b4d45;white-space:nowrap}}
+.chip{{display:inline-block;color:#fff;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:700;white-space:nowrap}}
 .log{{list-style:none;margin:0;padding:0;border-inline-start:3px solid var(--line);padding-inline-start:18px}}
 .log li{{margin-bottom:18px;position:relative}}
-.log li:before{{content:"";position:absolute;inset-inline-start:-25px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--gold)}}
+.log li:before{{content:"";position:absolute;inset-inline-start:-25px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--gold)}}
+.logt{{font-size:12px;color:var(--muted)}}
 .logtitle{{font-weight:700}}
-.logbody{{font-size:13.5px;color:#3c4c45}}
+.logbody{{font-size:14px;color:#28392f}}
 .grid2{{display:grid;grid-template-columns:1fr 1fr;gap:26px}}
-@media(max-width:860px){{.grid2{{grid-template-columns:1fr}}}}
-footer{{margin-top:26px;color:var(--muted);font-size:12.5px;text-align:center}}
-a{{color:var(--green)}}
-.note{{background:#f4efe1;border-inline-start:4px solid var(--gold);padding:12px 14px;border-radius:10px;font-size:13.5px;margin-top:14px}}
+@media(max-width:860px){{.grid2{{grid-template-columns:1fr}}.mm{{grid-template-columns:1fr}}.mm-core{{width:120px;height:120px;font-size:16px}}h1{{font-size:26px}}}}
+footer{{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}}
+a{{color:#0b5c43;font-weight:600}}
+.note{{background:#f4eeda;border-inline-start:4px solid var(--gold);padding:13px 15px;border-radius:10px;font-size:14px;color:#28392f}}
 </style>
 </head>
 <body>
@@ -260,54 +281,54 @@ a{{color:var(--green)}}
 
 <section>
   <h2><span class="n">01</span>الخريطة الذهنية</h2>
-  <p class="lead">كل نقطة إشارة واحدة، ولونها يقول حالة دليلها. الخريطة تتحدث من جدول الأدلة نفسه، لا تُرسم يدوياً.</p>
+  <p class="lead">كل سطر إشارة واحدة، ولونه يقول حالة دليلها. الخريطة تُبنى من جدول الأدلة نفسه، لا تُرسم يدوياً.</p>
   {mindmap()}
   <div class="legend">
     <span><i style="background:#0f6b4f"></i>مُثبت</span>
-    <span><i style="background:#2f8f6b"></i>مُثبت بحدود</span>
-    <span><i style="background:#b8862b"></i>مُرجّح</span>
-    <span><i style="background:#c99a3f"></i>مُرجّح جزئياً</span>
-    <span><i style="background:#8a8f8b"></i>قيد التحقق</span>
-    <span><i style="background:#a8443a"></i>غير مُثبت</span>
+    <span><i style="background:#1f7a58"></i>مُثبت بحدود</span>
+    <span><i style="background:#8a6114"></i>مُرجّح</span>
+    <span><i style="background:#a37212"></i>مُرجّح جزئياً</span>
+    <span><i style="background:#5d6b64"></i>قيد التحقق</span>
+    <span><i style="background:#9c352a"></i>غير مُثبت</span>
   </div>
+</section>
+
+<section>
+  <h2><span class="n">02</span>عداد المهام</h2>
+  <p class="lead">المقياس هنا عدّاد لا نسبة: {ms_total} مهمة مكتبية محددة، كل واحدة إما منجزة أو لا. التحقق مع حيوان حقيقي مسجّل منفصلاً على {state["live"]["total"]} جولات، وما زال صفراً.</p>
+  {milestones()}
 </section>
 
 <section>
   <div class="grid2">
     <div>
-      <h2><span class="n">02</span>مراحل المشروع</h2>
-      <p class="lead">الوزن يقول كم تساوي المرحلة من المسار الكلي. التحقق الميداني هو الأثقل، وما زال صفراً.</p>
-      {phasebars()}
+      <h2><span class="n">03</span>منحنى المهام المنجزة</h2>
+      <p class="lead">عدد المهام المكتبية المنجزة بعد كل دورة عمل، من أصل {ms_total}. لا نقطة تُرسم إلا بعد عمل فعلي.</p>
+      {history()}
     </div>
     <div>
-      <h2><span class="n">03</span>توزيع حالة الأدلة</h2>
-      <p class="lead">عدد الصفوف في كل حالة. الصفوف «قيد التحقق» ليست فشلاً، بل عمل قادم محدد.</p>
+      <h2><span class="n">04</span>توزيع حالة الأدلة</h2>
+      <p class="lead">عدد الصفوف في كل حالة. صفوف «قيد التحقق» ليست فشلاً، بل عمل قادم محدد.</p>
       {statusbars()}
     </div>
   </div>
 </section>
 
 <section>
-  <h2><span class="n">04</span>منحنى التقدم</h2>
-  <p class="lead">نسبة التقدم الكلية بعد كل دورة عمل، محسوبة من أوزان المراحل. لا نقطة تُرسم إلا بعد عمل فعلي.</p>
-  {history()}
-</section>
-
-<section>
   <h2><span class="n">05</span>جدول الأدلة</h2>
-  <p class="lead">الادعاء، حالته، ومصدره. المصدر بعمود «قرأت النص» = نعم يعني أنني قرأت الملخص والنتائج، و«لا» يعني أنني وقفت عند العنوان فقط.</p>
+  <p class="lead">الادعاء وحالته ومصدره. عمود «ما قرأته» في جدول المصادر يقول بالضبط: النص كاملاً، أو جزءاً منه، أو العنوان فقط.</p>
   {evidence_table()}
 </section>
 
 <section>
-  <h2><span class="n">06</span>سجل الموارد القابلة لإعادة الاستخدام</h2>
-  <p class="lead">لا نعيد توزيع أي صوت؛ ننشر التحليل فقط، ونشير إلى الأصل وترخيصه.</p>
+  <h2><span class="n">06</span>الموارد المرشحة</h2>
+  <p class="lead">{len(register)} مورداً مرشحاً، منها {n_lic} قرأت نص ترخيصها. عمود «نطاق الترخيص» يفصل بين ترخيص الكود وترخيص الصوت: ترخيص مفتوح على مكتبة برمجية لا يجعل التسجيلات الصوتية حرة.</p>
   {register_table()}
 </section>
 
 <section>
   <h2><span class="n">07</span>المصادر</h2>
-  <p class="lead">كل رابط هنا فُتح فعلاً. ما لم يُفتح لا يُدرج كدليل.</p>
+  <p class="lead">{len(sources)} مصدراً: {n_full} قرأت نصها كاملاً، {n_part} جزءاً منها، {n_title} وقفت عند عنوانها فقط. ما لم يُفتح لا يُدرج كدليل.</p>
   {sources_table()}
 </section>
 
@@ -336,4 +357,4 @@ a{{color:var(--green)}}
 
 with open(os.path.join(BASE, "index.html"), "w", encoding="utf-8") as f:
     f.write(PAGE)
-print(f"built index.html | overall={overall:.1f}% | evidence={len(evidence)} | register={len(register)} | sources={len(sources)}")
+print(f"built | milestones {ms_done}/{ms_total} ({desk_pct:.0f}%) | live 0/{state['live']['total']} | evidence={len(evidence)} | register={len(register)} ({n_lic} licences read) | sources={len(sources)} ({n_full} full / {n_part} partial / {n_title} title-only)")

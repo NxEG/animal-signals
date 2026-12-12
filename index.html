@@ -9,67 +9,75 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fbf7ef;--ink:#152a22;--green:#0f6b4f;--gold:#b8862b;--muted:#6d7b74;--line:#e2dbcb;--card:#fffdf8}
+:root{--bg:#fbf7ef;--ink:#12241d;--green:#0f6b4f;--gold:#8a6114;--muted:#46574f;--line:#ded5c1;--card:#fffdf8}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Tajawal',system-ui,'Segoe UI',Tahoma,sans-serif;line-height:1.75}
-.wrap{max-width:1200px;margin:0 auto;padding:28px 20px 80px}
-header.hero{background:linear-gradient(135deg,#0f6b4f 0%,#0b4c39 55%,#123b30 100%);color:#f7f3e8;border-radius:22px;padding:34px 30px;position:relative;overflow:hidden}
-header.hero:after{content:"";position:absolute;inset:auto -60px -90px auto;width:320px;height:320px;border-radius:50%;background:rgba(184,134,43,.22)}
-h1{margin:0 0 6px;font-size:34px;letter-spacing:-.5px}
-.sub{margin:0;opacity:.9;font-size:17px;max-width:820px}
-.meta{margin-top:16px;display:flex;gap:18px;flex-wrap:wrap;font-size:13px;opacity:.85}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:22px 0 6px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px;text-align:center}
-.kval{font-size:26px;font-weight:800;color:var(--green);font-family:'IBM Plex Mono',monospace}
-.klab{font-size:12.5px;color:var(--muted)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Tajawal',system-ui,'Segoe UI',Tahoma,sans-serif;line-height:1.8;font-size:16px}
+.wrap{max-width:1200px;margin:0 auto;padding:28px 18px 80px}
+header.hero{background:linear-gradient(135deg,#0f6b4f 0%,#0b4c39 55%,#123b30 100%);color:#fbf7ef;border-radius:22px;padding:32px 28px;position:relative;overflow:hidden}
+header.hero:after{content:"";position:absolute;inset:auto -60px -90px auto;width:300px;height:300px;border-radius:50%;background:rgba(184,134,43,.18)}
+h1{margin:0 0 8px;font-size:33px;letter-spacing:-.5px}
+.sub{margin:0;color:#e9f0ea;font-size:17.5px;max-width:860px}
+.meta{margin-top:16px;display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:#dbe8e0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:20px 0 6px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px;text-align:center}
+.kval{font-size:25px;font-weight:800;color:var(--green);font-family:'IBM Plex Mono',monospace}
+.klab{font-size:13.5px;color:var(--ink);font-weight:700}
+.ksub{font-size:12px;color:var(--muted);margin-top:2px}
 section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:22px}
-h2{margin:0 0 4px;font-size:22px}
+h2{margin:0 0 6px;font-size:22px}
 h2 .n{color:var(--gold);font-family:'IBM Plex Mono',monospace;font-size:15px;margin-inline-end:8px}
-.lead{color:var(--muted);margin:0 0 18px;font-size:14.5px}
+.lead{color:#3b4d45;margin:0 0 18px;font-size:15px}
 .mm{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
-.mm-core{width:150px;height:150px;border-radius:50%;background:linear-gradient(140deg,#0f6b4f,#0b4c39);color:#f7f3e8;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:19px;line-height:1.35;box-shadow:0 10px 24px rgba(15,107,79,.18)}
+.mm-core{width:150px;height:150px;border-radius:50%;background:linear-gradient(140deg,#0f6b4f,#0b4c39);color:#fbf7ef;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:19px;line-height:1.35;box-shadow:0 10px 24px rgba(15,107,79,.18)}
 .mm-branches{display:grid;gap:14px}
-.mm-branch{position:relative;background:#f7f2e6;border:1px solid #e6ddc9;border-radius:14px;padding:12px 16px}
-.mm-branch:before{content:"";position:absolute;inset-inline-end:-26px;top:50%;width:26px;height:2px;background:#cdbf9f}
-.mm-species{font-weight:800;font-size:16px;color:#0f6b4f;margin-bottom:6px}
-.mm-leaves{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 18px}
-.mm-leaves li{display:flex;align-items:center;gap:8px;font-size:13.5px}
-.mm-leaves i{width:9px;height:9px;border-radius:50%;flex:none}
-.mm-name{flex:1}
-.mm-leaves em{font-style:normal;font-size:11px;opacity:.9}
-@media(max-width:760px){.mm{grid-template-columns:1fr}.mm-branch:before{display:none}}
-.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--muted)}
+.mm-branch{position:relative;background:#f6f1e3;border:1px solid #ded5c1;border-radius:14px;padding:12px 16px}
+.mm-species{font-weight:800;font-size:16.5px;color:#0b4c39;margin-bottom:6px}
+.mm-leaves{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:5px 18px}
+.mm-leaves li{display:flex;align-items:center;gap:8px;font-size:14px}
+.mm-leaves i{width:10px;height:10px;border-radius:50%;flex:none}
+.mm-name{flex:1;color:var(--ink)}
+.mm-leaves em{font-style:normal;font-size:12px;font-weight:700}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:13.5px;color:#3b4d45}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px}
+.msgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.msgroup{background:#f6f1e3;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.msghead{font-weight:800;color:#0b4c39;margin-bottom:8px;font-size:15.5px}
+.mscount{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--gold);margin-inline-start:6px}
+.msgroup ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.msgroup li{display:flex;gap:8px;font-size:14px;align-items:flex-start;color:var(--ink)}
+.msgroup li.done{color:#2c3d35}
+.msgroup li.todo{color:#4a5a52}
+.msmark{font-family:'IBM Plex Mono',monospace;font-weight:700;color:var(--green)}
+.msgroup li.todo .msmark{color:#8a6114}
 .bars{display:grid;gap:14px}
-.barrow{display:grid;grid-template-columns:1fr;gap:6px}
-.barlabel{display:flex;justify-content:space-between;gap:12px;font-size:14px;flex-wrap:wrap}
-.barlabel .muted{color:var(--muted);font-size:12.5px}
-.bartrack{position:relative;background:#efe8d9;border-radius:10px;height:22px;overflow:hidden}
+.barlabel{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;flex-wrap:wrap;color:var(--ink)}
+.bartrack{position:relative;background:#ece5d4;border-radius:10px;height:24px;overflow:hidden}
 .barfill{height:100%;background:linear-gradient(90deg,#0f6b4f,#2f8f6b);border-radius:10px}
-.barpct{position:absolute;inset-inline-start:8px;top:0;font-size:12px;line-height:22px;font-family:'IBM Plex Mono',monospace;color:#152a22;font-weight:600}
+.barpct{position:absolute;inset-inline-start:9px;top:0;font-size:12.5px;line-height:24px;font-family:'IBM Plex Mono',monospace;color:#12241d;font-weight:700}
 .chart{width:100%;height:auto}
-.grid{stroke:#e6dfd0;stroke-width:1}
-.axis{font-size:12px;fill:#7c8a83;font-family:'IBM Plex Mono',monospace}
+.grid{stroke:#e4dcc9;stroke-width:1}
+.axis{font-size:12.5px;fill:#4a5a52;font-family:'IBM Plex Mono',monospace}
 .line{stroke:#0f6b4f;stroke-width:2.6;fill:none}
-.dot{fill:#b8862b;stroke:#fffdf8;stroke-width:2}
-table.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
-table.tbl th{text-align:right;font-size:12px;color:var(--muted);border-bottom:2px solid var(--line);padding:8px 6px;white-space:nowrap}
-table.tbl td{border-bottom:1px solid #efe9db;padding:10px 6px;vertical-align:top}
-table.tbl tr:hover td{background:#fbf6ea}
-.claim{font-size:12.8px;color:#3c4c45;max-width:520px}
-.sub{font-size:11.5px;color:var(--muted);font-weight:400}
-.mono{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5c6a63;white-space:nowrap}
-.chip{display:inline-block;color:#fff;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.dot{fill:#8a6114;stroke:#fffdf8;stroke-width:2}
+table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+table.tbl th{text-align:right;font-size:12.5px;color:#3b4d45;border-bottom:2px solid var(--line);padding:9px 6px;white-space:nowrap;font-weight:700}
+table.tbl td{border-bottom:1px solid #ebe4d4;padding:11px 6px;vertical-align:top}
+table.tbl tr:hover td{background:#faf5e8}
+.claim{font-size:13.5px;color:#28392f;max-width:520px}
+.sub{font-size:12px;color:var(--muted);font-weight:400;margin-top:2px}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#3b4d45;white-space:nowrap}
+.chip{display:inline-block;color:#fff;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:700;white-space:nowrap}
 .log{list-style:none;margin:0;padding:0;border-inline-start:3px solid var(--line);padding-inline-start:18px}
 .log li{margin-bottom:18px;position:relative}
-.log li:before{content:"";position:absolute;inset-inline-start:-25px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--gold)}
+.log li:before{content:"";position:absolute;inset-inline-start:-25px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--gold)}
+.logt{font-size:12px;color:var(--muted)}
 .logtitle{font-weight:700}
-.logbody{font-size:13.5px;color:#3c4c45}
+.logbody{font-size:14px;color:#28392f}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
-@media(max-width:860px){.grid2{grid-template-columns:1fr}}
-footer{margin-top:26px;color:var(--muted);font-size:12.5px;text-align:center}
-a{color:var(--green)}
-.note{background:#f4efe1;border-inline-start:4px solid var(--gold);padding:12px 14px;border-radius:10px;font-size:13.5px;margin-top:14px}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}.mm{grid-template-columns:1fr}.mm-core{width:120px;height:120px;font-size:16px}h1{font-size:26px}}
+footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}
+a{color:#0b5c43;font-weight:600}
+.note{background:#f4eeda;border-inline-start:4px solid var(--gold);padding:13px 15px;border-radius:10px;font-size:14px;color:#28392f}
 </style>
 </head>
 <body>
@@ -78,24 +86,23 @@ a{color:var(--green)}
   <h1>مختبر إشارات الحيوان</h1>
   <p class="sub">مشروع بحثي تراكمي لفهم إشارات الكلاب والقطط والسباع وبناء طريقة تواصل قابلة للاختبار</p>
   <div class="meta">
-    <span>آخر تحديث: 2026-12-12 18:20</span>
+    <span>آخر تحديث: 2026-12-12 18:35</span>
     <span>الدورة: 1</span>
     <span>تجارب حية: صفر</span>
     <span><a href="https://github.com/NxEG/animal-signals" style="color:#f0d9a8">المستودع على GitHub</a></span>
   </div>
 </header>
 
-<div class="kpis"><div class="kpi"><div class="kval">23%</div><div class="klab">التقدم الكلي</div></div>
-<div class="kpi"><div class="kval">16</div><div class="klab">مصادر في السجل</div></div>
-<div class="kpi"><div class="kval">13</div><div class="klab">مصادر قرأتها كاملة</div></div>
-<div class="kpi"><div class="kval">14</div><div class="klab">صفوف أدلة</div></div>
-<div class="kpi"><div class="kval">10</div><div class="klab">موارد قابلة لإعادة الاستخدام</div></div>
-<div class="kpi"><div class="kval">3</div><div class="klab">أنواع مغطاة</div></div>
-<div class="kpi"><div class="kval">0</div><div class="klab">تجارب حية</div></div></div>
+<div class="kpis"><div class="kpi"><div class="kval">8 / 20</div><div class="klab">مهام مكتبية منجزة</div><div class="ksub">عدّاد مهام محددة، كل واحدة قابلة للتحقق</div></div>
+<div class="kpi"><div class="kval">0 / 2</div><div class="klab">جولات تحقق مع حيوان</div><div class="ksub">لم تُنفذ أي جولة، والصفر مقصود</div></div>
+<div class="kpi"><div class="kval">16</div><div class="klab">مصادر في السجل</div><div class="ksub">13 مقروء كاملاً · 1 جزئي · 2 عنوان فقط</div></div>
+<div class="kpi"><div class="kval">14</div><div class="klab">صفوف أدلة</div><div class="ksub">كل صف بمصدر وحالة</div></div>
+<div class="kpi"><div class="kval">10</div><div class="klab">موارد مرشحة</div><div class="ksub">منها 8 قرأت نص ترخيصها</div></div>
+<div class="kpi"><div class="kval">3</div><div class="klab">أنواع مغطاة</div><div class="ksub">كلاب، قطط، سباع</div></div></div>
 
 <section>
   <h2><span class="n">01</span>الخريطة الذهنية</h2>
-  <p class="lead">كل نقطة إشارة واحدة، ولونها يقول حالة دليلها. الخريطة تتحدث من جدول الأدلة نفسه، لا تُرسم يدوياً.</p>
+  <p class="lead">كل سطر إشارة واحدة، ولونه يقول حالة دليلها. الخريطة تُبنى من جدول الأدلة نفسه، لا تُرسم يدوياً.</p>
   <div class="mm">
 <div class="mm-core"><span>إشارات</span><span>الحيوان</span></div>
 <div class="mm-branches">
@@ -103,146 +110,184 @@ a{color:var(--green)}
 <div class="mm-species">كلاب</div>
 <ul class="mm-leaves">
 <li><i style="background:#0f6b4f"></i><span class="mm-name">الإشارة بالإصبع والنظر</span><em style="color:#0f6b4f">مُثبت</em></li>
-<li><i style="background:#2f8f6b"></i><span class="mm-name">الكلمات المفهومة</span><em style="color:#2f8f6b">مُثبت بحدود</em></li>
+<li><i style="background:#1f7a58"></i><span class="mm-name">الكلمات المفهومة</span><em style="color:#1f7a58">مُثبت بحدود</em></li>
 <li><i style="background:#0f6b4f"></i><span class="mm-name">الكلام الموجّه للكلب</span><em style="color:#0f6b4f">مُثبت</em></li>
-<li><i style="background:#b8862b"></i><span class="mm-name">الزمجرة تحمل سياقاً</span><em style="color:#b8862b">مُرجّح</em></li>
-<li><i style="background:#c99a3f"></i><span class="mm-name">أزرار الكلمات</span><em style="color:#c99a3f">مُرجّح جزئياً</em></li>
-<li><i style="background:#8a8f8b"></i><span class="mm-name">إشارات التهدئة واللعب</span><em style="color:#8a8f8b">قيد التحقق</em></li>
+<li><i style="background:#8a6114"></i><span class="mm-name">الزمجرة تحمل سياقاً</span><em style="color:#8a6114">مُرجّح</em></li>
+<li><i style="background:#a37212"></i><span class="mm-name">أزرار الكلمات</span><em style="color:#a37212">مُرجّح جزئياً</em></li>
+<li><i style="background:#5d6b64"></i><span class="mm-name">إشارات التهدئة واللعب</span><em style="color:#5d6b64">قيد التحقق</em></li>
 </ul></div>
 <div class="mm-branch">
 <div class="mm-species">قطط</div>
 <ul class="mm-leaves">
 <li><i style="background:#0f6b4f"></i><span class="mm-name">الرمش البطيء</span><em style="color:#0f6b4f">مُثبت</em></li>
-<li><i style="background:#8a8f8b"></i><span class="mm-name">الرمش البطيء وتبني الملاجئ</span><em style="color:#8a8f8b">قيد التحقق</em></li>
-<li><i style="background:#b8862b"></i><span class="mm-name">المواء حسب السياق</span><em style="color:#b8862b">مُرجّح</em></li>
-<li><i style="background:#b8862b"></i><span class="mm-name">الخرخرة والخرخرة الاستدراجية</span><em style="color:#b8862b">مُرجّح</em></li>
+<li><i style="background:#5d6b64"></i><span class="mm-name">الرمش البطيء وتبني الملاجئ</span><em style="color:#5d6b64">قيد التحقق</em></li>
+<li><i style="background:#8a6114"></i><span class="mm-name">المواء حسب السياق</span><em style="color:#8a6114">مُرجّح</em></li>
+<li><i style="background:#8a6114"></i><span class="mm-name">الخرخرة والخرخرة الاستدراجية</span><em style="color:#8a6114">مُرجّح</em></li>
 </ul></div>
 <div class="mm-branch">
 <div class="mm-species">سباع</div>
 <ul class="mm-leaves">
 <li><i style="background:#0f6b4f"></i><span class="mm-name">هوية الزئير الفردية</span><em style="color:#0f6b4f">مُثبت</em></li>
 <li><i style="background:#0f6b4f"></i><span class="mm-name">مخزون النداءات</span><em style="color:#0f6b4f">مُثبت</em></li>
-<li><i style="background:#a8443a"></i><span class="mm-name">الزفير الاجتماعي (chuff/prusten)</span><em style="color:#a8443a">غير مُثبت</em></li>
-<li><i style="background:#a8443a"></i><span class="mm-name">حوار ثنائي الاتجاه مع سبر</span><em style="color:#a8443a">غير مُثبت</em></li>
+<li><i style="background:#9c352a"></i><span class="mm-name">الزفير الاجتماعي (chuff/prusten)</span><em style="color:#9c352a">غير مُثبت</em></li>
+<li><i style="background:#9c352a"></i><span class="mm-name">حوار ثنائي الاتجاه مع سبر</span><em style="color:#9c352a">غير مُثبت</em></li>
 </ul></div>
 </div></div>
   <div class="legend">
     <span><i style="background:#0f6b4f"></i>مُثبت</span>
-    <span><i style="background:#2f8f6b"></i>مُثبت بحدود</span>
-    <span><i style="background:#b8862b"></i>مُرجّح</span>
-    <span><i style="background:#c99a3f"></i>مُرجّح جزئياً</span>
-    <span><i style="background:#8a8f8b"></i>قيد التحقق</span>
-    <span><i style="background:#a8443a"></i>غير مُثبت</span>
+    <span><i style="background:#1f7a58"></i>مُثبت بحدود</span>
+    <span><i style="background:#8a6114"></i>مُرجّح</span>
+    <span><i style="background:#a37212"></i>مُرجّح جزئياً</span>
+    <span><i style="background:#5d6b64"></i>قيد التحقق</span>
+    <span><i style="background:#9c352a"></i>غير مُثبت</span>
   </div>
+</section>
+
+<section>
+  <h2><span class="n">02</span>عداد المهام</h2>
+  <p class="lead">المقياس هنا عدّاد لا نسبة: 20 مهمة مكتبية محددة، كل واحدة إما منجزة أو لا. التحقق مع حيوان حقيقي مسجّل منفصلاً على 2 جولات، وما زال صفراً.</p>
+  <div class="msgrid">
+<div class="msgroup">
+<div class="msghead">الأدلة <span class="mscount">3/6</span></div>
+<ul>
+<li class="done"><span class="msmark">✓</span>مراجعة أدلة الكلاب من مصادر مقروءة</li>
+<li class="done"><span class="msmark">✓</span>مراجعة أدلة القطط من مصادر مقروءة</li>
+<li class="done"><span class="msmark">✓</span>مراجعة أدلة السباع من مصادر مقروءة</li>
+<li class="todo"><span class="msmark">○</span>قراءة المصادر الأربعة التي وقفت عند عنوانها</li>
+<li class="todo"><span class="msmark">○</span>قائمة الادعاءات المتنازع عليها وسبب الخلاف</li>
+<li class="todo"><span class="msmark">○</span>جدول 25 صف أدلة على الأقل</li>
+</ul></div>
+<div class="msgroup">
+<div class="msghead">الموارد <span class="mscount">2/4</span></div>
+<ul>
+<li class="done"><span class="msmark">✓</span>سجل 10 موارد مرشحة</li>
+<li class="done"><span class="msmark">✓</span>قراءة نص ترخيص 8 موارد</li>
+<li class="todo"><span class="msmark">○</span>تدقيق ترخيص على مستوى الملف الصوتي نفسه</li>
+<li class="todo"><span class="msmark">○</span>تنزيل مجموعتين والتحقق من محتواهما</li>
+</ul></div>
+<div class="msgroup">
+<div class="msghead">التحليل الآلي <span class="mscount">1/4</span></div>
+<ul>
+<li class="done"><span class="msmark">✓</span>خطة تحليل مكتوبة</li>
+<li class="todo"><span class="msmark">○</span>سكربت ميزات قابل لإعادة التشغيل</li>
+<li class="todo"><span class="msmark">○</span>نموذج خط أساس بأرقام منشورة</li>
+<li class="todo"><span class="msmark">○</span>نموذج سياق مع تقسيم حسب الفرد ونموذج صفري</li>
+</ul></div>
+<div class="msgroup">
+<div class="msghead">البروتوكول <span class="mscount">1/4</span></div>
+<ul>
+<li class="done"><span class="msmark">✓</span>نسخة 0.1 من بروتوكول الجولتين</li>
+<li class="todo"><span class="msmark">○</span>ورقة ترميز سلوكي بمصطلحات محددة</li>
+<li class="todo"><span class="msmark">○</span>تسجيل مسبق لمعيار النجاح وحجم العينة</li>
+<li class="todo"><span class="msmark">○</span>ملف أخلاقي جاهز لمراجعة مؤسسية</li>
+</ul></div>
+<div class="msgroup">
+<div class="msghead">التشغيل <span class="mscount">1/2</span></div>
+<ul>
+<li class="done"><span class="msmark">✓</span>متتبع عام منشور ويُبنى آلياً</li>
+<li class="todo"><span class="msmark">○</span>أول تقرير ست ساعات مسلّم</li>
+</ul></div>
+</div>
 </section>
 
 <section>
   <div class="grid2">
     <div>
-      <h2><span class="n">02</span>مراحل المشروع</h2>
-      <p class="lead">الوزن يقول كم تساوي المرحلة من المسار الكلي. التحقق الميداني هو الأثقل، وما زال صفراً.</p>
-      <div class="bars">
-<div class="barrow"><div class="barlabel"><b>التأسيس ومراجعة الأدلة</b><span class="muted">مراجعة أولى للنوعيات الثلاث مع مصادر مقروءة</span></div><div class="bartrack"><div class="barfill" style="width:45.0%"></div><span class="barpct">45%</span></div></div>
-<div class="barrow"><div class="barlabel"><b>سجل الموارد القابلة لإعادة الاستخدام</b><span class="muted">عشر موارد، خمسة منها تحققت تراخيصها</span></div><div class="bartrack"><div class="barfill" style="width:30.0%"></div><span class="barpct">30%</span></div></div>
-<div class="barrow"><div class="barlabel"><b>التحليل الآلي للأصوات</b><span class="muted">خطة مكتوبة فقط، لا تحليل منشور بعد</span></div><div class="bartrack"><div class="barfill" style="width:5.0%"></div><span class="barpct">5%</span></div></div>
-<div class="barrow"><div class="barlabel"><b>بروتوكول الإشارات المتبادلة</b><span class="muted">نسخة أولى للكلب والقط، وسباع بمراقبة فقط</span></div><div class="bartrack"><div class="barfill" style="width:40.0%"></div><span class="barpct">40%</span></div></div>
-<div class="barrow"><div class="barlabel"><b>التحقق الميداني بجولتين</b><span class="muted">موقوف على مراجعة أخلاقية ومختصين؛ صفر تجارب حية</span></div><div class="bartrack"><div class="barfill" style="width:1.5%"></div><span class="barpct">0%</span></div></div>
-<div class="barrow"><div class="barlabel"><b>المتتبع العام والذاكرة التراكمية</b><span class="muted">صفحة عامة وسجل تشغيل</span></div><div class="bartrack"><div class="barfill" style="width:60.0%"></div><span class="barpct">60%</span></div></div>
-</div>
+      <h2><span class="n">03</span>منحنى المهام المنجزة</h2>
+      <p class="lead">عدد المهام المكتبية المنجزة بعد كل دورة عمل، من أصل 20. لا نقطة تُرسم إلا بعد عمل فعلي.</p>
+      <svg viewBox="0 0 1080 250" class="chart">
+<line x1="48" y1="202" x2="1032" y2="202" class="grid"/>
+<text x="38" y="206" text-anchor="end" class="axis">0</text>
+<line x1="48" y1="164" x2="1032" y2="164" class="grid"/>
+<text x="38" y="168" text-anchor="end" class="axis">5</text>
+<line x1="48" y1="125" x2="1032" y2="125" class="grid"/>
+<text x="38" y="129" text-anchor="end" class="axis">10</text>
+<line x1="48" y1="86" x2="1032" y2="86" class="grid"/>
+<text x="38" y="90" text-anchor="end" class="axis">15</text>
+<line x1="48" y1="48" x2="1032" y2="48" class="grid"/>
+<text x="38" y="52" text-anchor="end" class="axis">20</text>
+<path d="M48,148 L1032,140" class="line"/>
+<circle cx="48" cy="148" r="6" class="dot"/>
+<text x="48" y="134" text-anchor="middle" class="axis">7</text>
+<text x="48" y="234" text-anchor="middle" class="axis">2026-12-12</text>
+<circle cx="1032" cy="140" r="6" class="dot"/>
+<text x="1032" y="126" text-anchor="middle" class="axis">8</text>
+<text x="1032" y="234" text-anchor="middle" class="axis">2026-12-12</text>
+</svg>
     </div>
     <div>
-      <h2><span class="n">03</span>توزيع حالة الأدلة</h2>
-      <p class="lead">عدد الصفوف في كل حالة. الصفوف «قيد التحقق» ليست فشلاً، بل عمل قادم محدد.</p>
+      <h2><span class="n">04</span>توزيع حالة الأدلة</h2>
+      <p class="lead">عدد الصفوف في كل حالة. صفوف «قيد التحقق» ليست فشلاً، بل عمل قادم محدد.</p>
       <div class="bars">
 <div class="barrow"><div class="barlabel"><b>مُثبت</b></div><div class="bartrack"><div class="barfill" style="width:100.0%;background:#0f6b4f"></div><span class="barpct">5</span></div></div>
-<div class="barrow"><div class="barlabel"><b>مُرجّح</b></div><div class="bartrack"><div class="barfill" style="width:60.0%;background:#b8862b"></div><span class="barpct">3</span></div></div>
-<div class="barrow"><div class="barlabel"><b>قيد التحقق</b></div><div class="bartrack"><div class="barfill" style="width:40.0%;background:#8a8f8b"></div><span class="barpct">2</span></div></div>
-<div class="barrow"><div class="barlabel"><b>غير مُثبت</b></div><div class="bartrack"><div class="barfill" style="width:40.0%;background:#a8443a"></div><span class="barpct">2</span></div></div>
-<div class="barrow"><div class="barlabel"><b>مُثبت بحدود</b></div><div class="bartrack"><div class="barfill" style="width:20.0%;background:#2f8f6b"></div><span class="barpct">1</span></div></div>
-<div class="barrow"><div class="barlabel"><b>مُرجّح جزئياً</b></div><div class="bartrack"><div class="barfill" style="width:20.0%;background:#c99a3f"></div><span class="barpct">1</span></div></div>
+<div class="barrow"><div class="barlabel"><b>مُرجّح</b></div><div class="bartrack"><div class="barfill" style="width:60.0%;background:#8a6114"></div><span class="barpct">3</span></div></div>
+<div class="barrow"><div class="barlabel"><b>قيد التحقق</b></div><div class="bartrack"><div class="barfill" style="width:40.0%;background:#5d6b64"></div><span class="barpct">2</span></div></div>
+<div class="barrow"><div class="barlabel"><b>غير مُثبت</b></div><div class="bartrack"><div class="barfill" style="width:40.0%;background:#9c352a"></div><span class="barpct">2</span></div></div>
+<div class="barrow"><div class="barlabel"><b>مُثبت بحدود</b></div><div class="bartrack"><div class="barfill" style="width:20.0%;background:#1f7a58"></div><span class="barpct">1</span></div></div>
+<div class="barrow"><div class="barlabel"><b>مُرجّح جزئياً</b></div><div class="bartrack"><div class="barfill" style="width:20.0%;background:#a37212"></div><span class="barpct">1</span></div></div>
 </div>
     </div>
   </div>
 </section>
 
 <section>
-  <h2><span class="n">04</span>منحنى التقدم</h2>
-  <p class="lead">نسبة التقدم الكلية بعد كل دورة عمل، محسوبة من أوزان المراحل. لا نقطة تُرسم إلا بعد عمل فعلي.</p>
-  <svg viewBox="0 0 1080 240" class="chart">
-<line x1="46" y1="194" x2="1034" y2="194" class="grid"/>
-<text x="36" y="198" text-anchor="end" class="axis">0%</text>
-<line x1="46" y1="157" x2="1034" y2="157" class="grid"/>
-<text x="36" y="161" text-anchor="end" class="axis">25%</text>
-<line x1="46" y1="120" x2="1034" y2="120" class="grid"/>
-<text x="36" y="124" text-anchor="end" class="axis">50%</text>
-<line x1="46" y1="83" x2="1034" y2="83" class="grid"/>
-<text x="36" y="87" text-anchor="end" class="axis">75%</text>
-<line x1="46" y1="46" x2="1034" y2="46" class="grid"/>
-<text x="36" y="50" text-anchor="end" class="axis">100%</text>
-<circle cx="540" cy="160" r="6" class="dot"/>
-<text x="540" y="146" text-anchor="middle" class="axis">23%</text>
-<text x="540" y="226" text-anchor="middle" class="axis">2026-12-12</text>
-</svg>
-</section>
-
-<section>
   <h2><span class="n">05</span>جدول الأدلة</h2>
-  <p class="lead">الادعاء، حالته، ومصدره. المصدر بعمود «قرأت النص» = نعم يعني أنني قرأت الملخص والنتائج، و«لا» يعني أنني وقفت عند العنوان فقط.</p>
+  <p class="lead">الادعاء وحالته ومصدره. عمود «ما قرأته» في جدول المصادر يقول بالضبط: النص كاملاً، أو جزءاً منه، أو العنوان فقط.</p>
   <table class="tbl"><thead><tr><th>#</th><th>النوع</th><th>القناة</th><th>الإشارة</th><th>الادعاء</th><th>الحالة</th><th>المصدر</th></tr></thead><tbody>
 <tr><td class="mono">E01</td><td>كلاب</td><td>بصري</td><td><b>الإشارة بالإصبع والنظر</b></td><td class="claim">الكلب يتابع إشارات الإنسان البصرية (الإصبع والنظر) ويستخدمها لتحديد هدف أو مكان، وهذا من أقوى ما ثبت في تواصل الكلب مع الإنسان</td><td><span class="chip" style="background:#0f6b4f">مُثبت</span></td><td class="mono">S02</td></tr>
-<tr><td class="mono">E02</td><td>كلاب</td><td>صوتي</td><td><b>الكلمات المفهومة</b></td><td class="claim">متوسط كلب البيت يفهم عدداً محدوداً من أوامر الحركة؛ التقارير الشعبية تتكلم عن 30 إلى 150 كلمة بينما التجارب المحكمة تعطي أرقاماً أقل بكثير، والاستثناءات (ريكو 200 اسم ولعبة وتشيسر أكثر من 1000) حالات نادرة</td><td><span class="chip" style="background:#2f8f6b">مُثبت بحدود</span></td><td class="mono">S02</td></tr>
+<tr><td class="mono">E02</td><td>كلاب</td><td>صوتي</td><td><b>الكلمات المفهومة</b></td><td class="claim">متوسط كلب البيت يفهم عدداً محدوداً من أوامر الحركة؛ التقارير الشعبية تتكلم عن 30 إلى 150 كلمة بينما التجارب المحكمة تعطي أرقاماً أقل بكثير، والاستثناءات (ريكو 200 اسم ولعبة وتشيسر أكثر من 1000) حالات نادرة</td><td><span class="chip" style="background:#1f7a58">مُثبت بحدود</span></td><td class="mono">S02</td></tr>
 <tr><td class="mono">E03</td><td>كلاب</td><td>صوتي</td><td><b>الكلام الموجّه للكلب</b></td><td class="claim">الإنسان يبطئ كلامه ويقصّر جمله حين يكلم كلبه؛ معدل إنتاج الكلب 2 ± 1.1 حدث/ثانية مقابل 4 ± 1.9 مقطع/ثانية لكلام البشر، والكلام الموجّه للكلب يقع بينهما عند 3 ± 1.6 هرتز، وفهم الكلب يعتمد على تتبع إيقاع أبطأ (دلتا) من الإنسان (ثيتا)</td><td><span class="chip" style="background:#0f6b4f">مُثبت</span></td><td class="mono">S05</td></tr>
-<tr><td class="mono">E04</td><td>كلاب</td><td>صوتي</td><td><b>الزمجرة تحمل سياقاً</b></td><td class="claim">الزمجرة ليست صوتاً واحداً؛ البشر يفرقون بين زمجرة اللعب وزمجرة حراسة الطعام بمعدل أعلى من الصدفة، ما يعني أن الزمجرة تحمل معلومة سياقية</td><td><span class="chip" style="background:#b8862b">مُرجّح</span></td><td class="mono">S13</td></tr>
-<tr><td class="mono">E05</td><td>كلاب</td><td>جهاز وسيط</td><td><b>أزرار الكلمات</b></td><td class="claim">ضغطات الكلاب على أزرار الصوت ليست عشوائية على مستوى المجموعة، وبعض تركيبات الزرين تتكرر أكثر من الصدفة، وليست مجرد تكرار لضغطات المالك؛ لكن هذا يثبت أنها مقصودة لا أنها لغة بقواعد</td><td><span class="chip" style="background:#c99a3f">مُرجّح جزئياً</span></td><td class="mono">S03 · S04</td></tr>
-<tr><td class="mono">E06</td><td>كلاب</td><td>بصري</td><td><b>إشارات التهدئة واللعب</b></td><td class="claim">مخزون إشارات الكلب الاجتماعية (انحناء اللعب، لعق الأنف، إدارة الرأس) موصوف في الإيثولوجيا لكن قليل منه مُختبر تجريبياً كإشارة مُرسلة ومقروءة</td><td><span class="chip" style="background:#8a8f8b">قيد التحقق</span></td><td class="mono"></td></tr>
+<tr><td class="mono">E04</td><td>كلاب</td><td>صوتي</td><td><b>الزمجرة تحمل سياقاً</b></td><td class="claim">الزمجرة ليست صوتاً واحداً؛ البشر يفرقون بين زمجرة اللعب وزمجرة حراسة الطعام بمعدل أعلى من الصدفة، ما يعني أن الزمجرة تحمل معلومة سياقية</td><td><span class="chip" style="background:#8a6114">مُرجّح</span></td><td class="mono">S13</td></tr>
+<tr><td class="mono">E05</td><td>كلاب</td><td>جهاز وسيط</td><td><b>أزرار الكلمات</b></td><td class="claim">ضغطات الكلاب على أزرار الصوت ليست عشوائية على مستوى المجموعة، وبعض تركيبات الزرين تتكرر أكثر من الصدفة، وليست مجرد تكرار لضغطات المالك؛ لكن هذا يثبت أنها مقصودة لا أنها لغة بقواعد</td><td><span class="chip" style="background:#a37212">مُرجّح جزئياً</span></td><td class="mono">S03 · S04</td></tr>
+<tr><td class="mono">E06</td><td>كلاب</td><td>بصري</td><td><b>إشارات التهدئة واللعب</b></td><td class="claim">مخزون إشارات الكلب الاجتماعية (انحناء اللعب، لعق الأنف، إدارة الرأس) موصوف في الإيثولوجيا لكن قليل منه مُختبر تجريبياً كإشارة مُرسلة ومقروءة</td><td><span class="chip" style="background:#5d6b64">قيد التحقق</span></td><td class="mono"></td></tr>
 <tr><td class="mono">E07</td><td>قطط</td><td>بصري</td><td><b>الرمش البطيء</b></td><td class="claim">القط يرمش ببطء أكثر استجابة لرمش المالك البطيء، ويقترب أكثر من شخص غريب بعد تبادل رمش بطيء مقارنة بوجه محايد؛ أي أنه إشارة تواصل إيجابية بين النوعين</td><td><span class="chip" style="background:#0f6b4f">مُثبت</span></td><td class="mono">S06</td></tr>
-<tr><td class="mono">E08</td><td>قطط</td><td>بصري</td><td><b>الرمش البطيء وتبني الملاجئ</b></td><td class="claim">الرمش البطيء مرتبط بتبنٍّ أسرع لقطط الملاجئ بحسب عنوان الدراسة، ولم أقرأ التفاصيل الكاملة بعد</td><td><span class="chip" style="background:#8a8f8b">قيد التحقق</span></td><td class="mono">S07</td></tr>
-<tr><td class="mono">E09</td><td>قطط</td><td>صوتي</td><td><b>المواء حسب السياق</b></td><td class="claim">لحن المواء (تغير النغمة والتردد الأساسي والمدة) يختلف باختلاف السياق والحالة، والبشر يقرأون بعض هذه الفروق أعلى من الصدفة لكن ليس كلها</td><td><span class="chip" style="background:#b8862b">مُرجّح</span></td><td class="mono">S08</td></tr>
-<tr><td class="mono">E10</td><td>قطط</td><td>صوتي</td><td><b>الخرخرة والخرخرة الاستدراجية</b></td><td class="claim">الخرخرة العادية إشارة إيجابية، وهناك نمط استدراجي يحمل مكوّناً عالي التردد يزيد إلحاح الإنسان؛ أما فكرة أن تردد 25 هرتز يشفي العظام فليست مُثبتة</td><td><span class="chip" style="background:#b8862b">مُرجّح</span></td><td class="mono">S06</td></tr>
+<tr><td class="mono">E08</td><td>قطط</td><td>بصري</td><td><b>الرمش البطيء وتبني الملاجئ</b></td><td class="claim">الرمش البطيء مرتبط بتبنٍّ أسرع لقطط الملاجئ بحسب عنوان الدراسة، ولم أقرأ التفاصيل الكاملة بعد</td><td><span class="chip" style="background:#5d6b64">قيد التحقق</span></td><td class="mono">S07</td></tr>
+<tr><td class="mono">E09</td><td>قطط</td><td>صوتي</td><td><b>المواء حسب السياق</b></td><td class="claim">لحن المواء (تغير النغمة والتردد الأساسي والمدة) يختلف باختلاف السياق والحالة، والبشر يقرأون بعض هذه الفروق أعلى من الصدفة لكن ليس كلها</td><td><span class="chip" style="background:#8a6114">مُرجّح</span></td><td class="mono">S08</td></tr>
+<tr><td class="mono">E10</td><td>قطط</td><td>صوتي</td><td><b>الخرخرة والخرخرة الاستدراجية</b></td><td class="claim">الخرخرة العادية إشارة إيجابية، وهناك نمط استدراجي يحمل مكوّناً عالي التردد يزيد إلحاح الإنسان؛ أما فكرة أن تردد 25 هرتز يشفي العظام فليست مُثبتة</td><td><span class="chip" style="background:#8a6114">مُرجّح</span></td><td class="mono">S06</td></tr>
 <tr><td class="mono">E11</td><td>سباع</td><td>صوتي</td><td><b>هوية الزئير الفردية</b></td><td class="claim">زئير الأسد البالغ يحمل بصمة فردية تسمح بالتعرف على الفرد؛ نموذج آلي صنّف أنواع الزئير بدقة 84.7% ونوع النداء بدقة 95.4%، وتحسّن التعرف على الأفراد إلى F1 = 0.87 مقابل 0.80 بالتصنيف اليدوي</td><td><span class="chip" style="background:#0f6b4f">مُثبت</span></td><td class="mono">S09 · S10</td></tr>
 <tr><td class="mono">E12</td><td>سباع</td><td>صوتي</td><td><b>مخزون النداءات</b></td><td class="claim">مراجعة منهجية وجدت 51 دراسة فقط تغطي 40 نوعاً غير مستأنس، و32 نوعاً بلا أي دراسة صوتية خاصة به؛ المخزون الأساسي مشترك بين الأنواع مع تنويعات، وأكثر ما دُرس هو الأسد والفهد</td><td><span class="chip" style="background:#0f6b4f">مُثبت</span></td><td class="mono">S01</td></tr>
-<tr><td class="mono">E13</td><td>سباع</td><td>صوتي</td><td><b>الزفير الاجتماعي (chuff/prusten)</b></td><td class="claim">يوصف في النمور كإشارة تحية اجتماعية، لكن الأدلة المنشورة وصفية وقليلة ولا تكفي لبناء بروتوكول إرسال ورد عليها</td><td><span class="chip" style="background:#a8443a">غير مُثبت</span></td><td class="mono">S01</td></tr>
-<tr><td class="mono">E14</td><td>سباع</td><td>ثنائي الاتجاه</td><td><b>حوار ثنائي الاتجاه مع سبر</b></td><td class="claim">لا يوجد دليل منشور على تبادل إشارات ثنائي الاتجاه مع سباع برية، والتفاعل المباشر محظور قانونياً وأخلاقياً في معظم الولايات القضائية</td><td><span class="chip" style="background:#a8443a">غير مُثبت</span></td><td class="mono">S01</td></tr>
+<tr><td class="mono">E13</td><td>سباع</td><td>صوتي</td><td><b>الزفير الاجتماعي (chuff/prusten)</b></td><td class="claim">يوصف في النمور كإشارة تحية اجتماعية، لكن الأدلة المنشورة وصفية وقليلة ولا تكفي لبناء بروتوكول إرسال ورد عليها</td><td><span class="chip" style="background:#9c352a">غير مُثبت</span></td><td class="mono">S01</td></tr>
+<tr><td class="mono">E14</td><td>سباع</td><td>ثنائي الاتجاه</td><td><b>حوار ثنائي الاتجاه مع سبر</b></td><td class="claim">لا يوجد دليل منشور على تبادل إشارات ثنائي الاتجاه مع سباع برية، والتفاعل المباشر محظور قانونياً وأخلاقياً في معظم الولايات القضائية</td><td><span class="chip" style="background:#9c352a">غير مُثبت</span></td><td class="mono">S01</td></tr>
 </tbody></table>
 </section>
 
 <section>
-  <h2><span class="n">06</span>سجل الموارد القابلة لإعادة الاستخدام</h2>
-  <p class="lead">لا نعيد توزيع أي صوت؛ ننشر التحليل فقط، ونشير إلى الأصل وترخيصه.</p>
-  <table class="tbl"><thead><tr><th>#</th><th>المورد</th><th>النوع</th><th>الترخيص</th><th>الاستخدام</th><th>تحقق</th></tr></thead><tbody>
-<tr><td class="mono">R01</td><td><b>AudioSet</b></td><td>بيانات صوتية موسومة</td><td class="claim">CC BY 4.0 للمجموعة و CC BY-SA 4.0 للتصنيف</td><td class="claim">تمثيلات صوتية ومقاطع مرشحة للتصنيف</td><td class="mono">✓</td></tr>
-<tr><td class="mono">R02</td><td><b>ESC-50</b></td><td>2000 مقطع بيئي 5 ثوان</td><td class="claim">CC BY-NC 3.0 للمجموعة وتراخيص فردية CC0 و CC-BY للمقاطع</td><td class="claim">خط أساس للتصنيف ومقارنة النماذج</td><td class="mono">✓</td></tr>
-<tr><td class="mono">R03</td><td><b>BEANS</b></td><td>معيار تقييم أصوات الحيوان</td><td class="claim">كود MIT</td><td class="claim">تقييم منصف للنماذج</td><td class="mono">✓</td></tr>
-<tr><td class="mono">R04</td><td><b>AVEX</b></td><td>مكتبة ترميز أصوات الحيوان</td><td class="claim">كود MIT</td><td class="claim">استخراج تمثيلات للصوت</td><td class="mono">✓</td></tr>
-<tr><td class="mono">R05</td><td><b>animal2vec</b></td><td>محوّل ذاتي الإشراف للصوت الخام</td><td class="claim">كود MIT</td><td class="claim">تدريب مسبق على صوت قليل الوسم</td><td class="mono">✓</td></tr>
-<tr><td class="mono">R06</td><td><b>alp-data</b></td><td>واجهة موحدة لأكثر من 35 مجموعة صوتية</td><td class="claim">كود MIT</td><td class="claim">الوصول للمجموعات بترخيص كل مجموعة</td><td class="mono">✓</td></tr>
-<tr><td class="mono">R07</td><td><b>Macaulay Library</b></td><td>أرشيف صوت وفيديو</td><td class="claim">ترخيص لكل أصل ولا تحميل شخصي</td><td class="claim">لا نستخدمه قبل الحصول على إذن</td><td class="mono">✓</td></tr>
-<tr><td class="mono">R08</td><td><b>DASA</b></td><td>أرشيف أصوات الحيوان الرقمي</td><td class="claim">ترخيص لكل مجموعة وقد يوجد حجب مؤقت</td><td class="claim">مصدر محتمل للأسود</td><td class="mono">✓</td></tr>
-<tr><td class="mono">R09</td><td><b>Meowsic corpus</b></td><td>مدونة مواء قطط</td><td class="claim">بحسب اتفاق بحثي</td><td class="claim">تحليل لحن المواء</td><td class="mono">—</td></tr>
-<tr><td class="mono">R10</td><td><b>Wikimedia Commons</b></td><td>تسجيلات حرة</td><td class="claim">ترخيص لكل ملف CC0 أو CC BY</td><td class="claim">بناء مجموعة صغيرة قابلة لإعادة الإنتاج</td><td class="mono">—</td></tr>
+  <h2><span class="n">06</span>الموارد المرشحة</h2>
+  <p class="lead">10 مورداً مرشحاً، منها 8 قرأت نص ترخيصها. عمود «نطاق الترخيص» يفصل بين ترخيص الكود وترخيص الصوت: ترخيص مفتوح على مكتبة برمجية لا يجعل التسجيلات الصوتية حرة.</p>
+  <table class="tbl"><thead><tr><th>#</th><th>المورد</th><th>النوع</th><th>نطاق الترخيص</th><th>الترخيص المقروء</th><th>الاستخدام المخطط</th><th>قرأت الترخيص</th></tr></thead><tbody>
+<tr><td class="mono">R01</td><td><b>AudioSet</b></td><td>بيانات صوتية موسومة</td><td class="mono">بيانات صوتية</td><td class="claim">CC BY 4.0 للمجموعة و CC BY-SA 4.0 للتصنيف</td><td class="claim">تمثيلات ومقاطع مرشحة للتصنيف</td><td class="mono">✓</td></tr>
+<tr><td class="mono">R02</td><td><b>ESC-50</b></td><td>2000 مقطع بيئي 5 ثوان</td><td class="mono">بيانات صوتية</td><td class="claim">CC BY-NC 3.0 للمجموعة وتراخيص فردية CC0 و CC-BY للمقاطع</td><td class="claim">خط أساس للتصنيف غير تجاري</td><td class="mono">✓</td></tr>
+<tr><td class="mono">R03</td><td><b>BEANS</b></td><td>معيار تقييم أصوات الحيوان</td><td class="mono">كود فقط</td><td class="claim">كود MIT</td><td class="claim">تقييم منصف للنماذج</td><td class="mono">✓</td></tr>
+<tr><td class="mono">R04</td><td><b>AVEX</b></td><td>مكتبة ترميز أصوات الحيوان</td><td class="mono">كود فقط</td><td class="claim">كود MIT</td><td class="claim">استخراج تمثيلات</td><td class="mono">✓</td></tr>
+<tr><td class="mono">R05</td><td><b>animal2vec</b></td><td>محوّل ذاتي الإشراف للصوت الخام</td><td class="mono">كود فقط</td><td class="claim">كود MIT</td><td class="claim">تدريب مسبق</td><td class="mono">✓</td></tr>
+<tr><td class="mono">R06</td><td><b>alp-data</b></td><td>واجهة لأكثر من 35 مجموعة صوتية</td><td class="mono">كود فقط</td><td class="claim">كود MIT وبيانات كل مجموعة بترخيصها</td><td class="claim">الوصول المنظم للمجموعات</td><td class="mono">✓</td></tr>
+<tr><td class="mono">R07</td><td><b>Macaulay Library</b></td><td>أرشيف صوت وفيديو</td><td class="mono">بيانات صوتية</td><td class="claim">ترخيص لكل أصل ولا تحميل شخصي</td><td class="claim">لا يُستخدم قبل إذن مكتوب</td><td class="mono">✓</td></tr>
+<tr><td class="mono">R08</td><td><b>DASA</b></td><td>أرشيف أصوات الحيوان الرقمي</td><td class="mono">بيانات صوتية</td><td class="claim">ترخيص لكل مجموعة وقد يوجد حجب مؤقت</td><td class="claim">مصدر محتمل للأسود</td><td class="mono">✓</td></tr>
+<tr><td class="mono">R09</td><td><b>Meowsic corpus</b></td><td>مدونة مواء قطط</td><td class="mono">بيانات صوتية</td><td class="claim">بحسب اتفاق بحثي</td><td class="claim">تحليل لحن المواء</td><td class="mono">—</td></tr>
+<tr><td class="mono">R10</td><td><b>Wikimedia Commons</b></td><td>تسجيلات حرة</td><td class="mono">بيانات صوتية</td><td class="claim">ترخيص لكل ملف CC0 أو CC BY</td><td class="claim">مجموعة صغيرة قابلة لإعادة الإنتاج</td><td class="mono">—</td></tr>
 </tbody></table>
 </section>
 
 <section>
   <h2><span class="n">07</span>المصادر</h2>
-  <p class="lead">كل رابط هنا فُتح فعلاً. ما لم يُفتح لا يُدرج كدليل.</p>
-  <table class="tbl"><thead><tr><th>#</th><th>المصدر</th><th>الدورية والسنة</th><th>النوع</th><th>قرأت النص</th><th>الرابط</th></tr></thead><tbody>
-<tr><td class="mono">S01</td><td><b>Felidae review 2026</b><div class="sub">Form and function of acoustic communication in the Felidae - a systematic review and conservation outlook</div></td><td>Bioacoustics 35(3):341-378 · 2026</td><td>مراجعة منهجية</td><td class="mono">نعم</td><td><a href="https://www.tandfonline.com/doi/full/10.1080/09524622.2026.2648721" target="_blank" rel="noopener">فتح</a></td></tr>
-<tr><td class="mono">S02</td><td><b>Dogs understand 2025</b><div class="sub">Do dogs understand? Contrasting anecdotal reports neuroimaging and behavioural evidence on language comprehension</div></td><td>Biologia Futura 76:249-257 · 2025</td><td>مراجعة</td><td class="mono">نعم</td><td><a href="https://doi.org/10.1007/s42977-025-00275-1" target="_blank" rel="noopener">فتح</a></td></tr>
-<tr><td class="mono">S03</td><td><b>Soundboard two-button 2024</b><div class="sub">Soundboard-trained dogs produce non-accidental non-random and non-imitative two-button combinations</div></td><td>Scientific Reports · 2024</td><td>تجريبي</td><td class="mono">نعم</td><td><a href="https://www.nature.com/articles/s41598-024-79517-6" target="_blank" rel="noopener">فتح</a></td></tr>
-<tr><td class="mono">S04</td><td><b>Soundboard comprehension 2024</b><div class="sub">How do soundboard-trained dogs respond to human button presses? An investigation into word comprehension</div></td><td>PLOS ONE · 2024</td><td>تجريبي</td><td class="mono">نعم</td><td><a href="https://doi.org/10.1371/journal.pone.0307189" target="_blank" rel="noopener">فتح</a></td></tr>
-<tr><td class="mono">S05</td><td><b>Dog-human vocal tuning 2024</b><div class="sub">Dog-human vocal interactions match dogs sensory-motor tuning</div></td><td>PLOS Biology 22(10):e3002789 · 2024</td><td>تجريبي</td><td class="mono">نعم</td><td><a href="https://doi.org/10.1371/journal.pbio.3002789" target="_blank" rel="noopener">فتح</a></td></tr>
-<tr><td class="mono">S06</td><td><b>Slow blink 2020</b><div class="sub">The role of cat eye narrowing movements in cat-human communication</div></td><td>Scientific Reports 10:16503 · 2020</td><td>تجريبي</td><td class="mono">نعم</td><td><a href="https://www.nature.com/articles/s41598-020-73426-0" target="_blank" rel="noopener">فتح</a></td></tr>
-<tr><td class="mono">S07</td><td><b>Shelter slow blink 2020</b><div class="sub">Slow Blink Eye Closure in Shelter Cats Is Related to Quicker Adoption</div></td><td>Animals 10(12):2256 · 2020</td><td>تجريبي</td><td class="mono">جزئي</td><td><a href="https://www.mdpi.com/2076-2615/10/12/2256" target="_blank" rel="noopener">فتح</a></td></tr>
-<tr><td class="mono">S08</td><td><b>Meowsic melody 2019</b><div class="sub">Melody matters: an acoustic study of domestic cat meows in six contexts and four mental states</div></td><td>PeerJ Preprints · 2019</td><td>مسودة بحثية</td><td class="mono">نعم</td><td><a href="https://doi.org/10.7287/peerj.preprints.27926v1" target="_blank" rel="noopener">فتح</a></td></tr>
-<tr><td class="mono">S09</td><td><b>Roar Data 2025</b><div class="sub">Roar Data: Redefining a Lions Roar Using Machine Learning</div></td><td>Ecology and Evolution · 2025</td><td>تجريبي</td><td class="mono">نعم</td><td><a href="https://onlinelibrary.wiley.com/doi/full/10.1002/ece3.72474" target="_blank" rel="noopener">فتح</a></td></tr>
-<tr><td class="mono">S10</td><td><b>Wijers 2020</b><div class="sub">Vocal discrimination of African lions and its potential for collar-free tracking</div></td><td>Bioacoustics 30(5) · 2020</td><td>تجريبي</td><td class="mono">لا</td><td><a href="https://doi.org/10.1080/09524622.2020.1829050" target="_blank" rel="noopener">فتح</a></td></tr>
-<tr><td class="mono">S11</td><td><b>AudioSet</b><div class="sub">AudioSet download and licensing page</div></td><td>Google Research · 2021</td><td>بيانات</td><td class="mono">نعم</td><td><a href="https://research.google.com/audioset/download.html" target="_blank" rel="noopener">فتح</a></td></tr>
-<tr><td class="mono">S12</td><td><b>ESC-50</b><div class="sub">ESC-50 dataset licence file</div></td><td>GitHub · 2025</td><td>بيانات</td><td class="mono">نعم</td><td><a href="https://github.com/karolpiczak/ESC-50" target="_blank" rel="noopener">فتح</a></td></tr>
-<tr><td class="mono">S13</td><td><b>Growls 2017</b><div class="sub">Dog growls express various contextual and affective content for human listeners</div></td><td>Royal Society Open Science 4:170134 · 2017</td><td>تجريبي</td><td class="mono">لا</td><td><a href="https://doi.org/10.1098/rsos.170134" target="_blank" rel="noopener">فتح</a></td></tr>
-<tr><td class="mono">S14</td><td><b>Big Cat Public Safety Act</b><div class="sub">50 CFR Part 14 Subpart K - Captive Wildlife Safety Act as amended by the Big Cat Public Safety Act</div></td><td>eCFR · 2022</td><td>قانون</td><td class="mono">نعم</td><td><a href="https://www.ecfr.gov/current/title-50/chapter-I/subchapter-B/part-14/subpart-K" target="_blank" rel="noopener">فتح</a></td></tr>
-<tr><td class="mono">S15</td><td><b>DASA policy</b><div class="sub">Digital Animal Sound Archive Data Policy v1.1</div></td><td>DASA · 2025</td><td>سياسة بيانات</td><td class="mono">نعم</td><td><a href="https://dasa.naturalsciences.be/content/dasa_datapolicy.pdf" target="_blank" rel="noopener">فتح</a></td></tr>
-<tr><td class="mono">S16</td><td><b>Macaulay terms</b><div class="sub">Request and download media from the Macaulay Library</div></td><td>Cornell Lab help center · 2025</td><td>سياسة بيانات</td><td class="mono">نعم</td><td><a href="https://support.ebird.org/en/support/solutions/articles/48001064551-using-and-requesting-media" target="_blank" rel="noopener">فتح</a></td></tr>
+  <p class="lead">16 مصدراً: 13 قرأت نصها كاملاً، 1 جزءاً منها، 2 وقفت عند عنوانها فقط. ما لم يُفتح لا يُدرج كدليل.</p>
+  <table class="tbl"><thead><tr><th>#</th><th>المصدر</th><th>الدورية والسنة</th><th>النوع</th><th>ما قرأته</th><th>الرابط</th></tr></thead><tbody>
+<tr><td class="mono">S01</td><td><b>Felidae review 2026</b><div class="sub">Form and function of acoustic communication in the Felidae - a systematic review and conservation outlook</div></td><td>Bioacoustics 35(3):341-378 · 2026</td><td>مراجعة منهجية</td><td>النص كاملاً</td><td><a href="https://www.tandfonline.com/doi/full/10.1080/09524622.2026.2648721" target="_blank" rel="noopener">فتح</a></td></tr>
+<tr><td class="mono">S02</td><td><b>Dogs understand 2025</b><div class="sub">Do dogs understand? Contrasting anecdotal reports neuroimaging and behavioural evidence on language comprehension</div></td><td>Biologia Futura 76:249-257 · 2025</td><td>مراجعة</td><td>النص كاملاً</td><td><a href="https://doi.org/10.1007/s42977-025-00275-1" target="_blank" rel="noopener">فتح</a></td></tr>
+<tr><td class="mono">S03</td><td><b>Soundboard two-button 2024</b><div class="sub">Soundboard-trained dogs produce non-accidental non-random and non-imitative two-button combinations</div></td><td>Scientific Reports · 2024</td><td>تجريبي</td><td>النص كاملاً</td><td><a href="https://www.nature.com/articles/s41598-024-79517-6" target="_blank" rel="noopener">فتح</a></td></tr>
+<tr><td class="mono">S04</td><td><b>Soundboard comprehension 2024</b><div class="sub">How do soundboard-trained dogs respond to human button presses? An investigation into word comprehension</div></td><td>PLOS ONE · 2024</td><td>تجريبي</td><td>النص كاملاً</td><td><a href="https://doi.org/10.1371/journal.pone.0307189" target="_blank" rel="noopener">فتح</a></td></tr>
+<tr><td class="mono">S05</td><td><b>Dog-human vocal tuning 2024</b><div class="sub">Dog-human vocal interactions match dogs sensory-motor tuning</div></td><td>PLOS Biology 22(10):e3002789 · 2024</td><td>تجريبي</td><td>النص كاملاً</td><td><a href="https://doi.org/10.1371/journal.pbio.3002789" target="_blank" rel="noopener">فتح</a></td></tr>
+<tr><td class="mono">S06</td><td><b>Slow blink 2020</b><div class="sub">The role of cat eye narrowing movements in cat-human communication</div></td><td>Scientific Reports 10:16503 · 2020</td><td>تجريبي</td><td>النص كاملاً</td><td><a href="https://www.nature.com/articles/s41598-020-73426-0" target="_blank" rel="noopener">فتح</a></td></tr>
+<tr><td class="mono">S07</td><td><b>Shelter slow blink 2020</b><div class="sub">Slow Blink Eye Closure in Shelter Cats Is Related to Quicker Adoption</div></td><td>Animals 10(12):2256 · 2020</td><td>تجريبي</td><td>جزءاً منه</td><td><a href="https://www.mdpi.com/2076-2615/10/12/2256" target="_blank" rel="noopener">فتح</a></td></tr>
+<tr><td class="mono">S08</td><td><b>Meowsic melody 2019</b><div class="sub">Melody matters: an acoustic study of domestic cat meows in six contexts and four mental states</div></td><td>PeerJ Preprints · 2019</td><td>مسودة بحثية</td><td>النص كاملاً</td><td><a href="https://doi.org/10.7287/peerj.preprints.27926v1" target="_blank" rel="noopener">فتح</a></td></tr>
+<tr><td class="mono">S09</td><td><b>Roar Data 2025</b><div class="sub">Roar Data: Redefining a Lions Roar Using Machine Learning</div></td><td>Ecology and Evolution · 2025</td><td>تجريبي</td><td>النص كاملاً</td><td><a href="https://onlinelibrary.wiley.com/doi/full/10.1002/ece3.72474" target="_blank" rel="noopener">فتح</a></td></tr>
+<tr><td class="mono">S10</td><td><b>Wijers 2020</b><div class="sub">Vocal discrimination of African lions and its potential for collar-free tracking</div></td><td>Bioacoustics 30(5) · 2020</td><td>تجريبي</td><td>العنوان فقط</td><td><a href="https://doi.org/10.1080/09524622.2020.1829050" target="_blank" rel="noopener">فتح</a></td></tr>
+<tr><td class="mono">S11</td><td><b>AudioSet</b><div class="sub">AudioSet download and licensing page</div></td><td>Google Research · 2021</td><td>بيانات</td><td>النص كاملاً</td><td><a href="https://research.google.com/audioset/download.html" target="_blank" rel="noopener">فتح</a></td></tr>
+<tr><td class="mono">S12</td><td><b>ESC-50</b><div class="sub">ESC-50 dataset licence file</div></td><td>GitHub · 2025</td><td>بيانات</td><td>النص كاملاً</td><td><a href="https://github.com/karolpiczak/ESC-50" target="_blank" rel="noopener">فتح</a></td></tr>
+<tr><td class="mono">S13</td><td><b>Growls 2017</b><div class="sub">Dog growls express various contextual and affective content for human listeners</div></td><td>Royal Society Open Science 4:170134 · 2017</td><td>تجريبي</td><td>العنوان فقط</td><td><a href="https://doi.org/10.1098/rsos.170134" target="_blank" rel="noopener">فتح</a></td></tr>
+<tr><td class="mono">S14</td><td><b>Big Cat Public Safety Act</b><div class="sub">50 CFR Part 14 Subpart K - Captive Wildlife Safety Act as amended by the Big Cat Public Safety Act</div></td><td>eCFR · 2022</td><td>قانون</td><td>النص كاملاً</td><td><a href="https://www.ecfr.gov/current/title-50/chapter-I/subchapter-B/part-14/subpart-K" target="_blank" rel="noopener">فتح</a></td></tr>
+<tr><td class="mono">S15</td><td><b>DASA policy</b><div class="sub">Digital Animal Sound Archive Data Policy v1.1</div></td><td>DASA · 2025</td><td>سياسة بيانات</td><td>النص كاملاً</td><td><a href="https://dasa.naturalsciences.be/content/dasa_datapolicy.pdf" target="_blank" rel="noopener">فتح</a></td></tr>
+<tr><td class="mono">S16</td><td><b>Macaulay terms</b><div class="sub">Request and download media from the Macaulay Library</div></td><td>Cornell Lab help center · 2025</td><td>سياسة بيانات</td><td>النص كاملاً</td><td><a href="https://support.ebird.org/en/support/solutions/articles/48001064551-using-and-requesting-media" target="_blank" rel="noopener">فتح</a></td></tr>
 </tbody></table>
 </section>
 
@@ -250,6 +295,7 @@ a{color:var(--green)}
   <h2><span class="n">08</span>سجل التشغيل</h2>
   <p class="lead">الذاكرة التراكمية للمشروع: ماذا تغيّر في كل دورة.</p>
   <ol class="log">
+<li><div class="logt mono">2026-12-12 18:35</div><div class="logtitle">تصحيح المقاييس والصفحة</div><div class="logbody">استُبدلت النسبة الموزونة بعدّاد مهام محدد: 20 مهمة مكتبية قابلة للتحقق، وجولات التحقق الحي على حدة بصفر. صُنّف سجل الموارد إلى مرشحات ونطاق ترخيص لكل مورد، ورُفع تباين النصوص الصغيرة.</div></li>
 <li><div class="logt mono">2026-12-12 18:20</div><div class="logtitle">بدء المشروع وتأسيس المتتبع</div><div class="logbody">أنشئ المستودع العام وصفحة المتتبع، وكُتبت مراجعة الأدلة الأولى وسجل الموارد ونسخة أولى من البروتوكول. لا تجارب حية ولا تفاعل مع أي حيوان.</div></li>
 </ol>
 </section>
