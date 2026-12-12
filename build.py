@@ -37,7 +37,7 @@ desk_pct = 100.0 * ms_done / ms_total
 n_full = sum(1 for s in sources if s["verified"].strip() == "نعم")
 n_part = sum(1 for s in sources if s["verified"].strip() == "جزئي")
 n_title = sum(1 for s in sources if s["verified"].strip() == "لا")
-n_lic = sum(1 for r in register if r["checked"].strip() == "نعم")
+n_lic = sum(1 for r in register if r["checked"].strip().startswith("نعم"))
 
 def esc(s):
     return html.escape(str(s), quote=True)
