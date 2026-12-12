@@ -35,10 +35,18 @@ def describe(path):
     mag = spec.mean(axis=0)
     centroid = float((freqs * mag).sum() / mag.sum())
     peak = float(freqs[int(np.argmax(mag))])
-    # تردد أساسي تقديري: أدنى ذروة طيفية أعلى من 40 هرتز وبتسع طاقة الذروة القصوى
-    band = mag[(freqs > 40) & (freqs < 2000)]
-    bfreq = freqs[(freqs > 40) & (freqs < 2000)]
-    f0 = float(bfreq[int(np.argmax(band))]) if len(band) else 0.0
+    # قياس الدورية يُحسب كتشخيص فقط ولا يُستخدم لتقدير تردد أساسي:
+    # جرّبناه على هذه الملفات وفشل في التمييز (الضابط الضجيجي سجل 0.97 مقابل 0.93 للزئير)،
+    # لذلك لا يُنشر تردد أساسي تقديري لهذه المجموعة.
+    seg = x[:min(len(x), int(2 * sr))]
+    xc = seg - seg.mean()
+    n = len(xc)
+    nfft = 1 << int(np.ceil(np.log2(2 * n)))
+    f = np.fft.rfft(xc, nfft)
+    ac = np.fft.irfft(f * np.conj(f), nfft)[:n]
+    ac = ac / (ac[0] + eps)
+    lo = int(sr / 1000); hi = min(len(ac) - 1, int(sr / 60))
+    periodicity = float(np.max(ac[lo:hi])) if hi > lo else 0.0
     return {
         "file": os.path.basename(path),
         "seconds": round(len(x) / sr, 2),
@@ -46,7 +54,7 @@ def describe(path):
         "rms": round(rms, 4),
         "spectral_centroid_hz": round(centroid, 0),
         "peak_freq_hz": round(peak, 1),
-        "est_f0_hz": round(f0, 1),
+        "periodicity_diagnostic": round(periodicity, 3),
     }
 
 
@@ -54,4 +62,4 @@ rows = [describe(p) for p in sorted(glob.glob(os.path.join(MEDIA, "*.wav")))]
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 json.dump(rows, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 for r in rows:
-    print(f'{r["file"]:38s} {r["seconds"]:6.2f}s  rms={r["rms"]:.4f}  centroid={r["spectral_centroid_hz"]:6.0f}Hz  peak={r["peak_freq_hz"]:7.1f}Hz  f0~{r["est_f0_hz"]:6.1f}Hz')
+    print(f'{r["file"]:38s} {r["seconds"]:6.2f}s  level={r["rms"]:.4f}  centroid={r["spectral_centroid_hz"]:6.0f}Hz  peak={r["peak_freq_hz"]:7.1f}Hz  periodicity_diag={r["periodicity_diagnostic"]:.2f}')

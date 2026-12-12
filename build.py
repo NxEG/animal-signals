@@ -227,17 +227,17 @@ def docs_block():
 def clips_block():
     if not clips:
         return ""
-    out = ['<table class="tbl"><thead><tr><th>الملف</th><th>المدة</th><th>الطاقة (RMS)</th><th>مركز الطيف</th><th>تردد الذروة</th><th>تردد أساسي تقديري</th></tr></thead><tbody>']
+    out = ['<table class="tbl"><thead><tr><th>الملف</th><th>المدة</th><th>مستوى الإشارة (RMS)</th><th>مركز الطيف</th><th>تردد الذروة</th><th>دورية (تشخيص)</th></tr></thead><tbody>']
     for c in clips:
         out.append(
             f'<tr><td class="mono">{esc(c["file"])}</td><td>{c["seconds"]} ث</td>'
             f'<td><span dir="ltr" class="ltrnum">{c["rms"]:.4f}</span></td>'
             f'<td>{int(c["spectral_centroid_hz"])} هرتز</td>'
             f'<td>{c["peak_freq_hz"]} هرتز</td>'
-            f'<td>{c["est_f0_hz"]} هرتز</td></tr>'
+            f'<td><span dir="ltr" class="ltrnum">{c.get("periodicity_diagnostic", 0):.2f}</span></td></tr>'
         )
     out.append('</tbody></table>')
-    out.append('<div class="note" style="margin-top:14px">هذه الأرقام وصفية فقط: الملفات من مسجّلات ومسافات وأجهزة مختلفة، ولم تُطبَّع، فلا تصلح للمقارنة كدليل. قيمتها أن المسار يحسبها بنفسه من الصوت المرخّص، ويمكن لأي قارئ إعادة تشغيل السكربت والحصول على الأرقام نفسها.</div>')
+    out.append('<div class="note" style="margin-top:14px">هذه الأرقام وصفية فقط: الملفات من مسجّلات ومسافات وأجهزة مختلفة، ولم تُطبَّع، فلا تصلح للمقارنة كدليل، ولا يجوز استنتاج حجم الحيوان ولا مسافة التسجيل ولا معنى الإشارة منها. عمود «الدورية» تشخيص حسابي: حاولنا به تقدير تردد أساسي، لكنه أعطى الضابط الضجيجي 0.97 مقابل 0.93 لزئير الأسد، أي أنه لا يفرّق بين نغمة وضجيج منخفض التردد، فحُذف التردد الأساسي من الجدول بدل نشره وهو غير موثوق. قيمتها أن المسار يحسبها بنفسه من الصوت المرخّص، ويمكن لأي قارئ إعادة تشغيل السكربت والحصول على الأرقام نفسها.</div>')
     return "\n".join(out)
 
 def evidence_table():

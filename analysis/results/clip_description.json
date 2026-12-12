@@ -6,7 +6,7 @@
   "rms": 0.0346,
   "spectral_centroid_hz": 996.0,
   "peak_freq_hz": 15.6,
-  "est_f0_hz": 132.8
+  "periodicity_diagnostic": 0.934
  },
  {
   "file": "Meow_of_a_Siamese_cat_-_freemaster2.wav",
@@ -15,7 +15,7 @@
   "rms": 0.172,
   "spectral_centroid_hz": 2674.0,
   "peak_freq_hz": 753.7,
-  "est_f0_hz": 753.7
+  "periodicity_diagnostic": 0.228
  },
  {
   "file": "growls-food-guarding-large.wav",
@@ -24,7 +24,7 @@
   "rms": 0.1339,
   "spectral_centroid_hz": 1224.0,
   "peak_freq_hz": 193.8,
-  "est_f0_hz": 193.8
+  "periodicity_diagnostic": 0.47
  },
  {
   "file": "growls-food-guarding-small.wav",
@@ -33,7 +33,7 @@
   "rms": 0.063,
   "spectral_centroid_hz": 1763.0,
   "peak_freq_hz": 129.2,
-  "est_f0_hz": 129.2
+  "periodicity_diagnostic": 0.537
  },
  {
   "file": "noise-control-brownian.wav",
@@ -42,7 +42,7 @@
   "rms": 0.3414,
   "spectral_centroid_hz": 2363.0,
   "peak_freq_hz": 0.0,
-  "est_f0_hz": 43.1
+  "periodicity_diagnostic": 0.969
  },
  {
   "file": "tiger-sumatran-call-a.wav",
@@ -51,7 +51,7 @@
   "rms": 0.0015,
   "spectral_centroid_hz": 6356.0,
   "peak_freq_hz": 43.1,
-  "est_f0_hz": 43.1
+  "periodicity_diagnostic": 0.485
  },
  {
   "file": "tiger-sumatran-call-b.wav",
@@ -60,6 +60,6 @@
   "rms": 0.0089,
   "spectral_centroid_hz": 3012.0,
   "peak_freq_hz": 150.7,
-  "est_f0_hz": 150.7
+  "periodicity_diagnostic": 0.441
  }
 ]
