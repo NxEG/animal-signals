@@ -1,0 +1,100 @@
+{
+ "subset": "complete cases for f0 (no imputation)",
+ "n_calls_full": 194,
+ "n_calls_subset": 118,
+ "coverage": 0.6082,
+ "classes_subset": [
+  "chirp",
+  "growl",
+  "howl",
+  "meow"
+ ],
+ "dropped_by_type": {
+  "chirp": 0,
+  "chirr": 11,
+  "growl": 0,
+  "hiss": 43,
+  "howl": 0,
+  "meow": 0,
+  "purr": 22
+ },
+ "individuals": 13,
+ "folds": 5,
+ "grouped_by": "individual",
+ "seed": 20261213,
+ "null_permutations": 200,
+ "variants": {
+  "core5": {
+   "features": [
+    "duration",
+    "fpeak",
+    "q25",
+    "q50",
+    "q75"
+   ],
+   "n_features": 5,
+   "balanced_accuracy": 0.1741,
+   "macro_f1": 0.1549,
+   "null_majority_balanced_accuracy": 0.25,
+   "null_permutation_mean": 0.2445,
+   "null_permutation_sd": 0.0439,
+   "support": {
+    "chirp": 6,
+    "growl": 33,
+    "howl": 19,
+    "meow": 60
+   }
+  },
+  "f0only": {
+   "features": [
+    "f0beg",
+    "f0end",
+    "f0max",
+    "f0min"
+   ],
+   "n_features": 4,
+   "balanced_accuracy": 0.7616,
+   "macro_f1": 0.779,
+   "null_majority_balanced_accuracy": 0.25,
+   "null_permutation_mean": 0.2479,
+   "null_permutation_sd": 0.0197,
+   "support": {
+    "chirp": 6,
+    "growl": 33,
+    "howl": 19,
+    "meow": 60
+   }
+  },
+  "core5_plus_f0": {
+   "features": [
+    "duration",
+    "fpeak",
+    "q25",
+    "q50",
+    "q75",
+    "f0beg",
+    "f0end",
+    "f0max",
+    "f0min"
+   ],
+   "n_features": 9,
+   "balanced_accuracy": 0.3574,
+   "macro_f1": 0.2097,
+   "null_majority_balanced_accuracy": 0.25,
+   "null_permutation_mean": 0.2422,
+   "null_permutation_sd": 0.0437,
+   "support": {
+    "chirp": 6,
+    "growl": 33,
+    "howl": 19,
+    "meow": 60
+   }
+  }
+ },
+ "caveats": [
+  "المجموعة الفرعية تُسقط chirr وhiss وpurr بالكامل، فالمقام 4 أصناف لا 7؛ لا تُقارن هذه الأرقام بالرقم الرئيسي.",
+  "اختيار الحالة الكاملة قد يحيّز النتيجة، لأن غياب f0 مرتبط بنوع النداء نفسه.",
+  "نفس تعيين الطيات استُخدم لكل مجموعات الميزات، فلا فرق من التقسيم.",
+  "نوع النداء ليس سياقاً سلوكياً."
+ ]
+}
