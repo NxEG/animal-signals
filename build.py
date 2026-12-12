@@ -32,36 +32,27 @@ n_species = len({e["species"] for e in evidence})
 def esc(s):
     return html.escape(str(s), quote=True)
 
-# ---------- mind map ----------
+# ---------- mind map (HTML tree) ----------
 def mindmap():
-    W, H = 1160, 600
-    cx, cy = 1010, 300
-    out = [f'<svg viewBox="0 0 {W} {H}" class="mind" role="img" aria-label="خريطة ذهنية لإشارات الأنواع الثلاثة">']
     groups = {}
     for e in evidence:
         groups.setdefault(e["species"], []).append(e)
     order = ["كلاب", "قطط", "سباع"]
-    ys = {"كلاب": 105, "قطط": 300, "سباع": 495}
+    out = ['<div class="mm">', '<div class="mm-core"><span>إشارات</span><span>الحيوان</span></div>',
+           '<div class="mm-branches">']
     for sp in order:
         items = groups.get(sp, [])
-        if not items:
-            continue
-        sy = ys[sp]
-        sx = 790
-        out.append(f'<path d="M{cx-64},{cy} C{cx-220},{cy} {sx+180},{sy} {sx+46},{sy}" class="link main"/>')
-        out.append(f'<circle cx="{sx}" cy="{sy}" r="46" class="spnode"/>')
-        out.append(f'<text x="{sx}" y="{sy+7}" class="sptext">{esc(sp)}</text>')
-        n = len(items)
-        for i, e in enumerate(items[:6]):
-            ly = sy - (n - 1) * 16 + i * 32
-            lx = 690
-            out.append(f'<path d="M{sx-46},{sy} C{sx-120},{sy} {lx+90},{ly} {lx+9},{ly}" class="link" stroke="{color(e["status"])}"/>')
-            out.append(f'<circle cx="{lx}" cy="{ly}" r="6.5" fill="{color(e["status"])}"/>')
-            out.append(f'<text x="{lx-14}" y="{ly+5}" text-anchor="end" class="leaf">{esc(e["signal"])}</text>')
-    out.append(f'<circle cx="{cx}" cy="{cy}" r="64" class="core"/>')
-    out.append(f'<text x="{cx}" y="{cy-3}" text-anchor="middle" class="coretext">إشارات</text>')
-    out.append(f'<text x="{cx}" y="{cy+23}" text-anchor="middle" class="coretext">الحيوان</text>')
-    out.append('</svg>')
+        out.append('<div class="mm-branch">')
+        out.append(f'<div class="mm-species">{esc(sp)}</div>')
+        out.append('<ul class="mm-leaves">')
+        for e in items:
+            out.append(
+                f'<li><i style="background:{color(e["status"])}"></i>'
+                f'<span class="mm-name">{esc(e["signal"])}</span>'
+                f'<em style="color:{color(e["status"])}">{esc(e["status"])}</em></li>'
+            )
+        out.append('</ul></div>')
+    out.append('</div></div>')
     return "\n".join(out)
 
 # ---------- phase bars ----------
@@ -206,14 +197,18 @@ section{{background:var(--card);border:1px solid var(--line);border-radius:18px;
 h2{{margin:0 0 4px;font-size:22px}}
 h2 .n{{color:var(--gold);font-family:'IBM Plex Mono',monospace;font-size:15px;margin-inline-end:8px}}
 .lead{{color:var(--muted);margin:0 0 18px;font-size:14.5px}}
-.mind{{width:100%;height:auto;display:block}}
-.link{{stroke-width:1.4;fill:none;opacity:.75}}
-.link.main{{stroke:#b9ae95;stroke-width:2.2}}
-.spnode{{fill:#f2ece0;stroke:#cdbf9f;stroke-width:2}}
-.sptext{{font-size:19px;font-weight:800;text-anchor:middle;fill:#152a22}}
-.core{{fill:#0f6b4f}}
-.coretext{{fill:#f7f3e8;font-size:17px;font-weight:800}}
-.leaf{{font-size:12.5px;fill:#33443c}}
+.mm{{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}}
+.mm-core{{width:150px;height:150px;border-radius:50%;background:linear-gradient(140deg,#0f6b4f,#0b4c39);color:#f7f3e8;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:19px;line-height:1.35;box-shadow:0 10px 24px rgba(15,107,79,.18)}}
+.mm-branches{{display:grid;gap:14px}}
+.mm-branch{{position:relative;background:#f7f2e6;border:1px solid #e6ddc9;border-radius:14px;padding:12px 16px}}
+.mm-branch:before{{content:"";position:absolute;inset-inline-end:-26px;top:50%;width:26px;height:2px;background:#cdbf9f}}
+.mm-species{{font-weight:800;font-size:16px;color:#0f6b4f;margin-bottom:6px}}
+.mm-leaves{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 18px}}
+.mm-leaves li{{display:flex;align-items:center;gap:8px;font-size:13.5px}}
+.mm-leaves i{{width:9px;height:9px;border-radius:50%;flex:none}}
+.mm-name{{flex:1}}
+.mm-leaves em{{font-style:normal;font-size:11px;opacity:.9}}
+@media(max-width:760px){{.mm{{grid-template-columns:1fr}}.mm-branch:before{{display:none}}}}
 .legend{{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--muted)}}
 .legend i{{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px}}
 .bars{{display:grid;gap:14px}}

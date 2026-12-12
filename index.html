@@ -26,14 +26,18 @@ section{background:var(--card);border:1px solid var(--line);border-radius:18px;p
 h2{margin:0 0 4px;font-size:22px}
 h2 .n{color:var(--gold);font-family:'IBM Plex Mono',monospace;font-size:15px;margin-inline-end:8px}
 .lead{color:var(--muted);margin:0 0 18px;font-size:14.5px}
-.mind{width:100%;height:auto;display:block}
-.link{stroke-width:1.4;fill:none;opacity:.75}
-.link.main{stroke:#b9ae95;stroke-width:2.2}
-.spnode{fill:#f2ece0;stroke:#cdbf9f;stroke-width:2}
-.sptext{font-size:19px;font-weight:800;text-anchor:middle;fill:#152a22}
-.core{fill:#0f6b4f}
-.coretext{fill:#f7f3e8;font-size:17px;font-weight:800}
-.leaf{font-size:12.5px;fill:#33443c}
+.mm{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+.mm-core{width:150px;height:150px;border-radius:50%;background:linear-gradient(140deg,#0f6b4f,#0b4c39);color:#f7f3e8;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:19px;line-height:1.35;box-shadow:0 10px 24px rgba(15,107,79,.18)}
+.mm-branches{display:grid;gap:14px}
+.mm-branch{position:relative;background:#f7f2e6;border:1px solid #e6ddc9;border-radius:14px;padding:12px 16px}
+.mm-branch:before{content:"";position:absolute;inset-inline-end:-26px;top:50%;width:26px;height:2px;background:#cdbf9f}
+.mm-species{font-weight:800;font-size:16px;color:#0f6b4f;margin-bottom:6px}
+.mm-leaves{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 18px}
+.mm-leaves li{display:flex;align-items:center;gap:8px;font-size:13.5px}
+.mm-leaves i{width:9px;height:9px;border-radius:50%;flex:none}
+.mm-name{flex:1}
+.mm-leaves em{font-style:normal;font-size:11px;opacity:.9}
+@media(max-width:760px){.mm{grid-template-columns:1fr}.mm-branch:before{display:none}}
 .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--muted)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px}
 .bars{display:grid;gap:14px}
@@ -92,62 +96,36 @@ a{color:var(--green)}
 <section>
   <h2><span class="n">01</span>الخريطة الذهنية</h2>
   <p class="lead">كل نقطة إشارة واحدة، ولونها يقول حالة دليلها. الخريطة تتحدث من جدول الأدلة نفسه، لا تُرسم يدوياً.</p>
-  <svg viewBox="0 0 1160 600" class="mind" role="img" aria-label="خريطة ذهنية لإشارات الأنواع الثلاثة">
-<path d="M946,300 C790,300 970,105 836,105" class="link main"/>
-<circle cx="790" cy="105" r="46" class="spnode"/>
-<text x="790" y="112" class="sptext">كلاب</text>
-<path d="M744,105 C670,105 780,25 699,25" class="link" stroke="#0f6b4f"/>
-<circle cx="690" cy="25" r="6.5" fill="#0f6b4f"/>
-<text x="676" y="30" text-anchor="end" class="leaf">الإشارة بالإصبع والنظر</text>
-<path d="M744,105 C670,105 780,57 699,57" class="link" stroke="#2f8f6b"/>
-<circle cx="690" cy="57" r="6.5" fill="#2f8f6b"/>
-<text x="676" y="62" text-anchor="end" class="leaf">الكلمات المفهومة</text>
-<path d="M744,105 C670,105 780,89 699,89" class="link" stroke="#0f6b4f"/>
-<circle cx="690" cy="89" r="6.5" fill="#0f6b4f"/>
-<text x="676" y="94" text-anchor="end" class="leaf">الكلام الموجّه للكلب</text>
-<path d="M744,105 C670,105 780,121 699,121" class="link" stroke="#b8862b"/>
-<circle cx="690" cy="121" r="6.5" fill="#b8862b"/>
-<text x="676" y="126" text-anchor="end" class="leaf">الزمجرة تحمل سياقاً</text>
-<path d="M744,105 C670,105 780,153 699,153" class="link" stroke="#c99a3f"/>
-<circle cx="690" cy="153" r="6.5" fill="#c99a3f"/>
-<text x="676" y="158" text-anchor="end" class="leaf">أزرار الكلمات</text>
-<path d="M744,105 C670,105 780,185 699,185" class="link" stroke="#8a8f8b"/>
-<circle cx="690" cy="185" r="6.5" fill="#8a8f8b"/>
-<text x="676" y="190" text-anchor="end" class="leaf">إشارات التهدئة واللعب</text>
-<path d="M946,300 C790,300 970,300 836,300" class="link main"/>
-<circle cx="790" cy="300" r="46" class="spnode"/>
-<text x="790" y="307" class="sptext">قطط</text>
-<path d="M744,300 C670,300 780,252 699,252" class="link" stroke="#0f6b4f"/>
-<circle cx="690" cy="252" r="6.5" fill="#0f6b4f"/>
-<text x="676" y="257" text-anchor="end" class="leaf">الرمش البطيء</text>
-<path d="M744,300 C670,300 780,284 699,284" class="link" stroke="#8a8f8b"/>
-<circle cx="690" cy="284" r="6.5" fill="#8a8f8b"/>
-<text x="676" y="289" text-anchor="end" class="leaf">الرمش البطيء وتبني الملاجئ</text>
-<path d="M744,300 C670,300 780,316 699,316" class="link" stroke="#b8862b"/>
-<circle cx="690" cy="316" r="6.5" fill="#b8862b"/>
-<text x="676" y="321" text-anchor="end" class="leaf">المواء حسب السياق</text>
-<path d="M744,300 C670,300 780,348 699,348" class="link" stroke="#b8862b"/>
-<circle cx="690" cy="348" r="6.5" fill="#b8862b"/>
-<text x="676" y="353" text-anchor="end" class="leaf">الخرخرة والخرخرة الاستدراجية</text>
-<path d="M946,300 C790,300 970,495 836,495" class="link main"/>
-<circle cx="790" cy="495" r="46" class="spnode"/>
-<text x="790" y="502" class="sptext">سباع</text>
-<path d="M744,495 C670,495 780,447 699,447" class="link" stroke="#0f6b4f"/>
-<circle cx="690" cy="447" r="6.5" fill="#0f6b4f"/>
-<text x="676" y="452" text-anchor="end" class="leaf">هوية الزئير الفردية</text>
-<path d="M744,495 C670,495 780,479 699,479" class="link" stroke="#0f6b4f"/>
-<circle cx="690" cy="479" r="6.5" fill="#0f6b4f"/>
-<text x="676" y="484" text-anchor="end" class="leaf">مخزون النداءات</text>
-<path d="M744,495 C670,495 780,511 699,511" class="link" stroke="#a8443a"/>
-<circle cx="690" cy="511" r="6.5" fill="#a8443a"/>
-<text x="676" y="516" text-anchor="end" class="leaf">الزفير الاجتماعي (chuff/prusten)</text>
-<path d="M744,495 C670,495 780,543 699,543" class="link" stroke="#a8443a"/>
-<circle cx="690" cy="543" r="6.5" fill="#a8443a"/>
-<text x="676" y="548" text-anchor="end" class="leaf">حوار ثنائي الاتجاه مع سبر</text>
-<circle cx="1010" cy="300" r="64" class="core"/>
-<text x="1010" y="297" text-anchor="middle" class="coretext">إشارات</text>
-<text x="1010" y="323" text-anchor="middle" class="coretext">الحيوان</text>
-</svg>
+  <div class="mm">
+<div class="mm-core"><span>إشارات</span><span>الحيوان</span></div>
+<div class="mm-branches">
+<div class="mm-branch">
+<div class="mm-species">كلاب</div>
+<ul class="mm-leaves">
+<li><i style="background:#0f6b4f"></i><span class="mm-name">الإشارة بالإصبع والنظر</span><em style="color:#0f6b4f">مُثبت</em></li>
+<li><i style="background:#2f8f6b"></i><span class="mm-name">الكلمات المفهومة</span><em style="color:#2f8f6b">مُثبت بحدود</em></li>
+<li><i style="background:#0f6b4f"></i><span class="mm-name">الكلام الموجّه للكلب</span><em style="color:#0f6b4f">مُثبت</em></li>
+<li><i style="background:#b8862b"></i><span class="mm-name">الزمجرة تحمل سياقاً</span><em style="color:#b8862b">مُرجّح</em></li>
+<li><i style="background:#c99a3f"></i><span class="mm-name">أزرار الكلمات</span><em style="color:#c99a3f">مُرجّح جزئياً</em></li>
+<li><i style="background:#8a8f8b"></i><span class="mm-name">إشارات التهدئة واللعب</span><em style="color:#8a8f8b">قيد التحقق</em></li>
+</ul></div>
+<div class="mm-branch">
+<div class="mm-species">قطط</div>
+<ul class="mm-leaves">
+<li><i style="background:#0f6b4f"></i><span class="mm-name">الرمش البطيء</span><em style="color:#0f6b4f">مُثبت</em></li>
+<li><i style="background:#8a8f8b"></i><span class="mm-name">الرمش البطيء وتبني الملاجئ</span><em style="color:#8a8f8b">قيد التحقق</em></li>
+<li><i style="background:#b8862b"></i><span class="mm-name">المواء حسب السياق</span><em style="color:#b8862b">مُرجّح</em></li>
+<li><i style="background:#b8862b"></i><span class="mm-name">الخرخرة والخرخرة الاستدراجية</span><em style="color:#b8862b">مُرجّح</em></li>
+</ul></div>
+<div class="mm-branch">
+<div class="mm-species">سباع</div>
+<ul class="mm-leaves">
+<li><i style="background:#0f6b4f"></i><span class="mm-name">هوية الزئير الفردية</span><em style="color:#0f6b4f">مُثبت</em></li>
+<li><i style="background:#0f6b4f"></i><span class="mm-name">مخزون النداءات</span><em style="color:#0f6b4f">مُثبت</em></li>
+<li><i style="background:#a8443a"></i><span class="mm-name">الزفير الاجتماعي (chuff/prusten)</span><em style="color:#a8443a">غير مُثبت</em></li>
+<li><i style="background:#a8443a"></i><span class="mm-name">حوار ثنائي الاتجاه مع سبر</span><em style="color:#a8443a">غير مُثبت</em></li>
+</ul></div>
+</div></div>
   <div class="legend">
     <span><i style="background:#0f6b4f"></i>مُثبت</span>
     <span><i style="background:#2f8f6b"></i>مُثبت بحدود</span>
