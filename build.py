@@ -205,7 +205,7 @@ body{{margin:0;background:var(--bg);color:var(--ink);font-family:'Tajawal',syste
 header.hero{{background:linear-gradient(135deg,#0f6b4f 0%,#0b4c39 55%,#123b30 100%);color:#fbf7ef;border-radius:22px;padding:32px 28px;position:relative;overflow:hidden}}
 header.hero:after{{content:"";position:absolute;inset:auto -60px -90px auto;width:300px;height:300px;border-radius:50%;background:rgba(184,134,43,.18)}}
 h1{{margin:0 0 8px;font-size:33px;letter-spacing:-.5px}}
-.sub{{margin:0;color:#ffffff;font-size:17.5px;font-weight:500;max-width:860px}}
+header.hero .hero-sub{{margin:0;color:#ffffff;font-size:17.5px;font-weight:500;max-width:860px;text-shadow:0 1px 2px rgba(0,0,0,.25)}}
 .meta{{margin-top:16px;display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:#dbe8e0}}
 .kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:20px 0 6px}}
 .kpi{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px;text-align:center}}
@@ -275,7 +275,7 @@ a{{color:#0b5c43;font-weight:600}}
 <div class="wrap">
 <header class="hero">
   <h1>{esc(state["project"])}</h1>
-  <p class="sub">{esc(state["subtitle"])}</p>
+  <p class="hero-sub">{esc(state["subtitle"])}</p>
   <div class="meta">
     <span>آخر تحديث: {esc(state["updated"][:16].replace("T"," "))}</span>
     <span>الدورة: {state["cycle"]}</span>
