@@ -86,6 +86,7 @@ table.tbl tr:hover td{background:#faf5e8}
 .mlink{font-size:13px;color:#3b4d45;background:#efe7d4;border-radius:10px;padding:10px;margin:6px 0 10px}
 .mrow{font-size:13.5px;color:#28392f;margin-bottom:4px}
 .mrow.small{font-size:12px;color:#46574f}
+.ltrnum{direction:ltr;unicode-bidi:isolate;font-family:'IBM Plex Mono',monospace;white-space:nowrap}
 footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}
 a{color:#0b5c43;font-weight:600}
 .note{background:#f4eeda;border-inline-start:4px solid var(--gold);padding:13px 15px;border-radius:10px;font-size:14px;color:#28392f}
@@ -104,7 +105,7 @@ a{color:#0b5c43;font-weight:600}
   </div>
 </header>
 
-<div class="kpis"><div class="kpi"><div class="kval">١٠ من ٢٠</div><div class="klab">مهام مكتبية منجزة</div><div class="ksub">عدّاد مهام محددة، كل واحدة قابلة للتحقق</div></div>
+<div class="kpis"><div class="kpi"><div class="kval">١٠ من ٢١</div><div class="klab">مهام مكتبية منجزة</div><div class="ksub">عدّاد مهام محددة، كل واحدة قابلة للتحقق</div></div>
 <div class="kpi"><div class="kval">٠ من ٢</div><div class="klab">جولات تحقق مع حيوان</div><div class="ksub">لم تُنفذ أي جولة، والصفر مقصود</div></div>
 <div class="kpi"><div class="kval">16</div><div class="klab">مصادر في السجل</div><div class="ksub">13 مقروء كاملاً · 1 جزئي · 2 عنوان فقط</div></div>
 <div class="kpi"><div class="kval">14</div><div class="klab">صفوف أدلة</div><div class="ksub">كل صف بمصدر وحالة</div></div>
@@ -156,7 +157,7 @@ a{color:#0b5c43;font-weight:600}
 
 <section>
   <h2><span class="n">02</span>عداد المهام</h2>
-  <p class="lead">المقياس هنا عدّاد لا نسبة: 20 مهمة مكتبية محددة، كل واحدة إما منجزة أو لا. التحقق مع حيوان حقيقي مسجّل منفصلاً على 2 جولات، وما زال صفراً.</p>
+  <p class="lead">المقياس هنا عدّاد لا نسبة: 21 مهمة مكتبية محددة، كل واحدة إما منجزة أو لا. التحقق مع حيوان حقيقي مسجّل منفصلاً على 2 جولات، وما زال صفراً.</p>
   <div class="msgrid">
 <div class="msgroup">
 <div class="msghead">الأدلة <span class="mscount">3/6</span></div>
@@ -177,12 +178,13 @@ a{color:#0b5c43;font-weight:600}
 <li class="todo"><span class="msmark">○</span>تنزيل مجموعتين والتحقق من محتواهما</li>
 </ul></div>
 <div class="msgroup">
-<div class="msghead">التحليل الآلي <span class="mscount">3/4</span></div>
+<div class="msghead">التحليل الآلي <span class="mscount">3/5</span></div>
 <ul>
 <li class="done"><span class="msmark">✓</span>خطة تحليل مكتوبة</li>
 <li class="done"><span class="msmark">✓</span>سكربت ميزات قابل لإعادة التشغيل</li>
 <li class="done"><span class="msmark">✓</span>نموذج خط أساس بأرقام منشورة</li>
 <li class="todo"><span class="msmark">○</span>نموذج سياق مع تقسيم حسب الفرد ونموذج صفري</li>
+<li class="todo"><span class="msmark">○</span>مجموعة موسومة بالسياق مع حقوق صوت متحققة (الأولوية القادمة)</li>
 </ul></div>
 <div class="msgroup">
 <div class="msghead">البروتوكول <span class="mscount">1/4</span></div>
@@ -205,27 +207,27 @@ a{color:#0b5c43;font-weight:600}
   <div class="grid2">
     <div>
       <h2><span class="n">03</span>منحنى المهام المنجزة</h2>
-      <p class="lead">عدد المهام المكتبية المنجزة بعد كل دورة عمل، من أصل 20. لا نقطة تُرسم إلا بعد عمل فعلي.</p>
+      <p class="lead">عدد المهام المكتبية المنجزة بعد كل دورة عمل، من أصل 21. لا نقطة تُرسم إلا بعد عمل فعلي.</p>
       <svg viewBox="0 0 1080 250" class="chart">
 <line x1="48" y1="202" x2="1032" y2="202" class="grid"/>
 <text x="38" y="206" text-anchor="end" class="axis">0</text>
-<line x1="48" y1="164" x2="1032" y2="164" class="grid"/>
-<text x="38" y="168" text-anchor="end" class="axis">5</text>
-<line x1="48" y1="125" x2="1032" y2="125" class="grid"/>
-<text x="38" y="129" text-anchor="end" class="axis">10</text>
-<line x1="48" y1="86" x2="1032" y2="86" class="grid"/>
-<text x="38" y="90" text-anchor="end" class="axis">15</text>
-<line x1="48" y1="48" x2="1032" y2="48" class="grid"/>
-<text x="38" y="52" text-anchor="end" class="axis">20</text>
-<path d="M48,148 L540,140 L1032,125" class="line"/>
-<circle cx="48" cy="148" r="6" class="dot"/>
-<text x="48" y="134" text-anchor="middle" class="axis">7</text>
+<line x1="48" y1="165" x2="1032" y2="165" class="grid"/>
+<text x="38" y="169" text-anchor="end" class="axis">5</text>
+<line x1="48" y1="129" x2="1032" y2="129" class="grid"/>
+<text x="38" y="133" text-anchor="end" class="axis">10</text>
+<line x1="48" y1="92" x2="1032" y2="92" class="grid"/>
+<text x="38" y="96" text-anchor="end" class="axis">15</text>
+<line x1="48" y1="55" x2="1032" y2="55" class="grid"/>
+<text x="38" y="59" text-anchor="end" class="axis">20</text>
+<path d="M48,151 L540,143 L1032,129" class="line"/>
+<circle cx="48" cy="151" r="6" class="dot"/>
+<text x="48" y="137" text-anchor="middle" class="axis">7</text>
 <text x="48" y="234" text-anchor="middle" class="axis">2026-12-12</text>
-<circle cx="540" cy="140" r="6" class="dot"/>
-<text x="540" y="126" text-anchor="middle" class="axis">8</text>
+<circle cx="540" cy="143" r="6" class="dot"/>
+<text x="540" y="129" text-anchor="middle" class="axis">8</text>
 <text x="540" y="234" text-anchor="middle" class="axis">2026-12-12</text>
-<circle cx="1032" cy="125" r="6" class="dot"/>
-<text x="1032" y="111" text-anchor="middle" class="axis">10</text>
+<circle cx="1032" cy="129" r="6" class="dot"/>
+<text x="1032" y="115" text-anchor="middle" class="axis">10</text>
 <text x="1032" y="234" text-anchor="middle" class="axis">2026-12-12</text>
 </svg>
     </div>
@@ -318,19 +320,20 @@ a{color:#0b5c43;font-weight:600}
   <table class="tbl"><tbody>
 <tr><th style="width:230px">المجموعة</th><td class="claim">ESC-50 بترخيص CC BY-NC 3.0، صنفا الكلب والقطة</td></tr>
 <tr><th style="width:230px">المقام (عدد المقاطع)</th><td class="claim">80 مقطعاً: 40 كلب و40 قطة</td></tr>
-<tr><th style="width:230px">عدد المصادر المستقلة</th><td class="claim">65</td></tr>
+<tr><th style="width:230px">معرّفات مصادر مختلفة</th><td class="claim">65 معرّف مصدر (src_file)؛ وليست بالضرورة 65 حيواناً مستقلاً ولا 65 ظرف تسجيل مختلفاً</td></tr>
 <tr><th style="width:230px">التقسيم</th><td class="claim">خمس طيات مجمّعة حسب معرّف مصدر المقطع (src_file)؛ لا يظهر مصدر واحد في التدريب والاختبار معاً</td></tr>
 <tr><th style="width:230px">ما تنبأ به النموذج</th><td class="claim">صنف واحد فقط: كلب أو قطة</td></tr>
 <tr><th style="width:230px">النموذج</th><td class="claim">انحدار لوجستي على 15 ميزة طيفية محسوبة يدوياً</td></tr>
 <tr><th style="width:230px">الدقة</th><td class="claim">0.85</td></tr>
 <tr><th style="width:230px">الدقة المتوازنة</th><td class="claim">0.85</td></tr>
 <tr><th style="width:230px">F1 ماكرو</th><td class="claim">0.85</td></tr>
-<tr><th style="width:230px">نموذج صفري (علامات مخلوطة)</th><td class="claim">0.481 ± 0.064</td></tr>
+<tr><th style="width:230px">نوع التحقق</th><td class="claim">تحقق متقاطع داخلي على صنفين من ESC-50؛ ليس تحققاً خارجياً ولا على تسجيلات جديدة</td></tr>
+<tr><th style="width:230px">نموذج صفري (علامات مخلوطة، 50 إعادة)</th><td class="claim"><span dir="ltr" class="ltrnum">0.4812 ± 0.0635</span></td></tr>
 <tr><th style="width:230px">مصفوفة الالتباس</th><td class="claim">كلب صحيح 34 · كلب كقطة 6 · قطة صحيحة 34 · قطة ككلب 6</td></tr>
 <tr><th style="width:230px">البذرة</th><td class="claim">20261212</td></tr>
 </tbody></table>
 <div class="bars" style="margin-top:18px">
-<div class="barrow"><div class="barlabel"><b>النموذج</b><span class="muted">دقة متوازنة</span></div><div class="bartrack"><div class="barfill" style="width:85.0%"></div><span class="barpct">85%</span></div></div>
+<div class="barrow"><div class="barlabel"><b>النموذج</b><span class="muted">دقة متوازنة (تحقق داخلي)</span></div><div class="bartrack"><div class="barfill" style="width:85.0%"></div><span class="barpct">85%</span></div></div>
 <div class="barrow"><div class="barlabel"><b>نموذج صفري</b><span class="muted">علامات مخلوطة</span></div><div class="bartrack"><div class="barfill" style="width:48.1%;background:#8a6114"></div><span class="barpct">48%</span></div></div>
 </div>
 <div class="note" style="margin-top:14px">الحد: هذا تمييز نوع من نوع فقط، ولا يقول شيئاً عن المعنى أو السياق أو النية داخل النوع الواحد. المهمة نفسها سمعية سهلة نسبياً، والرقم هنا يثبت أن المسار سليم لا أن النموذج «فهم» إشارة.</div>
@@ -381,6 +384,7 @@ a{color:#0b5c43;font-weight:600}
   <h2><span class="n">10</span>سجل التشغيل</h2>
   <p class="lead">الذاكرة التراكمية للمشروع: ماذا تغيّر في كل دورة.</p>
   <ol class="log">
+<li><div class="logt mono">2026-12-12 19:19</div><div class="logtitle">تصحيح وصف النتيجة الأولى</div><div class="logbody">الرقم 0.85 هو تحقق متقاطع داخلي على صنفين من ESC-50 وليس تحققاً خارجياً. الـ65 معرّف مصدر ليست بالضرورة 65 حيواناً مستقلاً. reconciled: الانحراف المعياري في الملف الخام 0.0635 ويُعرض الآن بأربع خانات (0.4812 ± 0.0635) بدل 0.064، داخل عنصر باتجاه LTR. الأولوية القادمة صارت مجموعة موسومة بالسياق لا زيادة دقة تصنيف الأنواع.</div></li>
 <li><div class="logt mono">2026-12-12 19:16</div><div class="logtitle">أول نتيجة تحليل آلي بمقام معلن</div><div class="logbody">ESC-50، صنفا الكلب والقطة: 80 مقطعاً من 65 مصدراً مستقلاً، تقسيم مجمّع حسب المصدر، انحدار لوجستي على 15 ميزة طيفية. الدقة المتوازنة 0.85 وF1 ماكرو 0.85 مقابل نموذج صفري 0.481. المهمة تمييز نوع من نوع فقط، ولا تقول شيئاً عن معنى داخل النوع.</div></li>
 <li><div class="logt mono">2026-12-12 18:35</div><div class="logtitle">تصحيح المقاييس والصفحة</div><div class="logbody">استُبدلت النسبة الموزونة بعدّاد مهام محدد: 20 مهمة مكتبية قابلة للتحقق، وجولات التحقق الحي على حدة بصفر. صُنّف سجل الموارد إلى مرشحات ونطاق ترخيص لكل مورد، ورُفع تباين النصوص الصغيرة.</div></li>
 <li><div class="logt mono">2026-12-12 18:20</div><div class="logtitle">بدء المشروع وتأسيس المتتبع</div><div class="logbody">أنشئ المستودع العام وصفحة المتتبع، وكُتبت مراجعة الأدلة الأولى وسجل الموارد ونسخة أولى من البروتوكول. لا تجارب حية ولا تفاعل مع أي حيوان.</div></li>

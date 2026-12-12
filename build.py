@@ -160,25 +160,27 @@ def results_block():
     rows = [
         ("المجموعة", "ESC-50 بترخيص CC BY-NC 3.0، صنفا الكلب والقطة"),
         ("المقام (عدد المقاطع)", f'{results["denominator_clips"]} مقطعاً: {results["dog_clips"]} كلب و{results["cat_clips"]} قطة'),
-        ("عدد المصادر المستقلة", str(results["unique_source_ids"])),
+        ("معرّفات مصادر مختلفة", str(results["unique_source_ids"]) + " معرّف مصدر (src_file)؛ وليست بالضرورة 65 حيواناً مستقلاً ولا 65 ظرف تسجيل مختلفاً"),
         ("التقسيم", "خمس طيات مجمّعة حسب معرّف مصدر المقطع (src_file)؛ لا يظهر مصدر واحد في التدريب والاختبار معاً"),
         ("ما تنبأ به النموذج", "صنف واحد فقط: كلب أو قطة"),
         ("النموذج", "انحدار لوجستي على 15 ميزة طيفية محسوبة يدوياً"),
         ("الدقة", f'{r["accuracy"]:.2f}'),
         ("الدقة المتوازنة", f'{r["balanced_accuracy"]:.2f}'),
         ("F1 ماكرو", f'{r["macro_f1"]:.2f}'),
-        ("نموذج صفري (علامات مخلوطة)", f'{results["null_model_accuracy_mean"]:.3f} ± {results["null_model_accuracy_sd"]:.3f}'),
+        ("نوع التحقق", "تحقق متقاطع داخلي على صنفين من ESC-50؛ ليس تحققاً خارجياً ولا على تسجيلات جديدة"),
+        ("نموذج صفري (علامات مخلوطة، 50 إعادة)", f'<span dir="ltr" class="ltrnum">{results["null_model_accuracy_mean"]:.4f} ± {results["null_model_accuracy_sd"]:.4f}</span>'),
         ("مصفوفة الالتباس", f'كلب صحيح {r["confusion"]["tp_dog"]} · كلب كقطة {r["confusion"]["fn_dog"]} · قطة صحيحة {r["confusion"]["tn_cat"]} · قطة ككلب {r["confusion"]["fp_cat"]}'),
         ("البذرة", str(results["seed"])),
     ]
     out = ['<table class="tbl"><tbody>']
     for k, v in rows:
-        out.append(f'<tr><th style="width:230px">{esc(k)}</th><td class="claim">{esc(v)}</td></tr>')
+        cell = v if str(v).startswith("<span") else esc(v)
+        out.append(f'<tr><th style="width:230px">{esc(k)}</th><td class="claim">{cell}</td></tr>')
     out.append('</tbody></table>')
     acc = r["balanced_accuracy"] * 100
     null = results["null_model_accuracy_mean"] * 100
     out.append('<div class="bars" style="margin-top:18px">')
-    out.append(f'<div class="barrow"><div class="barlabel"><b>النموذج</b><span class="muted">دقة متوازنة</span></div>'
+    out.append(f'<div class="barrow"><div class="barlabel"><b>النموذج</b><span class="muted">دقة متوازنة (تحقق داخلي)</span></div>'
                f'<div class="bartrack"><div class="barfill" style="width:{acc:.1f}%"></div><span class="barpct">{acc:.0f}%</span></div></div>')
     out.append(f'<div class="barrow"><div class="barlabel"><b>نموذج صفري</b><span class="muted">علامات مخلوطة</span></div>'
                f'<div class="bartrack"><div class="barfill" style="width:{null:.1f}%;background:#8a6114"></div><span class="barpct">{null:.0f}%</span></div></div>')
@@ -333,6 +335,7 @@ table.tbl tr:hover td{{background:#faf5e8}}
 .mlink{{font-size:13px;color:#3b4d45;background:#efe7d4;border-radius:10px;padding:10px;margin:6px 0 10px}}
 .mrow{{font-size:13.5px;color:#28392f;margin-bottom:4px}}
 .mrow.small{{font-size:12px;color:#46574f}}
+.ltrnum{{direction:ltr;unicode-bidi:isolate;font-family:'IBM Plex Mono',monospace;white-space:nowrap}}
 footer{{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}}
 a{{color:#0b5c43;font-weight:600}}
 .note{{background:#f4eeda;border-inline-start:4px solid var(--gold);padding:13px 15px;border-radius:10px;font-size:14px;color:#28392f}}
