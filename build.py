@@ -201,6 +201,24 @@ def figures_block():
     out.append('</div>')
     return "\n".join(out)
 
+def docs_block():
+    docs = [
+        ("docs/01-evidence-review.md", "مراجعة الأدلة — النسخة الأولى"),
+        ("docs/02-register.md", "سجل الموارد وحقوقها"),
+        ("docs/03-protocol.md", "بروتوكول الإشارات المتبادلة 0.1"),
+        ("docs/04-ml-plan.md", "خطة التحليل الآلي"),
+        ("docs/05-ethics-limits.md", "الأخلاق والقانون والحدود"),
+        ("docs/07-ml-log.md", "سجل التحليل الآلي ونتائجه"),
+        ("docs/09-contested-claims.md", "الادعاءات المتنازع عليها"),
+        ("media/CREDITS.md", "نسب كل ملف وسائط"),
+    ]
+    out = ['<ul class="doclist">']
+    for path, label in docs:
+        out.append(f'<li><a href="https://github.com/NxEG/animal-signals/blob/main/{esc(path)}" target="_blank" rel="noopener">{esc(label)}</a>'
+                   f'<span class="mono"> {esc(path)}</span></li>')
+    out.append('</ul>')
+    return "\n".join(out)
+
 def evidence_table():
     out = ['<div class="tablewrap"><table class="tbl"><thead><tr><th>#</th><th>النوع</th><th>القناة</th><th>الإشارة</th><th>الادعاء</th><th>الحالة</th><th>المصدر</th></tr></thead><tbody>']
     for e in evidence:
@@ -353,6 +371,9 @@ table.tbl tr:hover td{{background:#faf5e8}}
 .figwrap{{margin:0;background:#f6f1e3;border:1px solid var(--line);border-radius:14px;padding:12px}}
 .figwrap img{{width:100%;height:auto;border-radius:10px;display:block;background:#fff}}
 .figcap{{font-size:13px;color:#3b4d45;margin-top:8px}}
+.doclist{{list-style:none;margin:0;padding:0;display:grid;gap:8px}}
+.doclist li{{background:#f6f1e3;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14.5px}}
+.doclist .mono{{font-size:11.5px;color:#46574f;margin-inline-start:8px}}
 footer{{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}}
 a{{color:#0b5c43;font-weight:600}}
 .note{{background:#f4eeda;border-inline-start:4px solid var(--gold);padding:13px 15px;border-radius:10px;font-size:14px;color:#28392f}}
@@ -447,7 +468,13 @@ a{{color:#0b5c43;font-weight:600}}
 </section>
 
 <section>
-  <h2><span class="n">11</span>الحدود</h2>
+  <h2><span class="n">11</span>الملفات الكاملة</h2>
+  <p class="lead">كل ما على الصفحة ملخص. النصوص الكاملة والسجلات في المستودع بهذه الروابط.</p>
+  {docs_block()}
+</section>
+
+<section>
+  <h2><span class="n">12</span>الحدود</h2>
   <div class="note">
     لا يوجد دليل منشور على لغة حيوانية بقواعد لأي من الأنواع الثلاثة. ما يثبت عادة إشارة واحدة في سياق واحد.
     لا تفاعل مباشر مع أي سبع، ولا تجربة حية في هذه المرحلة. الاستجابة ليست فهماً، والتفسير البشري لسلوك الحيوان
