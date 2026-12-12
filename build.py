@@ -269,12 +269,13 @@ def log_timeline():
     return "\n".join(out)
 
 KPI = [
-    ("مهام مكتبية منجزة", f"{ar(ms_done)} من {ar(ms_total)}", "عدّاد مهام محددة، كل واحدة قابلة للتحقق"),
+    ("مهام البحث المكتبي", f"{ar(ms_done)} من {ar(ms_total)}", "عدّاد مهام محددة، كل واحدة قابلة للتحقق"),
     ("جولات تحقق مع حيوان", f"٠ من {ar(state['live']['total'])}", "لم تُنفذ أي جولة، والصفر مقصود"),
     ("مصادر في السجل", str(len(sources)), f"{n_full} مقروء كاملاً · {n_part} جزئي · {n_title} عنوان فقط"),
     ("صفوف أدلة", str(len(evidence)), "كل صف بمصدر وحالة"),
     ("موارد مرشحة", str(len(register)), f"منها {n_lic} قرأت نص ترخيصها"),
     ("أنواع مغطاة", "3", "كلاب، قطط، سباع"),
+    ("تقارير مسلّمة", str(state.get("reports_delivered", 0)), "خارج عدّاد مهام البحث"),
 ]
 kpi_html = "\n".join(
     f'<div class="kpi"><div class="kval">{esc(v)}</div><div class="klab">{esc(k)}</div>'
