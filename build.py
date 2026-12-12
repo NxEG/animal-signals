@@ -188,6 +188,19 @@ def results_block():
     out.append('<div class="note" style="margin-top:14px">الحد: هذا تمييز نوع من نوع فقط، ولا يقول شيئاً عن المعنى أو السياق أو النية داخل النوع الواحد. المهمة نفسها سمعية سهلة نسبياً، والرقم هنا يثبت أن المسار سليم لا أن النموذج «فهم» إشارة.</div>')
     return "\n".join(out)
 
+def figures_block():
+    figs = [
+        ("media/fig-growls-spectrogram.png",
+         "طيف زمني محسوب من ملفات PLOS ONE المرفقة: زمجرة كلب صغير، زمجرة كلب كبير في السياق نفسه، وضابط ضجيج براوني. الرسم من إعداد المشروع من الصوت المرخّص، وليس صورة من الورقة."),
+        ("media/protocol-flow.svg",
+         "رسم أصلي لمسار الجولة: إشارة واحدة من الإنسان، رد الحيوان مسجّل، ترميز أعمى، ثم قرار مكتوب مسبقاً. التكرار الثاني شرط للنجاح، والرسم يوضح الترتيب لا نتيجة."),
+    ]
+    out = ['<div class="figgrid">']
+    for src, cap in figs:
+        out.append(f'<figure class="figwrap"><img src="{esc(src)}" alt="{esc(cap[:80])}"><figcaption class="figcap">{esc(cap)}</figcaption></figure>')
+    out.append('</div>')
+    return "\n".join(out)
+
 def evidence_table():
     out = ['<div class="tablewrap"><table class="tbl"><thead><tr><th>#</th><th>النوع</th><th>القناة</th><th>الإشارة</th><th>الادعاء</th><th>الحالة</th><th>المصدر</th></tr></thead><tbody>']
     for e in evidence:
@@ -336,6 +349,10 @@ table.tbl tr:hover td{{background:#faf5e8}}
 .mrow{{font-size:13.5px;color:#28392f;margin-bottom:4px}}
 .mrow.small{{font-size:12px;color:#46574f}}
 .ltrnum{{direction:ltr;unicode-bidi:isolate;font-family:'IBM Plex Mono',monospace;white-space:nowrap}}
+.figgrid{{display:grid;gap:18px;margin-top:22px}}
+.figwrap{{margin:0;background:#f6f1e3;border:1px solid var(--line);border-radius:14px;padding:12px}}
+.figwrap img{{width:100%;height:auto;border-radius:10px;display:block;background:#fff}}
+.figcap{{font-size:13px;color:#3b4d45;margin-top:8px}}
 footer{{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}}
 a{{color:#0b5c43;font-weight:600}}
 .note{{background:#f4eeda;border-inline-start:4px solid var(--gold);padding:13px 15px;border-radius:10px;font-size:14px;color:#28392f}}
@@ -399,8 +416,9 @@ a{{color:#0b5c43;font-weight:600}}
 
 <section>
   <h2><span class="n">06</span>سجل الوسائط</h2>
-  <p class="lead">كل مثال مصنّف بنوعه: دليل رصد، أو مثال توضيحي، أو مادة اختبار، أو رسم أصلي. لا يُنسخ في المستودع إلا ما يسمح ترخيصه بالنسخ مع النسب، وما لا يسمح يُشار إليه برابط أصله. السباع بلا أي إشارة استدعاء أو استفزاز: تسجيل منشور فقط. مرجع الوسائط ليس إشارة استجابة متحققة: الملف يوثّق ما نراه ونسمعه، ولا يثبت أن الحيوان أرسل معنى ولا أننا قرأناه قراءة صحيحة.</p>
+  <p class="lead">كل مثال مصنّف بنوعه: دليل رصد، أو مثال توضيحي، أو مادة اختبار، أو رسم أصلي. لا يُنسخ في المستودع إلا ما يسمح ترخيصه بالنسخ مع النسب، وما لا يسمح يُشار إليه برابط أصله. السباع بلا أي إشارة استدعاء أو استفزاز: تسجيل منشور فقط. زمجرتان في سياق واحد وضابط ضجيج أمثلة توضيحية، وليست معياراً للتمييز بين معانٍ. مرجع الوسائط ليس إشارة استجابة متحققة: الملف يوثّق ما نراه ونسمعه، ولا يثبت أن الحيوان أرسل معنى ولا أننا قرأناه قراءة صحيحة.</p>
   {media_cards()}
+  {figures_block()}
 </section>
 
 <section>

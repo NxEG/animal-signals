@@ -87,6 +87,10 @@ table.tbl tr:hover td{background:#faf5e8}
 .mrow{font-size:13.5px;color:#28392f;margin-bottom:4px}
 .mrow.small{font-size:12px;color:#46574f}
 .ltrnum{direction:ltr;unicode-bidi:isolate;font-family:'IBM Plex Mono',monospace;white-space:nowrap}
+.figgrid{display:grid;gap:18px;margin-top:22px}
+.figwrap{margin:0;background:#f6f1e3;border:1px solid var(--line);border-radius:14px;padding:12px}
+.figwrap img{width:100%;height:auto;border-radius:10px;display:block;background:#fff}
+.figcap{font-size:13px;color:#3b4d45;margin-top:8px}
 footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}
 a{color:#0b5c43;font-weight:600}
 .note{background:#f4eeda;border-inline-start:4px solid var(--gold);padding:13px 15px;border-radius:10px;font-size:14px;color:#28392f}
@@ -109,7 +113,7 @@ a{color:#0b5c43;font-weight:600}
 <div class="kpi"><div class="kval">٠ من ٢</div><div class="klab">جولات تحقق مع حيوان</div><div class="ksub">لم تُنفذ أي جولة، والصفر مقصود</div></div>
 <div class="kpi"><div class="kval">16</div><div class="klab">مصادر في السجل</div><div class="ksub">13 مقروء كاملاً · 1 جزئي · 2 عنوان فقط</div></div>
 <div class="kpi"><div class="kval">14</div><div class="klab">صفوف أدلة</div><div class="ksub">كل صف بمصدر وحالة</div></div>
-<div class="kpi"><div class="kval">12</div><div class="klab">موارد مرشحة</div><div class="ksub">منها 10 قرأت نص ترخيصها</div></div>
+<div class="kpi"><div class="kval">12</div><div class="klab">موارد مرشحة</div><div class="ksub">منها 8 قرأت نص ترخيصها</div></div>
 <div class="kpi"><div class="kval">3</div><div class="klab">أنواع مغطاة</div><div class="ksub">كلاب، قطط، سباع</div></div></div>
 
 <section>
@@ -272,7 +276,7 @@ a{color:#0b5c43;font-weight:600}
 
 <section>
   <h2><span class="n">06</span>سجل الوسائط</h2>
-  <p class="lead">كل مثال مصنّف بنوعه: دليل رصد، أو مثال توضيحي، أو مادة اختبار، أو رسم أصلي. لا يُنسخ في المستودع إلا ما يسمح ترخيصه بالنسخ مع النسب، وما لا يسمح يُشار إليه برابط أصله. السباع بلا أي إشارة استدعاء أو استفزاز: تسجيل منشور فقط. مرجع الوسائط ليس إشارة استجابة متحققة: الملف يوثّق ما نراه ونسمعه، ولا يثبت أن الحيوان أرسل معنى ولا أننا قرأناه قراءة صحيحة.</p>
+  <p class="lead">كل مثال مصنّف بنوعه: دليل رصد، أو مثال توضيحي، أو مادة اختبار، أو رسم أصلي. لا يُنسخ في المستودع إلا ما يسمح ترخيصه بالنسخ مع النسب، وما لا يسمح يُشار إليه برابط أصله. السباع بلا أي إشارة استدعاء أو استفزاز: تسجيل منشور فقط. زمجرتان في سياق واحد وضابط ضجيج أمثلة توضيحية، وليست معياراً للتمييز بين معانٍ. مرجع الوسائط ليس إشارة استجابة متحققة: الملف يوثّق ما نراه ونسمعه، ولا يثبت أن الحيوان أرسل معنى ولا أننا قرأناه قراءة صحيحة.</p>
   <div class="mgrid">
 <div class="mcard">
 <div class="mtop"><span class="mkind">دليل رصد</span><span class="msp">سباع · زئير أسد بالغ</span></div>
@@ -345,6 +349,10 @@ a{color:#0b5c43;font-weight:600}
 <div class="mrow small"><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0015175" target="_blank" rel="noopener">المصدر الأصلي</a></div>
 </div>
 </div>
+  <div class="figgrid">
+<figure class="figwrap"><img src="media/fig-growls-spectrogram.png" alt="طيف زمني محسوب من ملفات PLOS ONE المرفقة: زمجرة كلب صغير، زمجرة كلب كبير في السي"><figcaption class="figcap">طيف زمني محسوب من ملفات PLOS ONE المرفقة: زمجرة كلب صغير، زمجرة كلب كبير في السياق نفسه، وضابط ضجيج براوني. الرسم من إعداد المشروع من الصوت المرخّص، وليس صورة من الورقة.</figcaption></figure>
+<figure class="figwrap"><img src="media/protocol-flow.svg" alt="رسم أصلي لمسار الجولة: إشارة واحدة من الإنسان، رد الحيوان مسجّل، ترميز أعمى، ثم "><figcaption class="figcap">رسم أصلي لمسار الجولة: إشارة واحدة من الإنسان، رد الحيوان مسجّل، ترميز أعمى، ثم قرار مكتوب مسبقاً. التكرار الثاني شرط للنجاح، والرسم يوضح الترتيب لا نتيجة.</figcaption></figure>
+</div>
 </section>
 
 <section>
@@ -375,7 +383,7 @@ a{color:#0b5c43;font-weight:600}
 
 <section>
   <h2><span class="n">08</span>الموارد المرشحة</h2>
-  <p class="lead">12 مورداً مرشحاً، منها 10 قرأت نص ترخيصها. عمود «نطاق الترخيص» يفصل بين ترخيص الكود وترخيص الصوت: ترخيص مفتوح على مكتبة برمجية لا يجعل التسجيلات الصوتية حرة.</p>
+  <p class="lead">12 مورداً مرشحاً، منها 8 قرأت نص ترخيصها. عمود «نطاق الترخيص» يفصل بين ترخيص الكود وترخيص الصوت: ترخيص مفتوح على مكتبة برمجية لا يجعل التسجيلات الصوتية حرة.</p>
   <div class="tablewrap"><table class="tbl"><thead><tr><th>#</th><th>المورد</th><th>النوع</th><th>نطاق الترخيص</th><th>الترخيص المقروء</th><th>الاستخدام المخطط</th><th>قرأت الترخيص</th></tr></thead><tbody>
 <tr><td class="mono">R01</td><td><b>AudioSet</b></td><td>بيانات صوتية موسومة</td><td class="mono">بيانات صوتية</td><td class="claim">CC BY 4.0 للمجموعة و CC BY-SA 4.0 للتصنيف</td><td class="claim">تمثيلات ومقاطع مرشحة للتصنيف</td><td class="mono">✓</td></tr>
 <tr><td class="mono">R02</td><td><b>ESC-50</b></td><td>2000 مقطع بيئي 5 ثوان</td><td class="mono">بيانات صوتية</td><td class="claim">CC BY-NC 3.0 للمجموعة وتراخيص فردية CC0 و CC-BY للمقاطع</td><td class="claim">خط أساس للتصنيف غير تجاري</td><td class="mono">✓</td></tr>
@@ -387,8 +395,8 @@ a{color:#0b5c43;font-weight:600}
 <tr><td class="mono">R08</td><td><b>DASA</b></td><td>أرشيف أصوات الحيوان الرقمي</td><td class="mono">بيانات صوتية</td><td class="claim">ترخيص لكل مجموعة وقد يوجد حجب مؤقت</td><td class="claim">مصدر محتمل للأسود</td><td class="mono">✓</td></tr>
 <tr><td class="mono">R09</td><td><b>Meowsic corpus</b></td><td>مدونة مواء قطط</td><td class="mono">بيانات صوتية</td><td class="claim">بحسب اتفاق بحثي</td><td class="claim">تحليل لحن المواء</td><td class="mono">—</td></tr>
 <tr><td class="mono">R10</td><td><b>Wikimedia Commons</b></td><td>تسجيلات حرة</td><td class="mono">بيانات صوتية</td><td class="claim">ترخيص لكل ملف CC0 أو CC BY</td><td class="claim">مجموعة صغيرة قابلة لإعادة الإنتاج</td><td class="mono">—</td></tr>
-<tr><td class="mono">R11</td><td><b>Dog play pant (Zenodo)</b></td><td>بيانات صوتية موسومة بالسياق</td><td class="mono">بيانات صوتية وفيديو</td><td class="claim">CC BY 4.0 (من سجل Zenodo الرسمي)</td><td class="claim">سياق اللعب الاجتماعي مع الإنسان، 17 كلباً و30 جلسة، مع طبقتين من التوسيم</td><td class="mono">✓</td></tr>
-<tr><td class="mono">R12</td><td><b>CatMeows (Zenodo)</b></td><td>بيانات مواء موسومة بالسياق</td><td class="mono">بيانات صوتية</td><td class="claim">CC BY-NC 4.0 (من سجل Zenodo الرسمي؛ غير تجاري)</td><td class="claim">ثلاثة سياقات: التمشيط، الانتظار للطعام، العزل في بيئة غير مألوفة؛ 21 قطة و440 مواء؛ اسم الملف يحمل السياق والقطة</td><td class="mono">✓</td></tr>
+<tr><td class="mono">R11</td><td><b>Dog play pant (Zenodo)</b></td><td>بيانات صوتية موسومة بالسياق</td><td class="mono">بيانات صوتية وفيديو</td><td class="claim">CC BY 4.0 (من سجل Zenodo الرسمي)</td><td class="claim">سياق اللعب الاجتماعي مع الإنسان، 17 كلباً و30 جلسة، مع طبقتين من التوسيم</td><td class="mono">—</td></tr>
+<tr><td class="mono">R12</td><td><b>CatMeows (Zenodo)</b></td><td>بيانات مواء موسومة بالسياق</td><td class="mono">بيانات صوتية</td><td class="claim">CC BY-NC 4.0 (من سجل Zenodo الرسمي؛ غير تجاري)</td><td class="claim">ثلاثة سياقات: التمشيط، الانتظار للطعام، العزل في بيئة غير مألوفة؛ 21 قطة و440 مواء؛ اسم الملف يحمل السياق والقطة</td><td class="mono">—</td></tr>
 </tbody></table></div>
 </section>
 
