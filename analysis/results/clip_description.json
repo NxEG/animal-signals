@@ -1,0 +1,65 @@
+[
+ {
+  "file": "Lionroar.wav",
+  "seconds": 42.61,
+  "sample_rate": 16000,
+  "rms": 0.0346,
+  "spectral_centroid_hz": 996.0,
+  "peak_freq_hz": 15.6,
+  "est_f0_hz": 132.8
+ },
+ {
+  "file": "Meow_of_a_Siamese_cat_-_freemaster2.wav",
+  "seconds": 1.52,
+  "sample_rate": 44100,
+  "rms": 0.172,
+  "spectral_centroid_hz": 2674.0,
+  "peak_freq_hz": 753.7,
+  "est_f0_hz": 753.7
+ },
+ {
+  "file": "growls-food-guarding-large.wav",
+  "seconds": 2.08,
+  "sample_rate": 44100,
+  "rms": 0.1339,
+  "spectral_centroid_hz": 1224.0,
+  "peak_freq_hz": 193.8,
+  "est_f0_hz": 193.8
+ },
+ {
+  "file": "growls-food-guarding-small.wav",
+  "seconds": 2.81,
+  "sample_rate": 44100,
+  "rms": 0.063,
+  "spectral_centroid_hz": 1763.0,
+  "peak_freq_hz": 129.2,
+  "est_f0_hz": 129.2
+ },
+ {
+  "file": "noise-control-brownian.wav",
+  "seconds": 2.49,
+  "sample_rate": 44100,
+  "rms": 0.3414,
+  "spectral_centroid_hz": 2363.0,
+  "peak_freq_hz": 0.0,
+  "est_f0_hz": 43.1
+ },
+ {
+  "file": "tiger-sumatran-call-a.wav",
+  "seconds": 2.81,
+  "sample_rate": 44100,
+  "rms": 0.0015,
+  "spectral_centroid_hz": 6356.0,
+  "peak_freq_hz": 43.1,
+  "est_f0_hz": 43.1
+ },
+ {
+  "file": "tiger-sumatran-call-b.wav",
+  "seconds": 5.18,
+  "sample_rate": 44100,
+  "rms": 0.0089,
+  "spectral_centroid_hz": 3012.0,
+  "peak_freq_hz": 150.7,
+  "est_f0_hz": 150.7
+ }
+]
