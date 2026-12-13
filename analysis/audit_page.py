@@ -68,7 +68,10 @@ check("طاقة" not in text_no_log, "كلمة «طاقة» ما زالت تصف
 check("لا توجد أي دقة منشورة" not in text_no_log, "عبارة «لا توجد أي دقة منشورة» ما زالت كحالة راهنة")
 
 for r in med:
-    check(os.path.exists(os.path.join(BASE, r["file"])), f'ملف وسائط غير موجود: {r["file"]}')
+    if r["file"].strip():
+        check(os.path.exists(os.path.join(BASE, r["file"])), f'ملف وسائط غير موجود: {r["file"]}')
+    else:
+        check(r["source_url"].startswith("http"), f'صف وسائط بلا ملف ولا رابط أصل: {r["id"]}')
     check(bool(r["license"].strip()), f'صف وسائط بلا ترخيص: {r["id"]}')
     check(bool(r["attribution"].strip()), f'صف وسائط بلا نسب: {r["id"]}')
 
