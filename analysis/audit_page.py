@@ -76,6 +76,18 @@ for r in src:
     check(r["url"].startswith("http"), f'مصدر بلا رابط: {r["id"]}')
     check(r["verified"] in ("نعم", "جزئي", "لا"), f'حالة قراءة غير معروفة في {r["id"]}')
 
+# 9) أرقام مراجعة الأدلة تُطابق ملفات النتائج
+review = read("docs/01-evidence-review.md")
+fel = json.loads(read("analysis/results/felidae_contexts.json"))
+check(str(fel["n_extraction_rows"]) in review, "عدد صفوف الاستخلاص غير مطابق في المراجعة")
+check(str(fel["n_rows_with_call_type"]) in review, "عدد الصفوف بنوع نداء غير مطابق في المراجعة")
+for key in ("hiss", "growl", "purr", "prusten_chuff_puff", "meow_family"):
+    g = fel["groups"][key]
+    ok = (f'{g["rows"]} صفاً' in review) or (f'{g["rows"]} صفوف' in review)
+    check(ok, f'عدد صفوف {key} ({g["rows"]}) غير مطابق في المراجعة')
+    check(str(g["species_strings"]) in review, f'عدد صيغ الأنواع في {key} ({g["species_strings"]}) غير ظاهر في المراجعة')
+check("70.7" in review and "91.5" in review, "أرقام Wijers غير ظاهرة في المراجعة")
+
 print("checked:", len(ev), "evidence,", len(src), "sources,", len(reg), "register,", len(med), "media")
 if fails:
     print("FAIL", len(fails))
