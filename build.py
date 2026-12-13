@@ -204,14 +204,14 @@ def cheetah_block():
         ("ما تنبأ به النموذج", "نوع النداء فقط؛ وليس سياقاً سلوكياً ولا معنى"),
         ("من أين جاءت الميزات", "قياسات أخذتها الورقة نفسها (مدة، ترددات، أرباع، معدل نبض)؛ لا معالجة صوتية مستقلة من المشروع"),
         ("التقسيم", "خمس طيات مجمّعة حسب الفرد؛ لا يظهر فرد في التدريب والاختبار معاً"),
-        ("الميزات الخمس شبه الكاملة", f'دقة متوازنة <span dir="ltr" class="ltrnum">{a["balanced_accuracy"]:.4f}</span> · F1 ماكرو <span dir="ltr" class="ltrnum">{a["macro_f1"]:.4f}</span> · خلايا معوَّضة {a["missing_cells_imputed"]}'),
-        ("الصفري بخلط التسميات (200 خلطة)", f'<span dir="ltr" class="ltrnum">{a["null_permutation_mean"]:.4f} ± {a["null_permutation_sd"]:.4f}</span>'),
-        ("الميزات العشر (كل الجدول)", f'دقة متوازنة <span dir="ltr" class="ltrnum">{b["balanced_accuracy"]:.4f}</span> مع تعويض {b["missing_cells_imputed"]} خلية، فسُجّلت كأثر تعويض لا كإنجاز'),
+        ("الميزات الخمس شبه الكاملة", f'دقة متوازنة <span dir="ltr" class="ltrnum">{a["balanced_accuracy"]}</span> · F1 ماكرو <span dir="ltr" class="ltrnum">{a["macro_f1"]}</span> · خلايا معوَّضة {a["missing_cells_imputed"]}'),
+        ("الصفري بخلط التسميات (200 خلطة)", f'<span dir="ltr" class="ltrnum">{a["null_permutation_mean"]} ± {a["null_permutation_sd"]}</span>'),
+        ("الميزات العشر (كل الجدول)", f'دقة متوازنة <span dir="ltr" class="ltrnum">{b["balanced_accuracy"]}</span> مع تعويض {b["missing_cells_imputed"]} خلية، فسُجّلت كأثر تعويض لا كإنجاز'),
         ("البذرة", str(a["seed"])),
     ]
     out = ['<table class="tbl" style="margin-top:18px"><tbody>']
     for k, v in rows_:
-        cell = v if str(v).startswith("<span") else esc(v)
+        cell = v if "<span" in str(v) else esc(v)
         out.append(f'<tr><th style="width:230px">{esc(k)}</th><td class="claim">{cell}</td></tr>')
     out.append('</tbody></table>')
     out.append('<div class="note" style="margin-top:14px">الرقم بعد ± هو تشتت توزيع العلامات المخلوطة عبر 200 خلطة، وليس عدم يقين في النموذج ولا مجال ثقة حول الدقة. ونوع النداء ليس سياقاً سلوكياً، فلا يُقرأ هذا الصف كأنه نموذج سياق.</div>')
@@ -219,9 +219,9 @@ def cheetah_block():
         v = cheetah_cc["variants"]
         out.append(f'<div class="note" style="margin-top:10px">فحص التردد الأساسي بلا تعويض: الحالة الكاملة {cheetah_cc["n_calls_subset"]} نداءً من {cheetah_cc["n_calls_full"]} '
                    f'(تغطية {cheetah_cc["coverage"]*100:.1f}%)، وتُسقط chirr وhiss وpurr بالكامل فيصير المقام أربعة أصناف لا سبعة. '
-                   f'داخل هذه المجموعة: f0 وحده <span dir="ltr" class="ltrnum">{v["f0only"]["balanced_accuracy"]:.4f}</span> مقابل صفري '
-                   f'<span dir="ltr" class="ltrnum">{v["f0only"]["null_permutation_mean"]:.4f} ± {v["f0only"]["null_permutation_sd"]:.4f}</span>، '
-                   f'والميزات الخمس الأخرى <span dir="ltr" class="ltrnum">{v["core5"]["balanced_accuracy"]:.4f}</span> أي عند الصدفة. '
+                   f'داخل هذه المجموعة: f0 وحده <span dir="ltr" class="ltrnum">{v["f0only"]["balanced_accuracy"]}</span> مقابل صفري '
+                   f'<span dir="ltr" class="ltrnum">{v["f0only"]["null_permutation_mean"]} ± {v["f0only"]["null_permutation_sd"]}</span>، '
+                   f'والميزات الخمس الأخرى <span dir="ltr" class="ltrnum">{v["core5"]["balanced_accuracy"]}</span> أي عند الصدفة. '
                    f'الحدّ: اختيار الحالة الكاملة مرتبط بنوع النداء نفسه، فلا تُقارن هذه الأرقام بالمقام السباعي.</div>')
     return "\n".join(out)
 
