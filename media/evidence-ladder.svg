@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="1100" height="620" font-family="system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif">
+  <rect width="1100" height="620" fill="#fbfaf7"/>
+  <text x="1060" y="42" text-anchor="end" font-size="22" font-weight="700" fill="#12352a">سلّم الدليل: من إشارة مرصودة إلى تواصل ثنائي الاتجاه متحقق</text>
+  <text x="1060" y="70" text-anchor="end" font-size="14" fill="#5a6b62">رسم أصلي مفاهيمي للمشروع. لا يمثل بيانات جديدة، ومواضع الأنواع مبنية على صفوف الأدلة المنشورة في هذه الصفحة.</text>
+
+  <line x1="120" y1="120" x2="120" y2="540" stroke="#d8d2c4" stroke-width="1"/>
+
+  <g>
+    <circle cx="120" cy="150" r="13" fill="#0f6b4f"/>
+    <text x="96" y="156" text-anchor="end" font-size="20" font-weight="700" fill="#0f6b4f">1</text>
+    <rect x="150" y="112" width="890" height="78" rx="10" fill="#eef5f1" stroke="#bfd8cc"/>
+    <text x="1040" y="140" text-anchor="end" font-size="17" font-weight="700" fill="#12352a">إشارة واحدة في اتجاه واحد، موصوفة في أدبيات محكمة</text>
+    <text x="1040" y="164" text-anchor="end" font-size="14" fill="#4b5f57">أمثلة عندنا: الإشارة بالإصبع للكلب، الرمش البطيء للقطة، الزئير الفردي للأسد، أنواع نداء الفهد وسياقاتها</text>
+    <text x="1040" y="182" text-anchor="end" font-size="13" fill="#0f6b4f">الحالة: متحقق في الأدبيات لكل الأنواع الثلاثة — ولا شيء منه من تجربة أجريناها</text>
+  </g>
+
+  <g>
+    <circle cx="120" cy="280" r="13" fill="#c9a227"/>
+    <text x="96" y="286" text-anchor="end" font-size="20" font-weight="700" fill="#a8841a">2</text>
+    <rect x="150" y="242" width="890" height="78" rx="10" fill="#fbf6e6" stroke="#e3d4a3"/>
+    <text x="1040" y="270" text-anchor="end" font-size="17" font-weight="700" fill="#12352a">إشارة تُرسل ويُقرأ الرد بترميز أعمى واتفاق مبرمجين</text>
+    <text x="1040" y="294" text-anchor="end" font-size="14" fill="#4b5f57">الشرط: مبرمج لا يعرف الإشارة، وكابا 0.6 أو أعلى، ومعيار نجاح مكتوب قبل الجلسة</text>
+    <text x="1040" y="312" text-anchor="end" font-size="13" fill="#a8841a">الحالة: لم يُنفَّذ لأي نوع. البروتوكول 0.1 مكتوب، والحيوان لم يُختبر</text>
+  </g>
+
+  <g>
+    <circle cx="120" cy="410" r="13" fill="#8a6114"/>
+    <text x="96" y="416" text-anchor="end" font-size="20" font-weight="700" fill="#8a6114">3</text>
+    <rect x="150" y="372" width="890" height="78" rx="10" fill="#f7f1e6" stroke="#ddc9a3"/>
+    <text x="1040" y="400" text-anchor="end" font-size="17" font-weight="700" fill="#12352a">تكرار النتيجة في يوم آخر وبمبرمج مختلف</text>
+    <text x="1040" y="424" text-anchor="end" font-size="14" fill="#4b5f57">التكرار هنا فحص استنساخ، وليس حجم عينة؛ جولتان على حيوان واحد تظلان حيواناً واحداً</text>
+    <text x="1040" y="442" text-anchor="end" font-size="13" fill="#8a6114">الحالة: صفر من جولتين مطلوبتين</text>
+  </g>
+
+  <g>
+    <circle cx="120" cy="540" r="13" fill="#b3261e"/>
+    <text x="96" y="546" text-anchor="end" font-size="20" font-weight="700" fill="#b3261e">4</text>
+    <rect x="150" y="502" width="890" height="78" rx="10" fill="#fbeeec" stroke="#e8c3bd"/>
+    <text x="1040" y="530" text-anchor="end" font-size="17" font-weight="700" fill="#12352a">نموذج سياق مع تقسيم حسب الفرد ونموذج صفري</text>
+    <text x="1040" y="554" text-anchor="end" font-size="14" fill="#4b5f57">الشرط: بيانات مسجّلة بسياق موثق وحقوق متحققة؛ والمسار نفسه اختُبر على محاكاة فقط</text>
+    <text x="1040" y="572" text-anchor="end" font-size="13" fill="#b3261e">الحالة: لا بيانات سياق في متناول الصندوق؛ المرشح الأساسي محدد والتنزيل محجوب</text>
+  </g>
+
+  <text x="1060" y="606" text-anchor="end" font-size="12" fill="#6b6b6b">المشروع الآن عند الدرجة 1 في الأدبيات، وصفر في الدرجات 2 و3 و4. أي كلام عن «تواصل ثنائي الاتجاه» قبل تجاوز 2 و3 كلام غير مسنود.</text>
+</svg>
