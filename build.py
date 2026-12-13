@@ -17,6 +17,10 @@ RES = os.path.join(BASE, "analysis", "results", "esc50_dog_cat.json")
 results = json.load(open(RES, encoding="utf-8")) if os.path.exists(RES) else None
 CLIPS = os.path.join(BASE, "analysis", "results", "clip_description.json")
 clips = json.load(open(CLIPS, encoding="utf-8")) if os.path.exists(CLIPS) else []
+CHEETAH = os.path.join(BASE, "analysis", "results", "cheetah_calltype.json")
+cheetah = json.load(open(CHEETAH, encoding="utf-8")) if os.path.exists(CHEETAH) else None
+CHEETAH_CC = os.path.join(BASE, "analysis", "results", "cheetah_completecase.json")
+cheetah_cc = json.load(open(CHEETAH_CC, encoding="utf-8")) if os.path.exists(CHEETAH_CC) else None
 sources = rows("sources.csv")
 
 STATUS = {
@@ -188,6 +192,37 @@ def results_block():
                f'<div class="bartrack"><div class="barfill" style="width:{null:.1f}%;background:#8a6114"></div><span class="barpct">{null:.0f}%</span></div></div>')
     out.append('</div>')
     out.append('<div class="note" style="margin-top:14px">الحد: هذا تمييز نوع من نوع فقط، ولا يقول شيئاً عن المعنى أو السياق أو النية داخل النوع الواحد. المهمة نفسها سمعية سهلة نسبياً، والرقم هنا يثبت أن المسار سليم لا أن النموذج «فهم» إشارة.</div>')
+    return "\n".join(out)
+
+def cheetah_block():
+    if not cheetah:
+        return ""
+    a = cheetah["core5"]; b = cheetah["full10"]
+    rows_ = [
+        ("المجموعة", "قياسات منشورة لنداءات فهد في الأسر (PLOS ONE 2016، S1 Table، CC BY 4.0)"),
+        ("المقام (عدد النداءات)", f'{a["n_calls"]} نداءً مقاساً، من {a["n_individuals"]} فرداً، و{len(a["classes"])} أنواع نداء'),
+        ("ما تنبأ به النموذج", "نوع النداء فقط؛ وليس سياقاً سلوكياً ولا معنى"),
+        ("من أين جاءت الميزات", "قياسات أخذتها الورقة نفسها (مدة، ترددات، أرباع، معدل نبض)؛ لا معالجة صوتية مستقلة من المشروع"),
+        ("التقسيم", "خمس طيات مجمّعة حسب الفرد؛ لا يظهر فرد في التدريب والاختبار معاً"),
+        ("الميزات الخمس شبه الكاملة", f'دقة متوازنة <span dir="ltr" class="ltrnum">{a["balanced_accuracy"]:.4f}</span> · F1 ماكرو <span dir="ltr" class="ltrnum">{a["macro_f1"]:.4f}</span> · خلايا معوَّضة {a["missing_cells_imputed"]}'),
+        ("الصفري بخلط التسميات (200 خلطة)", f'<span dir="ltr" class="ltrnum">{a["null_permutation_mean"]:.4f} ± {a["null_permutation_sd"]:.4f}</span>'),
+        ("الميزات العشر (كل الجدول)", f'دقة متوازنة <span dir="ltr" class="ltrnum">{b["balanced_accuracy"]:.4f}</span> مع تعويض {b["missing_cells_imputed"]} خلية، فسُجّلت كأثر تعويض لا كإنجاز'),
+        ("البذرة", str(a["seed"])),
+    ]
+    out = ['<table class="tbl" style="margin-top:18px"><tbody>']
+    for k, v in rows_:
+        cell = v if str(v).startswith("<span") else esc(v)
+        out.append(f'<tr><th style="width:230px">{esc(k)}</th><td class="claim">{cell}</td></tr>')
+    out.append('</tbody></table>')
+    out.append('<div class="note" style="margin-top:14px">الرقم بعد ± هو تشتت توزيع العلامات المخلوطة عبر 200 خلطة، وليس عدم يقين في النموذج ولا مجال ثقة حول الدقة. ونوع النداء ليس سياقاً سلوكياً، فلا يُقرأ هذا الصف كأنه نموذج سياق.</div>')
+    if cheetah_cc:
+        v = cheetah_cc["variants"]
+        out.append(f'<div class="note" style="margin-top:10px">فحص التردد الأساسي بلا تعويض: الحالة الكاملة {cheetah_cc["n_calls_subset"]} نداءً من {cheetah_cc["n_calls_full"]} '
+                   f'(تغطية {cheetah_cc["coverage"]*100:.1f}%)، وتُسقط chirr وhiss وpurr بالكامل فيصير المقام أربعة أصناف لا سبعة. '
+                   f'داخل هذه المجموعة: f0 وحده <span dir="ltr" class="ltrnum">{v["f0only"]["balanced_accuracy"]:.4f}</span> مقابل صفري '
+                   f'<span dir="ltr" class="ltrnum">{v["f0only"]["null_permutation_mean"]:.4f} ± {v["f0only"]["null_permutation_sd"]:.4f}</span>، '
+                   f'والميزات الخمس الأخرى <span dir="ltr" class="ltrnum">{v["core5"]["balanced_accuracy"]:.4f}</span> أي عند الصدفة. '
+                   f'الحدّ: اختيار الحالة الكاملة مرتبط بنوع النداء نفسه، فلا تُقارن هذه الأرقام بالمقام السباعي.</div>')
     return "\n".join(out)
 
 def figures_block():
@@ -466,8 +501,10 @@ a{{color:#0b5c43;font-weight:600}}
 
 <section>
   <h2><span class="n">07</span>نتائج التحليل الآلي</h2>
-  <p class="lead">أول رقم حقيقي في المشروع، بمقام وتقسيم مذكورين معه. الملفان الصوتيان في سجل الوسائط اختبار دخان فقط ولا يدخلان أي قياس.</p>
+  <p class="lead">نتيجتان حتى الآن، كل واحدة بمقامها وتقسيمها وحدودها. الأولى تمييز كلب من قطة على ESC-50 بتحقق متقاطع داخلي. الثانية تصنيف نوع النداء في الفهد على قياسات منشورة، بتقسيم مجمّع حسب الفرد. الملفان الصوتيان في سجل الوسائط اختبار دخان فقط ولا يدخلان أي قياس.</p>
   {results_block()}
+  <h2 style="margin-top:26px;font-size:19px">تصنيف نوع النداء في الفهد (قياسات منشورة)</h2>
+  {cheetah_block()}
   <h2 style="margin-top:26px;font-size:19px">قياس وصفي لكل مقطع في سجل الوسائط</h2>
   <p class="lead">مدة، مستوى إشارة (RMS)، مركز طيف، تردد ذروة، ودورية تشخيصية، محسوبة من الملفات نفسها.</p>
   {clips_block()}
