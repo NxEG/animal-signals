@@ -1,0 +1,545 @@
+{
+ "source": "figshare 32104442 supplement 4 (CC BY 4.0)",
+ "n_extraction_rows": 287,
+ "n_rows_with_call_type": 283,
+ "note": "counts are descriptive over the literature extraction; context text is printed verbatim for audit",
+ "groups": {
+  "prusten_chuff_puff": {
+   "rows": 17,
+   "species_strings": 8,
+   "species": [
+    "Amur tiger",
+    "Clouded leopard",
+    "Jaguar",
+    "Leopard",
+    "Lion",
+    "Snow leopard",
+    "Sumatran tiger",
+    "Tiger"
+   ],
+   "contexts": [
+    {
+     "species": "Sumatran tiger",
+     "call": "chuff",
+     "context": "friendly close range call, greeting,  social"
+    },
+    {
+     "species": "Amur tiger",
+     "call": "chuff",
+     "context": "social (friendly)"
+    },
+    {
+     "species": "Snow leopard",
+     "call": "prusten",
+     "context": "mating, appeasing/calming function"
+    },
+    {
+     "species": "Clouded leopard",
+     "call": "prusten",
+     "context": "friendly close range"
+    },
+    {
+     "species": "Jaguar",
+     "call": "prusten",
+     "context": "friendly close range call"
+    },
+    {
+     "species": "Clouded leopard",
+     "call": "Prusten",
+     "context": "close range contact call, courtship/mating, mother-cub interaction, signaling friendly intentions"
+    },
+    {
+     "species": "Lion",
+     "call": "puffing",
+     "context": "close range contact call, courtship/mating, mother-cub interaction, signaling friendly intentions"
+    },
+    {
+     "species": "Jaguar",
+     "call": "Prusten",
+     "context": "close range contact call, courtship/mating, mother-cub interaction, signaling friendly intentions"
+    },
+    {
+     "species": "Leopard",
+     "call": "puffing",
+     "context": "close range contact call, courtship/mating, mother-cub interaction, signaling friendly intentions"
+    },
+    {
+     "species": "Tiger",
+     "call": "chuff (Ger: prusten)",
+     "context": "close range contact call, courtship/mating, mother-cub interaction, signaling friendly intentions"
+    },
+    {
+     "species": "Snow leopard",
+     "call": "Prusten",
+     "context": "close range contact call, courtship/mating, mother-cub interaction, signaling friendly intentions"
+    },
+    {
+     "species": "Clouded leopard",
+     "call": "chuff (Ger: prusten)",
+     "context": "affiliative, mother-cub interaction, friendly approache, during separation/reunion, likely soothing/appeasing"
+    },
+    {
+     "species": "Snow leopard",
+     "call": "chuff (Ger: prusten)",
+     "context": "friendly close distance call, mother-cub interaction, friendly approach, likely soothing/luring"
+    },
+    {
+     "species": "Tiger",
+     "call": "chuff (Ger: prusten)",
+     "context": "friendly close distance, affiliative, mother-cub interaction, mating/courtship, play, greeting, likely soothing/luring"
+    },
+    {
+     "species": "Jaguar",
+     "call": "chuff (Ger: prusten)",
+     "context": "mother-cub interaction, conspecific approach, mating, likely soothing/luring"
+    },
+    {
+     "species": "Leopard",
+     "call": "sneeze/puffing",
+     "context": "friendly close contact, mother-cub interaction, friendly conspecific approach, play, courtship"
+    },
+    {
+     "species": "Lion",
+     "call": "puffing",
+     "context": "close distance call, mother-cub interaction, play, greeting, affiliative, appeasing/luring"
+    }
+   ]
+  },
+  "hiss": {
+   "rows": 9,
+   "species_strings": 6,
+   "species": [
+    "Amur tiger",
+    "Bobcat",
+    "Caracal",
+    "Cheetah",
+    "Snow leopard",
+    "Sumatran tiger"
+   ],
+   "contexts": [
+    {
+     "species": "Sumatran tiger",
+     "call": "hiss",
+     "context": "irritation, agonistic (warning)"
+    },
+    {
+     "species": "Amur tiger",
+     "call": "hiss",
+     "context": "agonistic (to human)"
+    },
+    {
+     "species": "Snow leopard",
+     "call": "hiss",
+     "context": "agonistic (defensive or ambivalent)"
+    },
+    {
+     "species": "Caracal",
+     "call": "hiss (Ger: fauchen)",
+     "context": "agonistict (threat or ambivalent intentions), fight"
+    },
+    {
+     "species": "Bobcat",
+     "call": "hiss",
+     "context": "agonistic (close range)"
+    },
+    {
+     "species": "Cheetah",
+     "call": "hiss",
+     "context": "agonistic"
+    },
+    {
+     "species": "Cheetah",
+     "call": "hiss",
+     "context": "agonistic (offensive, defensive)"
+    },
+    {
+     "species": "Cheetah",
+     "call": "hiss",
+     "context": "agonistic (threat)"
+    },
+    {
+     "species": "Cheetah",
+     "call": "hiss",
+     "context": "agonistic (defensive (against threat)), courtship, fights, play or unknown objects (cubs)"
+    }
+   ]
+  },
+  "growl": {
+   "rows": 12,
+   "species_strings": 9,
+   "species": [
+    "Amur tiger",
+    "Bobcat",
+    "Caracal",
+    "Cheetah",
+    "Eurasian lynx",
+    "Leopard",
+    "Lion",
+    "Snow leopard",
+    "Sumatran tiger"
+   ],
+   "contexts": [
+    {
+     "species": "Sumatran tiger",
+     "call": "growl",
+     "context": "agonistic (warning), mating"
+    },
+    {
+     "species": "Amur tiger",
+     "call": "growl",
+     "context": "agonistic (to human)"
+    },
+    {
+     "species": "Snow leopard",
+     "call": "growl (Ger: knurren)",
+     "context": "mating, agonistic, aggressive"
+    },
+    {
+     "species": "Caracal",
+     "call": "growl (Ger: knurren)",
+     "context": "agonistic (warning)"
+    },
+    {
+     "species": "Eurasian lynx",
+     "call": "growl",
+     "context": "agonistic (aggression, warning)"
+    },
+    {
+     "species": "Bobcat",
+     "call": "growl",
+     "context": "agonistic (aggression, warning)"
+    },
+    {
+     "species": "Cheetah",
+     "call": "growl",
+     "context": "agonistic"
+    },
+    {
+     "species": "Cheetah",
+     "call": "growl",
+     "context": "agonistic (offensive, defensive)"
+    },
+    {
+     "species": "Cheetah",
+     "call": "growl",
+     "context": "agonistic (aggressive, threat), signaling confidence"
+    },
+    {
+     "species": "Cheetah",
+     "call": "growl",
+     "context": "agonistic (aggressive, threat (close distance)), food defence, mating, disturbance during resting, play or food defence (in cubs)"
+    },
+    {
+     "species": "Leopard",
+     "call": "growl",
+     "context": "agonistic (aggression)"
+    },
+    {
+     "species": "Lion",
+     "call": "growl",
+     "context": "agonistic (aggression)"
+    }
+   ]
+  },
+  "purr": {
+   "rows": 13,
+   "species_strings": 7,
+   "species": [
+    "(Domestic cat)",
+    "Bobcat",
+    "Cheetah",
+    "Eurasian lynx",
+    "European wild cat",
+    "Northern oncilla",
+    "Puma"
+   ],
+   "contexts": [
+    {
+     "species": "Eurasian lynx",
+     "call": "purr",
+     "context": "friendly close range, \"all is well\""
+    },
+    {
+     "species": "Bobcat",
+     "call": "purr",
+     "context": "friendly close range, \"all is well\""
+    },
+    {
+     "species": "Cheetah",
+     "call": "purr",
+     "context": "human contact, relaxed, food anticipation, grooming, friendly close distance"
+    },
+    {
+     "species": "Cheetah",
+     "call": "purr",
+     "context": "friendly close range, human contact, food antcipation, but not context specific"
+    },
+    {
+     "species": "Cheetah",
+     "call": "purr",
+     "context": "friendly close range call, signaling comfort and confidence"
+    },
+    {
+     "species": "Cheetah",
+     "call": "purr",
+     "context": "friendly close range call, reunion, grooming, play, nursing, feeding, signaling friendly intentions or appeasement"
+    },
+    {
+     "species": "Cheetah",
+     "call": "purr",
+     "context": "friendly close contact, nursing/suckling, grooming, courtship, huddling up together, signaling relaxed, friendly and possibly soothing or appeasing mood or intentions"
+    },
+    {
+     "species": "European wild cat",
+     "call": "purr",
+     "context": "friendly close contact, nursing/suckling, grooming, courtship, huddling up together, signaling relaxed, friendly and possibly soothing or appeasing mood or intentions"
+    },
+    {
+     "species": "(Domestic cat)",
+     "call": "purr",
+     "context": "friendly close contact, nursing/suckling, grooming, courtship, huddling up together, signaling relaxed, friendly and possibly soothing or appeasing mood or intentions"
+    },
+    {
+     "species": "Northern oncilla",
+     "call": "purr",
+     "context": "friendly close contact, nursing/suckling, grooming, courtship, huddling up together, signaling relaxed, friendly and possibly soothing or appeasing mood or intentions"
+    },
+    {
+     "species": "Bobcat",
+     "call": "purr",
+     "context": "friendly close contact, nursing/suckling, grooming, courtship, huddling up together, signaling relaxed, friendly and possibly soothing or appeasing mood or intentions"
+    },
+    {
+     "species": "Puma",
+     "call": "purr",
+     "context": "friendly close contact, nursing/suckling, grooming, courtship, huddling up together, signaling relaxed, friendly and possibly soothing or appeasing mood or intentions"
+    },
+    {
+     "species": "Puma",
+     "call": "purr (Ger: schnurren)",
+     "context": "nursing, grooming"
+    }
+   ]
+  },
+  "meow_family": {
+   "rows": 38,
+   "species_strings": 22,
+   "species": [
+    "African wildcat (felis silvestris lybica)",
+    "Asiatic wildcat (felis silvestris ornata)",
+    "Black-footed cat",
+    "Bobcat",
+    "Caracal",
+    "Cheetah",
+    "Clouded leopard",
+    "Domestic cat",
+    "Eurasian lynx",
+    "European wildcat (felis silvestris silvestris)",
+    "Fishing cat",
+    "Flat-headed cat",
+    "Jaguar",
+    "Jungle cat",
+    "Leopard",
+    "Leopard cat",
+    "Lion",
+    "Mainland leopard cat (iriomote cat)",
+    "Puma",
+    "Sand cat",
+    "Snow leopard",
+    "Tiger"
+   ],
+   "contexts": [
+    {
+     "species": "Caracal",
+     "call": "mew (Ger: mauzen)",
+     "context": "contact call"
+    },
+    {
+     "species": "Eurasian lynx",
+     "call": "mew",
+     "context": "various, mostly mother-offspring, mate attraction"
+    },
+    {
+     "species": "Bobcat",
+     "call": "mew",
+     "context": "various, mostly mother-offspring, mate attraction"
+    },
+    {
+     "species": "Puma",
+     "call": "mew",
+     "context": "contact call (attracting attention), nursing"
+    },
+    {
+     "species": "Cheetah",
+     "call": "mew",
+     "context": "mother-cub interaction, social, courting"
+    },
+    {
+     "species": "Cheetah",
+     "call": "meow",
+     "context": "mother-cub interaction, contact call, attract attention/care, courting, food anticipation"
+    },
+    {
+     "species": "Cheetah",
+     "call": "meow",
+     "context": "contact call, frustration, discomfort, separation, food solicitation, encode sex and individuality information, not context specific"
+    },
+    {
+     "species": "Cheetah",
+     "call": "miaow",
+     "context": "contact call, social, signaling diffidence"
+    },
+    {
+     "species": "Cheetah",
+     "call": "meow",
+     "context": "short distance, contact call, courtship, play (in cubs), occasionally agonistic"
+    },
+    {
+     "species": "Leopard cat",
+     "call": "miaow",
+     "context": "territorial display, mate attraction"
+    },
+    {
+     "species": "Fishing cat",
+     "call": "miaow",
+     "context": "territorial display, mate attraction"
+    },
+    {
+     "species": "Flat-headed cat",
+     "call": "miaow",
+     "context": "territorial display, mate attraction"
+    },
+    {
+     "species": "Mainland leopard cat (iriomote cat)",
+     "call": "miaow",
+     "context": "territorial display, mate attraction"
+    },
+    {
+     "species": "Eurasian lynx",
+     "call": "meow",
+     "context": "not stated"
+    },
+    {
+     "species": "Eurasian lynx",
+     "call": "meowsqueak biphon",
+     "context": "not stated"
+    },
+    {
+     "species": "Eurasian lynx",
+     "call": "meowsqueak jump",
+     "context": "not stated"
+    },
+    {
+     "species": "Eurasian lynx",
+     "call": "meowwhistle biphon",
+     "context": "not stated"
+    },
+    {
+     "species": "Eurasian lynx",
+     "call": "meowsqueak jump",
+     "context": "not stated"
+    },
+    {
+     "species": "Lion",
+     "call": "mew",
+     "context": "signal need (not further specified in paper)"
+    },
+    {
+     "species": "Jaguar",
+     "call": "mew",
+     "context": "signal need (not further specified in paper)"
+    },
+    {
+     "species": "Leopard",
+     "call": "mew",
+     "context": "signal need (not further specified in paper)"
+    },
+    {
+     "species": "Tiger",
+     "call": "mew",
+     "context": "signal need (not further specified in paper)"
+    },
+    {
+     "species": "Puma",
+     "call": "mew",
+     "context": "signal need (not further specified in paper)"
+    },
+    {
+     "species": "European wildcat (felis silvestris silvestris)",
+     "call": "mew",
+     "context": "territorial display, mate attraction"
+    },
+    {
+     "species": "African wildcat (felis silvestris lybica)",
+     "call": "mew",
+     "context": "territorial display, mate attraction"
+    },
+    {
+     "species": "Asiatic wildcat (felis silvestris ornata)",
+     "call": "mew",
+     "context": "territorial display, mate attraction"
+    },
+    {
+     "species": "Black-footed cat",
+     "call": "mew",
+     "context": "territorial display, mate attraction"
+    },
+    {
+     "species": "Jungle cat",
+     "call": "mew",
+     "context": "territorial display, mate attraction"
+    },
+    {
+     "species": "Sand cat",
+     "call": "mew",
+     "context": "territorial display, mate attraction"
+    },
+    {
+     "species": "African wildcat (felis silvestris lybica)",
+     "call": "meow",
+     "context": "food anticipation, agonistic, during pacing"
+    },
+    {
+     "species": "Domestic cat",
+     "call": "meow",
+     "context": "food anticipation, agonistic, during pacing"
+    },
+    {
+     "species": "Puma",
+     "call": "mew (Ger: mauzen)",
+     "context": "contact call (potentially for shorter distances than bird call), during separation/reunion, mother-cub interaction"
+    },
+    {
+     "species": "Clouded leopard",
+     "call": "mew (Ger: mauzen)",
+     "context": "close distance contact call, mother-cub interaction, during separation/reunion, group cohesion"
+    },
+    {
+     "species": "Snow leopard",
+     "call": "mew (Ger: mauzen)",
+     "context": "close distance contact call, mother-cub interaction, group cohesion"
+    },
+    {
+     "species": "Tiger",
+     "call": "mew (Ger: mauzen)",
+     "context": "close distance contact call, mother-cub interaction, group cohesion, reunion"
+    },
+    {
+     "species": "Jaguar",
+     "call": "mew (Ger: mauzen)",
+     "context": "close distance contact call, mother-cub interaction, group cohesion, during separation"
+    },
+    {
+     "species": "Leopard",
+     "call": "mew (Ger: mauzen)",
+     "context": "close distance contact call, separation, mother-cub interaction"
+    },
+    {
+     "species": "Lion",
+     "call": "mew (Ger: mauzen)",
+     "context": "close distance contact call, mother-cub interaction,  group cohesion, during separation, sometimes part of structured call sequence"
+    }
+   ]
+  }
+ }
+}
