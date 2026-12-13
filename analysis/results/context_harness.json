@@ -1,0 +1,33 @@
+{
+ "what": "simulated data only - no animal, no recording, no behavioural result",
+ "design": {
+  "n_animals": 12,
+  "n_contexts": 3,
+  "calls_per_animal_per_context": 6,
+  "n_features": 8,
+  "context_effect_sd": 1.2,
+  "individual_sd": 1.5,
+  "folds": 6,
+  "grouped_by": "animal",
+  "seed": 20261213,
+  "null_permutations": 200
+ },
+ "scenarios": {
+  "A_context_plus_identity": {
+   "n_calls": 216,
+   "balanced_accuracy": 0.6852,
+   "null_permutation_mean": 0.3242,
+   "null_permutation_sd": 0.0391
+  },
+  "B_identity_only": {
+   "n_calls": 216,
+   "balanced_accuracy": 0.3102,
+   "null_permutation_mean": 0.3227,
+   "null_permutation_sd": 0.0377
+  }
+ },
+ "pass": {
+  "A_above_null": true,
+  "B_at_chance": true
+ }
+}
