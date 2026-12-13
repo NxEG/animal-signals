@@ -1,0 +1,41 @@
+{
+ "dataset": "ESC-50 dog/cat, CC BY-NC 3.0",
+ "denominator_clips": 80,
+ "unique_source_ids": 65,
+ "model": "same logistic regression and 15 spectral features as run_esc50.py",
+ "seed": 20261212,
+ "failed_files": [],
+ "note": "the only difference between the two arms is the fold assignment",
+ "arms": {
+  "grouped_by_source": {
+   "balanced_accuracy": 0.85,
+   "macro_f1": 0.85,
+   "confusion": {
+    "tp_dog": 34,
+    "fn_dog": 6,
+    "tn_cat": 34,
+    "fp_cat": 6
+   },
+   "null_permutation_mean": 0.4809,
+   "null_permutation_sd": 0.0802,
+   "null_permutations": 100
+  },
+  "random_clip_level": {
+   "balanced_accuracy": 0.875,
+   "macro_f1": 0.8749,
+   "confusion": {
+    "tp_dog": 34,
+    "fn_dog": 6,
+    "tn_cat": 36,
+    "fp_cat": 4
+   },
+   "null_permutation_mean": 0.4761,
+   "null_permutation_sd": 0.0731,
+   "null_permutations": 100
+  }
+ },
+ "inflation_from_random_split": {
+  "balanced_accuracy_diff": 0.025,
+  "macro_f1_diff": 0.0249
+ }
+}
