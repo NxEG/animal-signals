@@ -88,6 +88,12 @@ for key in ("hiss", "growl", "purr", "prusten_chuff_puff", "meow_family"):
     check(str(g["species_strings"]) in review, f'عدد صيغ الأنواع في {key} ({g["species_strings"]}) غير ظاهر في المراجعة')
 check("70.7" in review and "91.5" in review, "أرقام Wijers غير ظاهرة في المراجعة")
 
+# 10) كل معرّف صف مذكور في المراجعة موجود فعلاً في جدول الأدلة
+ids = {r["id"] for r in ev}
+mentioned = set(re.findall(r"E\d{2}", review))
+missing = sorted(m for m in mentioned if m not in ids)
+check(not missing, "معرّفات صفوف مذكورة في المراجعة وغير موجودة: " + ", ".join(missing))
+
 print("checked:", len(ev), "evidence,", len(src), "sources,", len(reg), "register,", len(med), "media")
 if fails:
     print("FAIL", len(fails))
