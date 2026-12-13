@@ -5,3 +5,24 @@
 - media/slow-blink-sequence.svg — رسم أصلي من إعداد المشروع، ليس تصويراً لقطة حقيقية.
 - زمجرة الكلب (Faragó وآخرون، PLOS ONE 2010، CC BY 2.5) غير منسوخة في المستودع، ويُشار إليها برابط أصلها في صفحة كومنز.
 - media/growls-food-guarding-small.wav و media/growls-food-guarding-large.wav و media/noise-control-brownian.wav — من المعلومات الإضافية لورقة Faragó T, Pongrácz P, Miklós Á, Huber L وآخرين، "Dogs' Expectation about Signalers' Body Size by Virtue of Their Growls"، PLOS ONE 5(12):e15175 (2010)، رخصة CC BY. Audio S1 = ضجيج براوني، Audio S2 = زمجرة كلب صغير، Audio S3 = زمجرة كلب كبير، والسياق في الورقة هو الدفاع عن الطعام.
+
+## fig-context-coverage.png — رسم أصلي (13 ديسمبر 2026)
+
+من إعداد المشروع بسكربت `analysis/make_fig_contexts.py`، ولا يحتوي أي مادة منقولة من مصدر خارجي.
+
+- **اللوحة اليسرى:** أعداد صفوف الاستخلاص وصيغ الأنواع لكل عائلة نداء، محسوبة من الملحق 4 للمراجعة المنهجية للسنوريات (figshare 32104442، CC BY 4.0).
+- **اللوحة اليمنى:** نتيجة تصنيف نوع النداء في الفهد على الحالة الكاملة، محسوبة من S1 Table (figshare 3915636، CC BY 4.0).
+- النسب إلى المصدرين مكتوب داخل الرسم نفسه، والحدّان (عدّ أدبيات لا قياس، ومقام 4 أصناف لا 7) مكتوبان في تذييل الرسم.
+
+## روابط فيديو موثقة (لا نُنسخ، نُشير إلى الأصل) — 13 ديسمبر 2026
+
+الترخيص تحقق من صفحة الملف على ويكيميديا كومنز عبر بياناتها الوصفية، لا من وصف ناقل. وما يظهر في الفيديو هو ما يقوله رافعه، لا قراءة مني للصوت.
+
+| الفيديو | ما يقوله الرافع إنه يظهر | الترخيص | المؤلف | رابط الأصل |
+|---|---|---|---|---|
+| Amelia -cat purrs and kneads | قطة تخرخر وتُعجن (سلوك ودّي قريب) | CC BY 2.0 | Paulo O | https://commons.wikimedia.org/wiki/File:Amelia_-cat_purrs_and_kneads.webm |
+| Lion (Panthera leo) | أسد مصوَّر على طريق في حديقة كروجر، 17 يونيو 2021 | CC BY-SA 2.0 | Bernard DUPONT | https://commons.wikimedia.org/wiki/File:Lion_(Panthera_leo).webm |
+| Orange tabby cat grooming and purring close-up | قطة تُجمّل نفسها وتخرخر، لقطة قريبة | CC BY-SA 3.0 | Brion VIBBER | https://commons.wikimedia.org/wiki/File:Orange_tabby_cat_grooming_and_purring_close-up.webm |
+
+**حدود إلزامية عند أي استخدام:** فيديو الأسد لا يذكر وصفه أي نوع نداء، فلا يُقدَّم كدليل على زئير ولا يُستخرج منه رقم. وفيديو الخرخرة مثال على سلوك ودّي لا قياس على إشارة. ولا يُنزَّل أي منها إلى المستودع بلا مراجعة ترخيص مستقلة وقت الاستخدام، لأن الترخيص قد يتغيّر على صفحة الأصل.
+
