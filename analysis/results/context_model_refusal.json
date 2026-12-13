@@ -2,39 +2,7 @@
  "manifest": "analysis/manifests/available_media.csv",
  "refused": true,
  "reasons": [
-  "21 زوج (فرد، سياق) فيه أقل من 10 نداءً"
- ],
- "coverage": {
-  "n_rows": 7,
-  "n_individuals": 7,
-  "n_contexts": 3,
-  "per_individual_context_counts": {
-   "unknown_a": {
-    "food_guarding": 1
-   },
-   "unknown_b": {
-    "food_guarding": 1
-   },
-   "none": {
-    "noise_control": 1
-   },
-   "unknown_c": {
-    "unknown": 1
-   },
-   "unknown_d": {
-    "unknown": 1
-   },
-   "unknown_e": {
-    "unknown": 1
-   },
-   "unknown_f": {
-    "unknown": 1
-   }
-  }
- },
- "rule": {
-  "min_individuals": 6,
-  "min_per_context_per_individual": 10,
-  "min_contexts": 2
- }
+  "7 صف بلا معرّف فرد موثق",
+  "5 صف بلا سياق سلوكي موثق أو فيه ضابط ضجيج"
+ ]
 }

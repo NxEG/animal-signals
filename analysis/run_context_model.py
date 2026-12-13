@@ -22,15 +22,35 @@ SEED = 20261213
 
 
 def read_manifest(path):
-    rows = list(csv.DictReader(open(path, encoding="utf-8")))
-    need = {"file", "context", "individual", "license"}
-    missing = need - set(rows[0].keys() if rows else set())
-    if missing:
-        return None, [f"أعمدة ناقصة في الملف: {', '.join(sorted(missing))}"]
-    bad = [r for r in rows if not (r["license"] or "").strip()]
-    if bad:
-        return None, [f"{len(bad)} صف بلا ترخيص صوت، والتشغيل مرفوض قبل أي قياس"]
-    return rows, []
+    with open(path, encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
+        need = {"file", "context", "individual", "license"}
+        missing = need - set(reader.fieldnames or [])
+        if missing:
+            return None, [f"أعمدة ناقصة في الملف: {', '.join(sorted(missing))}"]
+        rows = list(reader)
+    if not rows:
+        return None, ["قائمة التسجيلات فارغة"]
+    for row in rows:
+        for key in need:
+            row[key] = (row.get(key) or "").strip()
+    unknown = {"", "unknown", "none", "n/a", "na", "?"}
+    bad_identity = sum(r["individual"].casefold() in unknown or
+                       r["individual"].casefold().startswith("unknown_") for r in rows)
+    bad_context = sum(r["context"].casefold() in unknown | {"noise_control"}
+                      for r in rows)
+    bad_license = sum(not r["license"] for r in rows)
+    paths = [os.path.realpath(os.path.join(BASE, r["file"])) for r in rows if r["file"]]
+    errors = []
+    if bad_identity:
+        errors.append(f"{bad_identity} صف بلا معرّف فرد موثق")
+    if bad_context:
+        errors.append(f"{bad_context} صف بلا سياق سلوكي موثق أو فيه ضابط ضجيج")
+    if bad_license:
+        errors.append(f"{bad_license} صف بلا بيان لترخيص الصوت")
+    if len(paths) != len(rows) or len(set(paths)) != len(paths):
+        errors.append("مسار تسجيل فارغ أو مكرر")
+    return (None, errors) if errors else (rows, [])
 
 
 def stopping_rule(rows):
@@ -100,12 +120,14 @@ def run_model(rows, out_path):
         p2, t2 = _cv(X, perm, folds, classes)
         nulls.append(balanced(t2, p2, classes))
     nulls = np.array(nulls)
-    decision = "effect" if ba >= nulls.mean() + 3 * nulls.std(ddof=1) else "inconclusive"
+    # An exploratory cross-validation threshold is not a separate holdout.
+    threshold_met = bool(ba >= nulls.mean() + 3 * nulls.std(ddof=1))
     res = {"n_calls": int(len(y)), "n_individuals": int(len(set(g))), "classes": classes,
            "folds": FOLDS, "grouped_by": "individual", "seed": SEED, "null_permutations": NPERM,
            "balanced_accuracy": round(ba, 4), "null_mean": round(float(nulls.mean()), 4),
-           "null_sd": round(float(nulls.std(ddof=1)), 4), "decision": decision,
-           "note": "شروط التشغيل تحققت؛ الرقم يخص هذه البيانات وهذا التقسيم فقط"}
+           "null_sd": round(float(nulls.std(ddof=1)), 4), "exploratory_threshold_met": threshold_met,
+           "decision": "not_confirmed_no_separate_holdout",
+           "note": "تشغيل استكشافي؛ لا تحقق على مجموعة أفراد محجوزة مستقلة"}
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     json.dump(res, open(out_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(json.dumps(res, ensure_ascii=False))
