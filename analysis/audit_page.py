@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""تدقيق آلي للصفحة المنشورة: كل رقم على الصفحة يجب أن يطابق ملفاً خاماً في المستودع.
+
+يقارن index.html المبني محلياً بـ: data/*.csv و state.json و analysis/results/*.json.
+سبب وجوده: أخطاء هذا المشروع تكررت من نوع واحد (0.064 بدل 0.0635، «طاقة» بدل «مستوى
+إشارة»، فقرة تقول «لا دقة منشورة» بعد نشر رقم). التدقيق يمنع نشرها.
+"""
+import csv, json, os, re, sys
+
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+fails = []
+
+
+def read(name):
+    with open(os.path.join(BASE, name), encoding="utf-8") as f:
+        return f.read()
+
+
+def rows(name):
+    with open(os.path.join(BASE, "data", name), encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def check(cond, msg):
+    if not cond:
+        fails.append(msg)
+
+
+html = read("index.html")
+text = re.sub(r"<[^>]+>", " ", html)
+state = json.loads(read("data/state.json"))
+ev, src, reg, med = rows("evidence.csv"), rows("sources.csv"), rows("register.csv"), rows("media.csv")
+
+esc = json.loads(read("analysis/results/esc50_dog_cat.json"))
+check(f'{esc["null_model_accuracy_mean"]:.4f} ± {esc["null_model_accuracy_sd"]:.4f}' in text,
+      "صفري ESC-50 غير مطابق للملف الخام")
+check("0.064 " not in text and "0.064<" not in text, "الرقم المقرّب القديم 0.064 ما زال ظاهراً")
+check(str(esc["denominator_clips"]) in text and str(esc["unique_source_ids"]) in text,
+      "مقام ESC-50 أو عدد معرّفات المصادر غير ظاهر")
+
+ch = json.loads(read("analysis/results/cheetah_calltype.json"))
+cc = json.loads(read("analysis/results/cheetah_completecase.json"))
+check(str(ch["core5"]["balanced_accuracy"]) in text, "دقة الفهد core5 غير ظاهرة كما في الملف الخام")
+check(str(ch["core5"]["macro_f1"]) in text, "macro F1 للفهد غير ظاهر كما في الملف الخام")
+check(f'{ch["core5"]["null_permutation_mean"]} ± {ch["core5"]["null_permutation_sd"]}' in text,
+      "صفري الفهد core5 غير مطابق للملف الخام")
+check(str(cc["variants"]["f0only"]["balanced_accuracy"]) in text, "نتيجة f0 فقط غير ظاهرة كما في الملف الخام")
+check(f'{cc["coverage"]*100:.1f}%' in text, "تغطية الحالة الكاملة غير ظاهرة")
+check("عدم يقين في النموذج" in text, "تنبيه أن ± تشتت خلط لا عدم يقين غير ظاهر")
+
+done = sum(1 for m in state["milestones"] if m["done"])
+ar = str(done).translate(str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩"))
+check(f"{ar} من ٢٠" in text, f"عدّاد المهام لا يطابق {done}")
+for n, label in ((len(ev), "صفوف الأدلة"), (len(src), "المصادر"), (len(reg), "الموارد")):
+    check(str(n) in text, f"عدد {label} ({n}) غير ظاهر")
+
+for r in ev:
+    check(r["id"] in html, f'صف الأدلة {r["id"]} غير ظاهر على الصفحة')
+
+# سجل التشغيل تاريخ مسموح: يُستثنى من فحصي «طاقة» والعبارات القديمة
+no_log = re.sub(r'<div class="logt[^"]*">.*?</div>', " ", html, flags=re.S)
+no_log = re.sub(r'<div class="logtitle">.*?</div>', " ", no_log, flags=re.S)
+no_log = re.sub(r'<div class="logbody">.*?</div>', " ", no_log, flags=re.S)
+text_no_log = re.sub(r"<[^>]+>", " ", no_log)
+
+check("طاقة" not in text_no_log, "كلمة «طاقة» ما زالت تصف قياساً خارج سجل التشغيل")
+check("لا توجد أي دقة منشورة" not in text_no_log, "عبارة «لا توجد أي دقة منشورة» ما زالت كحالة راهنة")
+
+for r in med:
+    check(os.path.exists(os.path.join(BASE, r["file"])), f'ملف وسائط غير موجود: {r["file"]}')
+    check(bool(r["license"].strip()), f'صف وسائط بلا ترخيص: {r["id"]}')
+    check(bool(r["attribution"].strip()), f'صف وسائط بلا نسب: {r["id"]}')
+
+for r in src:
+    check(r["url"].startswith("http"), f'مصدر بلا رابط: {r["id"]}')
+    check(r["verified"] in ("نعم", "جزئي", "لا"), f'حالة قراءة غير معروفة في {r["id"]}')
+
+print("checked:", len(ev), "evidence,", len(src), "sources,", len(reg), "register,", len(med), "media")
+if fails:
+    print("FAIL", len(fails))
+    for f in fails:
+        print(" -", f)
+    sys.exit(1)
+print("PASS: كل الأرقام المفحوصة تطابق ملفاتها الخام")

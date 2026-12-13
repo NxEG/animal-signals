@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """يبني index.html من data/*.csv و data/state.json. لا يعتمد على أي مكتبة خارجية."""
-import csv, json, html, os
+import csv, json, html, os, subprocess, sys
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 
@@ -254,6 +254,7 @@ def docs_block():
         ("docs/10-coding-sheet.md", "ورقة الترميز السلوكي"),
         ("docs/11-preregistration.md", "مسودة تسجيل مسبق (غير مسجّلة)"),
         ("docs/12-ethics-package.md", "ملف الأخلاق للمراجعة المؤسسية"),
+        ("docs/13-audit.md", "التدقيق الآلي: كل رقم يطابق ملفه الخام"),
         ("media/CREDITS.md", "نسب كل ملف وسائط"),
     ]
     out = ['<ul class="doclist">']
@@ -558,4 +559,12 @@ a{{color:#0b5c43;font-weight:600}}
 
 with open(os.path.join(BASE, "index.html"), "w", encoding="utf-8") as f:
     f.write(PAGE)
+# تدقيق إلزامي: لا يُعدّ البناء ناجحاً إذا خالف رقمٌ على الصفحة ملفّه الخام
+_audit = subprocess.run([sys.executable, os.path.join(BASE, "analysis", "audit_page.py")],
+                        capture_output=True, text=True)
+print(_audit.stdout.strip() or _audit.stderr.strip())
+if _audit.returncode != 0:
+    print("BUILD BLOCKED: تدقيق الصفحة فشل، فلا يُنشر هذا البناء")
+    sys.exit(1)
+
 print(f"built | milestones {ms_done}/{ms_total} ({desk_pct:.0f}%) | live 0/{state['live']['total']} | evidence={len(evidence)} | register={len(register)} ({n_lic} licences read) | sources={len(sources)} ({n_full} full / {n_part} partial / {n_title} title-only)")
