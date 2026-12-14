@@ -22,6 +22,8 @@ cheetah = json.load(open(CHEETAH, encoding="utf-8")) if os.path.exists(CHEETAH) 
 CHEETAH_CC = os.path.join(BASE, "analysis", "results", "cheetah_completecase.json")
 cheetah_cc = json.load(open(CHEETAH_CC, encoding="utf-8")) if os.path.exists(CHEETAH_CC) else None
 sources = rows("sources.csv")
+signals = rows("signals.csv")
+compare = rows("signal_compare.csv")
 
 STATUS = {
     "مُثبت": "#0f6b4f",
@@ -30,6 +32,9 @@ STATUS = {
     "مُرجّح جزئياً": "#a37212",
     "قيد التحقق": "#5d6b64",
     "غير مُثبت": "#9c352a",
+    "وصفي": "#7a6a3a",
+    "مؤجل": "#6b5b8a",
+    "غير مدروس": "#8c8c8c",
 }
 
 def color(status):
@@ -343,6 +348,124 @@ kpi_html = "\n".join(
     f'<div class="ksub">{esc(sub)}</div></div>' for k, v, sub in KPI
 )
 
+
+# ---------- صفحة الإشارات والأصوات ومعانيها ----------
+SIG_CSS = """
+:root{--ink:#1d2a24;--muted:#5b6b62;--line:#e3dcc9;--bg:#fbf8f0;--gold:#b8862b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}
+.wrap{max-width:1080px;margin:0 auto;padding:22px 18px 60px}
+header.hero{background:linear-gradient(135deg,#0f6b4f 0%,#0b4c39 55%,#123b30 100%);color:#fbf7ef;border-radius:22px;padding:30px 26px}
+header.hero h1{margin:0 0 6px;font-size:27px}
+header.hero p{margin:0;font-size:16.5px;max-width:880px;color:#ffffff}
+header.hero .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;color:#f0d9a8}
+header.hero a{color:#f0d9a8;font-weight:700;text-decoration:none}
+section{margin-top:26px}
+h2{font-size:20px;margin:0 0 6px}
+h3{font-size:17px;margin:20px 0 6px;color:#0b4c39}
+.lead{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+.note{background:#f4eeda;border-inline-start:4px solid var(--gold);padding:13px 15px;border-radius:10px;font-size:14.5px}
+.tablewrap{overflow-x:auto;margin:0 -4px}
+table.tbl{width:100%;border-collapse:collapse;font-size:13.6px;min-width:820px}
+table.tbl th{text-align:right;font-size:12.5px;color:#3b4d45;border-bottom:2px solid var(--line);padding:9px 6px;white-space:nowrap}
+table.tbl td{border-bottom:1px solid #ebe4d4;padding:10px 6px;vertical-align:top}
+table.tbl tr:hover td{background:#faf5e8}
+.chip{display:inline-block;color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;white-space:nowrap}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#46574f}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-inline-end:5px}
+footer{margin-top:34px;color:var(--muted);font-size:13px;text-align:center}
+a{color:#0b5c43;font-weight:600}
+ul{padding-inline-start:20px}
+li{margin:6px 0}
+"""
+
+def signal_rows(group):
+    out = ['<div class="tablewrap"><table class="tbl"><thead><tr><th>#</th><th>الإشارة</th><th>القناة</th><th>الشكل والوصف</th><th>السياق</th><th>المعنى الموثق</th><th>المصدر</th><th>قوة الدليل</th></tr></thead><tbody>']
+    for r in signals:
+        if r["group"] != group:
+            continue
+        out.append(
+            f'<tr><td class="mono">{esc(r["id"])}</td><td><b>{esc(r["signal"])}</b></td><td>{esc(r["modality"])}</td>'
+            f'<td>{esc(r["form"])}</td><td>{esc(r["context"])}</td><td>{esc(r["meaning"])}</td>'
+            f'<td class="mono">{esc(r["sources"])}</td>'
+            f'<td><span class="chip" style="background:{color(r["status"])}">{esc(r["status"])}</span></td></tr>'
+        )
+    out.append('</tbody></table></div>')
+    return "\n".join(out)
+
+def compare_rows():
+    out = ['<div class="tablewrap"><table class="tbl"><thead><tr><th>نوع الإشارة</th><th>الكلب</th><th>القط</th><th>السنوريات الكبيرة</th><th>المتشابه</th><th>المختلف</th><th>قوة الدليل</th></tr></thead><tbody>']
+    for r in compare:
+        out.append(
+            f'<tr><td><b>{esc(r["topic"])}</b></td><td>{esc(r["dog"])}</td><td>{esc(r["cat"])}</td>'
+            f'<td>{esc(r["bigcats"])}</td><td>{esc(r["same"])}</td><td>{esc(r["diff"])}</td>'
+            f'<td><span class="chip" style="background:{color(r["status"])}">{esc(r["status"])}</span></td></tr>'
+        )
+    out.append('</tbody></table></div>')
+    return "\n".join(out)
+
+def signals_counts():
+    c = {}
+    for r in signals:
+        c[r["status"]] = c.get(r["status"], 0) + 1
+    return c
+
+def signals_page():
+    c = signals_counts()
+    order = ["مُثبت", "مُثبت بحدود", "مُرجّح", "مُرجّح جزئياً", "قيد التحقق", "وصفي", "غير مُثبت", "مؤجل", "غير مدروس"]
+    chips = "".join(f'<span class="chip" style="background:{color(k)};margin-inline-end:6px">{esc(k)} {c.get(k,0)}</span>' for k in order)
+    total = len(signals)
+    legend = "".join(f'<span><i style="background:{color(k)}"></i>{esc(k)}</span>' for k in order)
+    head = '<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>الإشارات والأصوات ومعانيها — ' + esc(state["project"]) + '</title>\n<style>' + SIG_CSS + '</style>\n</head>\n<body>\n<div class="wrap">'
+    hero = ('<header class="hero"><h1>الإشارات والأصوات ومعانيها</h1>'
+            '<p>كل إشارة مسجّلة في هذا المشروع: شكلها، والسياق الذي تظهر فيه، والمعنى الموثق لها، ومصدره، وقوة دليلها. الصفحة تُبنى آلياً من <span class="mono">data/signals.csv</span> و<span class="mono">data/signal_compare.csv</span>، فكل صف هنا يقابل صفاً في جدول الأدلة.</p>'
+            f'<div class="meta"><span>{total} إشارة مسجّلة</span>'
+            f'<span>آخر تحديث: {esc(state["updated"][:16].replace("T"," "))}</span>'
+            '<span><a href="index.html">← الصفحة الرئيسية</a></span>'
+            '<span><a href="https://github.com/NxEG/animal-signals">المستودع على GitHub</a></span></div></header>')
+    rule = ('<section><div class="note"><b>القاعدة الحاكمة:</b> لا ادعاء في هذه الصفحة بأن حيواناً «يفهم جملة كاملة». أعلى ما تسنده الأدلة المقروءة هنا: تمييز كلمة واحدة أو اسم، واستجابات مرتبطة بكلمة واحدة، وتركيبات زرّين غير عشوائية لا تُثبت تركيب معنى. وكل إشارة بلا دراسة مساندة مكتوب عليها «غير مدروس» أو «مؤجل» مع السبب.</div>'
+            f'<div style="margin-top:14px">{chips}</div><div class="legend">{legend}</div></section>')
+    t1 = ('<section><h2>1. الإشارات: الشكل والسياق والمعنى</h2>'
+          '<p class="lead">المعنى الموثق مكتوب بحدوده: ما قيس، وعلى من، وبأي عينة. الصفوف التي لا مصدر لها تقول ذلك صراحة.</p>'
+          '<h3>الكلب</h3>' + signal_rows("كلب") + '<h3>القط</h3>' + signal_rows("قط") +
+          '<h3>السنوريات الكبيرة</h3>' + signal_rows("سباع") + '</section>')
+    t2 = ('<section><h2>2. جدول المقارنة بين الكلب والقط والسنوريات الكبيرة</h2>'
+          '<p class="lead">نفس نوع الإشارة في الأنواع الثلاثة: أين يتشابه الوصف وأين يختلف، وحالة الدليل في كل صف. الفراغات مكتوبة صراحة لا تُملأ بالحدس.</p>'
+          + compare_rows() + '</section>')
+    t3 = ('<section><h2>3. تكوين تسلسلات لها معنى: ما تقوله الأدلة فعلاً</h2>'
+          '<p class="lead">ثلاثة مسارات قُرئت بالكامل، وكل واحد بمقامه وحدوده.</p>'
+          '<h3>أ) تركيبات أزرار الكلمات (S03 وS04)</h3><ul>'
+          '<li>194,901 حدث ضغط من 152 كلباً لها 200 تفاعل أو أكثر، منها 56,676 (29.08%) تركيبات متعددة الأزرار، مقابل 65,682 حدث ضغط من المالكين.</li>'
+          '<li>لا تكرار أعمى لضغطات المالك: β = 0.014. وشبكات التركيبات غير عشوائية: مؤشر العشوائية الأكثر شيوعاً −0.84 مقابل نحو صفر للشبكات العشوائية.</li>'
+          '<li>تركيبات بعينها تتكرر على مستوى السكان مع اختلاف تخطيط الأزرار بين الكلاب، مثل «الطعام + المكافأة» و«الاسم + يريد».</li>'
+          '<li>وفي تجربة مستقلة مسجّلة مسبقاً على 30 كلباً حضورياً و29 كلباً عبر علم المواطن: سلوك اللعب والخروج أعلى بنحو سبعة أضعاف في حالتهما، ولا أثر حاسم لكلمة الطعام، ولا فرق بين ضغط المالك وشخص غريب لا يعرف الزر.</li>'
+          '<li>الحدود: التحليل تجاهل ترتيب الأزرار، والإبلاغ من المالكين قد يكون انتقائياً، والتباين بين الأفراد كبير وبعض الشبكات قريب من العشوائية. والمؤلفون أنفسهم يقولون إن مسألة المرجع خارج نطاق الورقة.</li>'
+          '<li>الخلاصة: دليل على أن الضغطات ليست عشوائية ولا مجرد تقليد، وليس دليلاً على تركيب معنى من ترتيب الرموز.</li></ul>'
+          '<h3>ب) بنية نوبة زئير الأسد (S09)</h3><ul>'
+          '<li>1416 نداءً من 27 ملفاً لـ9 محطات في متنزّه نيريري: 197 أنيناً، و211 زئيراً كاملاً، و195 زئيراً وسيطاً، و813 خرخرة.</li>'
+          '<li>النوبة تُوصف بترتيب متكرر: أنين في البداية، ثم زئير كامل، ثم زئير وسيط، ثم خرخرة. ودقة التصنيف 84.7% بنموذج تسلسلي و95.4% بتجميع بسيط بعد استبعاد الأنين يدوياً.</li>'
+          '<li>الحدود: لا تصنيفات سياق سلوكي في هذه العينة، ولم تصدر أنثى زئيراً، والتمييز بين أنواع نداء لا بين أفراد. والترتيب نفسه لم يُختبر كحامل معنى: لا تجربة تعرض ترتيباً مقلوباً وتسأل هل يتغير الرد.</li></ul>'
+          '<h3>ج) أنواع نداء الفهد حسب السياق (S19)</h3><ul>'
+          '<li>8120 نداءً لـ13 فهداً بالغاً في أربع حدائق، في 7 أنواع و8 سياقات.</li>'
+          '<li>أربعة أنواع مرتبطة بسياق بأكثر من 65% من الحالات: chirr في المغازلة، وgrowl وhowl وhiss في السياق الهجومي. والمواء ظهر في السياقات الثمانية.</li>'
+          '<li>الحدود: الارتباط إحصائي وصفي في الأسر، ولا يُختبر إن كان الحيوان يقرأ السياق من النداء، ولا إن كان تسلسل النداءات نفسه يحمل معنى.</li></ul>'
+          '<h3>د) إشارات متعددة في الوقت نفسه (صوت + جسم)</h3><ul>'
+          '<li>أقرب دليل مقروء هو مطابقة الزمجرة بصورة الحجم: 20 من 24 كلباً نظروا أولاً للصورة المطابقة (p = 0.0015)، والضوابط الثلاث بلا انحياز. وهذا اختبار عبر حاستين، لا تسلسل إشارات يصدره الحيوان.</li>'
+          f'<li>لا دراسة مقروءة في هذا السجل تختبر إشارتين متزامنتين من الحيوان نفسه (صوت مع وضع جسم أو ذيل أو أذن) كوحدة معنى واحدة. الحالة: <span class="chip" style="background:{color("غير مدروس")}">غير مدروس</span>.</li></ul></section>')
+    t4 = ('<section><h2>4. ما يحتاجه إثبات «جملة ذات معنى»: خطة لا نتيجة</h2>'
+          '<div class="note">هذا تصميم مقترح لما يجب أن يحدث قبل أن يُكتب أي ادعاء بجملة. لا شيء منه نُفّذ، ولا يُقرأ كنتيجة.</div><ul>'
+          '<li><b>مكونات معروفة أولاً:</b> يبدأ الاختبار برمزين أو كلمتين يتقنهما الحيوان منفردين، بقياس فردي يسبق أي تركيب.</li>'
+          '<li><b>ترتيب:</b> يُعرض A ثم B، ويُعرض B ثم A في جولات متوازنة عشوائياً.</li>'
+          '<li><b>استجابة مختلفة:</b> نتيجة مختلفة متوقعة لكل ترتيب، مكتوبة قبل التجربة، لا بعد رؤية السلوك.</li>'
+          '<li><b>تحكم ضد إشارات المالك:</b> ضاغط أعمى لا يعرف الزر، والمالك معصوب العينين وبسماعات، وغياب أي رموز مرئية على الأزرار، وموازنة موضع الأزرار.</li>'
+          '<li><b>تحليل على مستوى الفرد:</b> معيار نجاح لكل حيوان على حدة، ونموذج صفري بترتيبات مخلوطة، لا متوسط جمعي يخفي التباين.</li>'
+          '<li><b>تكرار:</b> جولتان مستقلتان على الأقل، مع فاصل زمني معلن.</li>'
+          '<li><b>شفافية:</b> فيديو كامل لكل جولة، ترميز أعمى، وتسجيل مسبق لمعيار النجاح وحجم العينة.</li>'
+          '<li><b>شروط فشل معلنة:</b> إن لم يفرّق الحيوان بين الترتيبين، فالنتيجة سلبية عن التركيب، وليست فشلاً للحيوان ولا دليلاً على أنه «لم يفهم السؤال».</li></ul></section>')
+    foot = ('<footer>يُبنى هذا الملف آلياً من <span class="mono">data/signals.csv</span> و<span class="mono">data/signal_compare.csv</span> بواسطة <span class="mono">build.py</span>.</footer></div></body></html>')
+    return head + hero + rule + t1 + t2 + t3 + t4 + foot
+
 PAGE = f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -453,6 +576,7 @@ a{{color:#0b5c43;font-weight:600}}
     <span>آخر تحديث: {esc(state["updated"][:16].replace("T"," "))}</span>
     <span>الدورة: {state["cycle"]}</span>
     <span>تجارب حية: صفر</span>
+    <span><a href="signals.html" style="color:#f0d9a8">الإشارات والأصوات ومعانيها ←</a></span>
     <span><a href="https://github.com/NxEG/animal-signals" style="color:#f0d9a8">المستودع على GitHub</a></span>
   </div>
 </header>
@@ -562,6 +686,8 @@ a{{color:#0b5c43;font-weight:600}}
 
 with open(os.path.join(BASE, "index.html"), "w", encoding="utf-8") as f:
     f.write(PAGE)
+with open(os.path.join(BASE, "signals.html"), "w", encoding="utf-8") as f:
+    f.write(signals_page())
 # تدقيق إلزامي: لا يُعدّ البناء ناجحاً إذا خالف رقمٌ على الصفحة ملفّه الخام
 _audit = subprocess.run([sys.executable, os.path.join(BASE, "analysis", "audit_page.py")],
                         capture_output=True, text=True)
