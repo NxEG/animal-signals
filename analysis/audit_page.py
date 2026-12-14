@@ -98,6 +98,33 @@ missing = sorted(m for m in mentioned if m not in ids)
 check(not missing, "معرّفات صفوف مذكورة في المراجعة وغير موجودة: " + ", ".join(missing))
 
 print("checked:", len(ev), "evidence,", len(src), "sources,", len(reg), "register,", len(med), "media")
+# ---------- تدقيق صفحة الإشارات والأصوات ومعانيها ----------
+sig = rows("signals.csv")
+cmp_rows = rows("signal_compare.csv")
+sigh = read("signals.html")
+sigtext = re.sub(r"<[^>]+>", " ", sigh)
+
+check(f'{len(sig)} إشارة مسجّلة' in sigtext, "عدد الإشارات على صفحة الإشارات لا يطابق signals.csv")
+for r in sig:
+    check(r["id"] in sigh, f'صف الإشارة {r["id"]} غير ظاهر على صفحة الإشارات')
+    for sid in re.findall(r"S\d{2}", r["sources"]):
+        check(sid in {x["id"] for x in src}, f'الإشارة {r["id"]} تشير إلى مصدر غير موجود: {sid}')
+    for eid in re.findall(r"E\d{2}", r["sources"]):
+        check(eid in {x["id"] for x in ev}, f'الإشارة {r["id"]} تشير إلى صف دليل غير موجود: {eid}')
+
+counts = {}
+for r in sig:
+    counts[r["status"]] = counts.get(r["status"], 0) + 1
+for st, n in counts.items():
+    check(f"{st} {n}" in sigtext, f"شريحة الحالة «{st}» لا تعرض {n} كما في signals.csv")
+
+for r in cmp_rows:
+    check(r["topic"] in sigh, f'صف المقارنة «{r["topic"]}» غير ظاهر')
+
+for r in sig:
+    check(r["status"].strip() in {"مُثبت", "مُثبت بحدود", "مُرجّح", "مُرجّح جزئياً", "قيد التحقق", "وصفي", "غير مُثبت", "مؤجل", "غير مدروس"},
+          f'حالة غير معروفة في صف الإشارة {r["id"]}: {r["status"]}')
+
 if fails:
     print("FAIL", len(fails))
     for f in fails:
