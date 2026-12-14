@@ -146,7 +146,7 @@ def media_cards():
         if m["file"] in {"media/evidence-ladder.svg", "media/fig-context-coverage.png"}:
             out.append('<div class="mlink">الرسم معروض بالحجم الكامل في قسم الرسوم أسفل هذا السجل، ومعه شرحه.</div>')
         elif f_low.endswith((".svg", ".png", ".jpg", ".jpeg", ".webp", ".gif")):
-            out.append(f'<img class="mmedia" src="{esc(m["file"])}" alt="{esc(m["signal"])}" loading="lazy">')
+            out.append(f'<img class="mmedia" src="{esc(m["file"])}" alt="{esc(m["signal"])}">')
         elif m["embed"].strip() == "نعم" and f_low.endswith((".wav", ".mp3", ".ogg", ".m4a", ".flac")):
             out.append(f'<audio class="mmedia" controls preload="metadata" src="{esc(m["file"])}"></audio>')
         else:
