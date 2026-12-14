@@ -411,6 +411,25 @@ def signals_counts():
         c[r["status"]] = c.get(r["status"], 0) + 1
     return c
 
+
+def species_summary():
+    order = ["مُثبت", "مُثبت بحدود", "مُرجّح", "مُرجّح جزئياً", "قيد التحقق", "وصفي", "غير مُثبت", "مؤجل", "غير مدروس"]
+    groups = ["كلب", "قط", "سباع"]
+    grid = {g: {} for g in groups}
+    for r in signals:
+        grid[r["group"]][r["status"]] = grid[r["group"]].get(r["status"], 0) + 1
+    heads = "".join(f"<th>{esc(k)}</th>" for k in order)
+    rows = []
+    for g in groups:
+        cells = []
+        for k in order:
+            n = grid[g].get(k, 0)
+            cells.append(f'<td style="text-align:center;{"font-weight:700;color:#0b4c39" if n else "color:#b9b1a0"}">{n}</td>')
+        total = sum(grid[g].values())
+        rows.append(f'<tr><td><b>{esc(g)}</b></td>{"".join(cells)}<td style="text-align:center"><b>{total}</b></td></tr>')
+    return ('<div class="tablewrap"><table class="tbl"><thead><tr><th>النوع</th>'
+            + heads + '<th>المجموع</th></tr></thead><tbody>' + "".join(rows) + '</tbody></table></div>')
+
 def signals_page():
     c = signals_counts()
     order = ["مُثبت", "مُثبت بحدود", "مُرجّح", "مُرجّح جزئياً", "قيد التحقق", "وصفي", "غير مُثبت", "مؤجل", "غير مدروس"]
@@ -424,8 +443,10 @@ def signals_page():
             f'<span>آخر تحديث: {esc(state["updated"][:16].replace("T"," "))}</span>'
             '<span><a href="index.html">← الصفحة الرئيسية</a></span>'
             '<span><a href="https://github.com/NxEG/animal-signals">المستودع على GitHub</a></span></div></header>')
-    rule = ('<section><div class="note"><b>القاعدة الحاكمة:</b> أي صف دليله قياس لاستقبال بشري (حكم مستمعين) أو لترميز خبراء مكتوب ذلك في اسم الإشارة نفسه، ولا يُحسب دليلاً على معنى الإشارة عند الحيوان. ولا ادعاء في هذه الصفحة بأن حيواناً «يفهم جملة كاملة». أعلى ما تسنده الأدلة المقروءة هنا: تمييز كلمة واحدة أو اسم، واستجابات مرتبطة بكلمة واحدة، وتركيبات زرّين غير عشوائية لا تُثبت تركيب معنى. وكل إشارة بلا دراسة مساندة مكتوب عليها «غير مدروس» أو «مؤجل» مع السبب.</div>'
+    rule = ('<section><div class="note"><b>القاعدة الحاكمة:</b> أي صف دليله قياس لاستقبال بشري (حكم مستمعين) أو لترميز خبراء مكتوب ذلك في اسم الإشارة نفسه، ولا يُحسب دليلاً على معنى الإشارة عند الحيوان. '
+            'ولا ادعاء في هذه الصفحة بأن حيواناً «يفهم جملة كاملة». أعلى ما تسنده الأدلة المقروءة هنا: تمييز كلمة واحدة أو اسم، واستجابات مرتبطة بكلمة واحدة، وتركيبات زرّين غير عشوائية لا تُثبت تركيب معنى. وكل إشارة بلا دراسة مساندة مكتوب عليها «غير مدروس» أو «مؤجل» مع السبب.</div>'
             f'<div style="margin-top:14px">{chips}</div><div class="legend">{legend}</div></section>')
+    summ = ('<section><h2>توزيع قوة الدليل حسب النوع</h2><p class="lead">أين يقف الدليل عند كل نوع. الأرقام محسوبة من الملف نفسه، والخلايا الفارغة تعني صفراً.</p>' + species_summary() + '</section>')
     t1 = ('<section><h2>1. الإشارات: الشكل والسياق والمعنى</h2>'
           '<p class="lead">المعنى الموثق مكتوب بحدوده: ما قيس، وعلى من، وبأي عينة. الصفوف التي لا مصدر لها تقول ذلك صراحة.</p>'
           '<h3>الكلب</h3>' + signal_rows("كلب") + '<h3>القط</h3>' + signal_rows("قط") +
@@ -466,7 +487,7 @@ def signals_page():
           '<li><b>شفافية:</b> فيديو كامل لكل جولة، ترميز أعمى، وتسجيل مسبق لمعيار النجاح وحجم العينة.</li>'
           '<li><b>شروط فشل معلنة:</b> إن لم يفرّق الحيوان بين الترتيبين، فالنتيجة سلبية عن التركيب، وليست فشلاً للحيوان ولا دليلاً على أنه «لم يفهم السؤال».</li></ul></section>')
     foot = ('<footer>يُبنى هذا الملف آلياً من <span class="mono">data/signals.csv</span> و<span class="mono">data/signal_compare.csv</span> بواسطة <span class="mono">build.py</span>.</footer></div></body></html>')
-    return head + hero + rule + t1 + t2 + t3 + t4 + foot
+    return head + hero + rule + summ + t1 + t2 + t3 + t4 + foot
 
 PAGE = f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">
