@@ -64,7 +64,8 @@ no_log = re.sub(r'<div class="logtitle">.*?</div>', " ", no_log, flags=re.S)
 no_log = re.sub(r'<div class="logbody">.*?</div>', " ", no_log, flags=re.S)
 text_no_log = re.sub(r"<[^>]+>", " ", no_log)
 
-check("طاقة" not in text_no_log, "كلمة «طاقة» ما زالت تصف قياساً خارج سجل التشغيل")
+ENERGY = re.compile(r"(?<!الب)(?<!ب)طاقة")
+check(not ENERGY.search(text_no_log), "كلمة «طاقة» ما زالت تصف قياساً خارج سجل التشغيل")
 check("لا توجد أي دقة منشورة" not in text_no_log, "عبارة «لا توجد أي دقة منشورة» ما زالت كحالة راهنة")
 
 for r in med:
