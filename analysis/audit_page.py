@@ -98,6 +98,24 @@ mentioned = set(re.findall(r"E\d{2}", review))
 missing = sorted(m for m in mentioned if m not in ids)
 check(not missing, "معرّفات صفوف مذكورة في المراجعة وغير موجودة: " + ", ".join(missing))
 
+# 11) لا صف دليل يشير إلى مصدر غير موجود
+src_ids = {x["id"] for x in src}
+for r in ev:
+    for sid in re.findall(r"S\d{2}", r["source_ids"]):
+        check(sid in src_ids, f'صف الدليل {r["id"]} يشير إلى مصدر غير موجود: {sid}')
+
+# 12) صف «مُثبت» لا بد أن يستند إلى مصدر مقروء كاملاً
+full_read = {x["id"] for x in src if x["verified"].strip() == "نعم"}
+for r in ev:
+    if r["status"].strip() == "مُثبت":
+        refs = re.findall(r"S\d{2}", r["source_ids"])
+        check(any(x in full_read for x in refs), f'صف الدليل {r["id"]} حالته «مُثبت» بلا مصدر مقروء كاملاً')
+
+# 13) كل مورد قُرئ ترخيصه له نص ترخيص غير فارغ
+for r in reg:
+    if r["checked"].strip() == "نعم":
+        check(len(r["license"].strip()) >= 3 and "غير معروف" not in r["license"], f'المورد {r["id"]} بلا نص ترخيص')
+
 print("checked:", len(ev), "evidence,", len(src), "sources,", len(reg), "register,", len(med), "media")
 # ---------- تدقيق صفحة الإشارات والأصوات ومعانيها ----------
 sig = rows("signals.csv")
