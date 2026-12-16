@@ -443,6 +443,10 @@ def top_three():
                 break
             out += part
         out = out.strip()
+        if out.count("(") > out.count(")"):
+            cut = out.rfind("(")
+            if cut > 40:
+                out = out[:cut].rstrip(" ،؛")
         return out + ("…" if len(out) < len(txt.strip()) else "")
     out = ['<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px">']
     for grp, ids in picks.items():
