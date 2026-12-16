@@ -430,6 +430,23 @@ def species_summary():
     return ('<div class="tablewrap"><table class="tbl"><thead><tr><th>النوع</th>'
             + heads + '<th>المجموع</th></tr></thead><tbody>' + "".join(rows) + '</tbody></table></div>')
 
+
+def top_three():
+    picks = {"كلب": ["D15", "D18", "D19"], "قط": ["C15", "C14", "C16"], "سباع": ["B19", "B18", "B17"]}
+    byid = {r["id"]: r for r in signals}
+    out = ['<div class="figgrid">']
+    for grp, ids in picks.items():
+        items = []
+        for i in ids:
+            r = byid.get(i)
+            if not r:
+                continue
+            items.append(f'<li><b>{esc(r["signal"])}</b><div class="sub">{esc(r["meaning"][:220])}…</div>'
+                         f'<div class="sub">{esc(r["id"])} · {esc(r["sources"])}</div></li>')
+        out.append(f'<div class="card"><h3>{esc(grp)}</h3><ul>{"".join(items)}</ul></div>')
+    out.append('</div>')
+    return "".join(out)
+
 def signals_page():
     c = signals_counts()
     order = ["مُثبت", "مُثبت بحدود", "مُرجّح", "مُرجّح جزئياً", "قيد التحقق", "وصفي", "غير مُثبت", "مؤجل", "غير مدروس"]
@@ -454,6 +471,8 @@ def signals_page():
              '<li><b>وصفي:</b> وصف أدبيات بلا قياس، ويبقى وصفياً حتى يأتي قياس ولو تكرر في عدة مصادر.</li>'
              '<li><b>غير مُثبت / مؤجل / قيد التحقق:</b> ما لا يسنده دليل منشور، أو ما ينتظر مصدراً أو وصولاً.</li>'
              '</ul><p class="lead">وشدة الحالة لا تحدد درجة الادعاء: درجة كل صف (1–6) تُقرأ من سلّم الادعاء في البروتوكول، وصف قد يكون «مُثبت بحدود» وهو في الدرجة الأولى.</p></section>')
+    tops = ('<section><h2>أقوى ما نعرفه عند كل نوع</h2><p class="lead">ثلاثة صفوف لكل نوع اخترتها لأنها الوحيدة التي تحمل قياساً على استقبال أو ارتباط بسلوك لاحق. الاختيار تحريري لا ترتيب آلي، والمعنى مقطوع في كل سطر ويُقرأ كاملاً في الجدول.</p>'
+            + top_three() + '</section>')
     summ = ('<section><h2>توزيع قوة الدليل حسب النوع</h2><p class="lead">أين يقف الدليل عند كل نوع. الأرقام محسوبة من الملف نفسه، والخلايا الفارغة تعني صفراً.</p>' + species_summary() + '</section>')
     t1 = ('<section><h2>1. الإشارات: الشكل والسياق والمعنى</h2>'
           '<p class="lead">المعنى الموثق مكتوب بحدوده: ما قيس، وعلى من، وبأي عينة. الصفوف التي لا مصدر لها تقول ذلك صراحة.</p>'
@@ -495,7 +514,7 @@ def signals_page():
           '<li><b>شفافية:</b> فيديو كامل لكل جولة، ترميز أعمى، وتسجيل مسبق لمعيار النجاح وحجم العينة.</li>'
           '<li><b>شروط فشل معلنة:</b> إن لم يفرّق الحيوان بين الترتيبين، فالنتيجة سلبية عن التركيب، وليست فشلاً للحيوان ولا دليلاً على أنه «لم يفهم السؤال».</li></ul></section>')
     foot = ('<footer>يُبنى هذا الملف آلياً من <span class="mono">data/signals.csv</span> و<span class="mono">data/signal_compare.csv</span> بواسطة <span class="mono">build.py</span>.</footer></div></body></html>')
-    return head + hero + rule + summ + guide + t1 + t2 + t3 + t4 + foot
+    return head + hero + rule + tops + summ + guide + t1 + t2 + t3 + t4 + foot
 
 PAGE = f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">
