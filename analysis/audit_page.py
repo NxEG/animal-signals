@@ -116,6 +116,15 @@ for r in reg:
     if r["checked"].strip() == "نعم":
         check(len(r["license"].strip()) >= 3 and "غير معروف" not in r["license"], f'المورد {r["id"]} بلا نص ترخيص')
 
+# 14) كل ملف محلي مذكور في الصفحتين موجود فعلاً
+for page in ("index.html", "signals.html"):
+    _html = read(page)
+    _refs = set(re.findall(r'src="([^"]+)"', _html)) | set(re.findall(r'href="([^"#][^"]*)"', _html))
+    for ref in _refs:
+        if ref.startswith(("http", "mailto:", "#")):
+            continue
+        check(os.path.exists(os.path.join(BASE, ref)), f'ملف محلي مفقود في {page}: {ref}')
+
 print("checked:", len(ev), "evidence,", len(src), "sources,", len(reg), "register,", len(med), "media")
 # ---------- تدقيق صفحة الإشارات والأصوات ومعانيها ----------
 sig = rows("signals.csv")
