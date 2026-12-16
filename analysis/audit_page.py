@@ -152,6 +152,13 @@ for r in cmp_rows:
 for r in sig:
     check(r["status"].strip() in {"مُثبت", "مُثبت بحدود", "مُرجّح", "مُرجّح جزئياً", "قيد التحقق", "وصفي", "غير مُثبت", "مؤجل", "غير مدروس"},
           f'حالة غير معروفة في صف الإشارة {r["id"]}: {r["status"]}')
+# كل صف إشارة مُقاس يجب أن يشير إلى صف دليل موجود: لا صف بلا سند رقمي
+measured = {"مُثبت", "مُثبت بحدود", "مُرجّح", "مُرجّح جزئياً"}
+ev_ids = {x["id"] for x in ev}
+for r in sig:
+    if r["status"].strip() in measured:
+        check(bool(set(re.findall(r"E\d{2}", r["sources"])) & ev_ids),
+              f'صف الإشارة {r["id"]} حالته «{r["status"]}» ولا يشير إلى أي صف دليل موجود')
 
 if fails:
     print("FAIL", len(fails))
