@@ -432,18 +432,30 @@ def species_summary():
 
 
 def top_three():
+    import re as _re
     picks = {"كلب": ["D15", "D18", "D19"], "قط": ["C15", "C14", "C16"], "سباع": ["B19", "B18", "B17"]}
     byid = {r["id"]: r for r in signals}
-    out = ['<div class="figgrid">']
+    def first_clause(txt, cap=190):
+        parts = _re.split(r"(?<=[؛.])", txt)
+        out = ""
+        for part in parts:
+            if len(out) + len(part) > cap and out:
+                break
+            out += part
+        out = out.strip()
+        return out + ("…" if len(out) < len(txt.strip()) else "")
+    out = ['<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px">']
     for grp, ids in picks.items():
         items = []
         for i in ids:
             r = byid.get(i)
             if not r:
                 continue
-            items.append(f'<li><b>{esc(r["signal"])}</b><div class="sub">{esc(r["meaning"][:220])}…</div>'
+            items.append(f'<li style="margin-bottom:10px"><b>{esc(r["signal"])}</b>'
+                         f'<div class="sub">{esc(first_clause(r["meaning"]))}</div>'
                          f'<div class="sub">{esc(r["id"])} · {esc(r["sources"])}</div></li>')
-        out.append(f'<div class="card"><h3>{esc(grp)}</h3><ul>{"".join(items)}</ul></div>')
+        out.append(f'<div style="border:1px solid #e2d9c6;border-radius:14px;padding:12px 14px;background:#fdfbf5">'
+                   f'<h3 style="margin:0 0 8px">{esc(grp)}</h3><ul style="margin:0;padding-inline-start:18px">{"".join(items)}</ul></div>')
     out.append('</div>')
     return "".join(out)
 
