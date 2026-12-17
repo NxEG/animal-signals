@@ -6,7 +6,7 @@
 سبب وجوده: أخطاء هذا المشروع تكررت من نوع واحد (0.064 بدل 0.0635، «طاقة» بدل «مستوى
 إشارة»، فقرة تقول «لا دقة منشورة» بعد نشر رقم). التدقيق يمنع نشرها.
 """
-import csv, json, os, re, sys
+import csv, glob, json, os, re, sys
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 fails = []
@@ -124,6 +124,19 @@ for page in ("index.html", "signals.html"):
         if ref.startswith(("http", "mailto:", "#")):
             continue
         check(os.path.exists(os.path.join(BASE, ref)), f'ملف محلي مفقود في {page}: {ref}')
+
+# كل معرّف مذكور في الوثائق لا بد أن يقابل صفاً موجوداً في ملفاته الخام
+NEGATIVE_TEST_IDS = {"S99"}  # يُذكر عمداً في وصف الاختبار السلبي للتدقيق
+_doc_ids = {"E": {x["id"] for x in ev}, "S": {x["id"] for x in src},
+            "SIG": set(sig_ids) if "sig_ids" in globals() else set()}
+for _f in sorted(glob.glob(os.path.join(BASE, "docs", "*.md"))):
+    _t = open(_f, encoding="utf-8").read()
+    for _m in set(re.findall(r"\bE\d{2}\b", _t)):
+        check(_m in _doc_ids["E"], f"وثيقة {os.path.basename(_f)} تشير إلى صف دليل غير موجود: {_m}")
+    for _m in set(re.findall(r"\bS\d{2}\b", _t)):
+        if _m in NEGATIVE_TEST_IDS:
+            continue
+        check(_m in _doc_ids["S"], f"وثيقة {os.path.basename(_f)} تشير إلى مصدر غير موجود: {_m}")
 
 print("checked:", len(ev), "evidence,", len(src), "sources,", len(reg), "register,", len(med), "media")
 # ---------- تدقيق صفحة الإشارات والأصوات ومعانيها ----------
