@@ -138,6 +138,19 @@ for _f in sorted(glob.glob(os.path.join(BASE, "docs", "*.md"))):
             continue
         check(_m in _doc_ids["S"], f"وثيقة {os.path.basename(_f)} تشير إلى مصدر غير موجود: {_m}")
 
+# الأعداد المكتوبة في نثر المراجعة لا بد أن تطابق الملفات الخام
+_rev = open(os.path.join(BASE, "docs", "01-evidence-review.md"), encoding="utf-8").read()
+_m = re.search(r"(\d+) مصدراً في `data/sources.csv`", _rev)
+check(_m is not None, "جملة عدد المصادر في المراجعة غير موجودة")
+if _m:
+    check(int(_m.group(1)) == len(src),
+          f"عدد المصادر في نص المراجعة ({_m.group(1)}) لا يطابق sources.csv ({len(src)})")
+_n_full = sum(1 for r in src if r["verified"].strip().startswith("نعم"))
+_m2 = re.search(r"قُرئ متن (\d+) منها كاملاً", _rev)
+if _m2:
+    check(int(_m2.group(1)) == _n_full,
+          f"عدد المصادر المقروءة كاملة في المراجعة ({_m2.group(1)}) لا يطابق sources.csv ({_n_full})")
+
 print("checked:", len(ev), "evidence,", len(src), "sources,", len(reg), "register,", len(med), "media")
 # ---------- تدقيق صفحة الإشارات والأصوات ومعانيها ----------
 sig = rows("signals.csv")
