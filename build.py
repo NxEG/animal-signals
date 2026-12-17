@@ -148,7 +148,7 @@ def media_cards():
         out.append('<div class="mcard">')
         out.append(f'<div class="mtop"><span class="mkind">{esc(m["kind"])}</span><span class="msp">{esc(m["species"])} · {esc(m["signal"])}</span></div>')
         f_low = m["file"].lower()
-        if m["file"] in {"media/evidence-ladder.svg", "media/fig-context-coverage.png"}:
+        if m["file"] in {"media/evidence-ladder.svg", "media/fig-context-coverage.png", "media/fig-status-mix.png"}:
             out.append('<div class="mlink">الرسم معروض بالحجم الكامل في قسم الرسوم أسفل هذا السجل، ومعه شرحه.</div>')
         elif f_low.endswith((".svg", ".png", ".jpg", ".jpeg", ".webp", ".gif")):
             out.append(f'<img class="mmedia" src="{esc(m["file"])}" alt="{esc(m["signal"])}">')
@@ -239,6 +239,8 @@ def figures_block():
          "طيف زمني محسوب من ملفات PLOS ONE المرفقة: زمجرة كلب صغير، زمجرة كلب كبير في السياق نفسه، وضابط ضجيج براوني. الرسم من إعداد المشروع من الصوت المرخّص، وليس صورة من الورقة."),
         ("media/evidence-ladder.svg",
          "رسم أصلي مفاهيمي: أربع درجات من إشارة مرصودة في اتجاه واحد إلى تواصل ثنائي الاتجاه متحقق. الدرجة الأولى مسنودة بالأدبيات لكل الأنواع، والدرجات 2 و3 و4 عند صفر. ليس رسماً بيانياً لبيانات."),
+        ("media/fig-status-mix.png",
+         "رسم أصلي محسوب في المستودع: توزيع صفوف السجل على الحالات لكل نوع، للإشارات والأدلة. العدّ من ملفات المستودع ويُعاد في كل بناء، ويعدّ صفوفاً لا حيوانات؛ والمقصود أن يُرى كم من السجل مُقاس وكم ما زال وصفياً."),
         ("media/fig-context-coverage.png",
          "رسم أصلي محسوب في المستودع: يسار عدد صفوف الاستخلاص وصيغ الأنواع لكل عائلة نداء من ملحق المراجعة (CC BY 4.0)، ويمين نتيجة نوع النداء في الفهد على الحالة الكاملة (CC BY 4.0). اليسار عدّ أدبيات لا قياس، واليمين مقامه 4 أصناف لا 7."),
         ("media/protocol-flow.svg",
