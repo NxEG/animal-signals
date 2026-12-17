@@ -129,7 +129,10 @@ for page in ("index.html", "signals.html"):
 NEGATIVE_TEST_IDS = {"S99"}  # يُذكر عمداً في وصف الاختبار السلبي للتدقيق
 _doc_ids = {"E": {x["id"] for x in ev}, "S": {x["id"] for x in src},
             "SIG": set(sig_ids) if "sig_ids" in globals() else set()}
+GENERATED_DOCS = {"08-log.md"}  # يُولَّد من state.json، ويحكي ما حدث فعلاً بما فيه الاختبارات السلبية
 for _f in sorted(glob.glob(os.path.join(BASE, "docs", "*.md"))):
+    if os.path.basename(_f) in GENERATED_DOCS:
+        continue
     _t = open(_f, encoding="utf-8").read()
     for _m in set(re.findall(r"\bE\d{2}\b", _t)):
         check(_m in _doc_ids["E"], f"وثيقة {os.path.basename(_f)} تشير إلى صف دليل غير موجود: {_m}")

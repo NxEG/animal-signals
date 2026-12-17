@@ -260,6 +260,7 @@ def docs_block():
         ("docs/04-ml-plan.md", "خطة التحليل الآلي"),
         ("docs/05-ethics-limits.md", "الأخلاق والقانون والحدود"),
         ("docs/07-ml-log.md", "سجل التحليل الآلي ونتائجه"),
+        ("docs/08-log.md", "سجل التغييرات الكامل (يُولَّد آلياً)"),
         ("docs/09-contested-claims.md", "الادعاءات المتنازع عليها"),
         ("docs/10-coding-sheet.md", "ورقة الترميز السلوكي"),
         ("docs/11-preregistration.md", "مسودة تسجيل مسبق (غير مسجّلة)"),
@@ -327,13 +328,33 @@ def sources_table():
     out.append('</tbody></table></div>')
     return "\n".join(out)
 
+RECENT_LOG = 25
+
+def write_log_archive():
+    """يكتب السجل الكامل إلى docs/08-log.md حتى تبقى الصفحة قابلة للقراءة."""
+    items = sorted(state["log"], key=lambda x: x["t"], reverse=True)
+    out = ["# سجل التغييرات الكامل", "",
+           "هذا الملف يُولَّد آلياً من `data/state.json` عند كل بناء، ولا يُحرَّر يدوياً. "
+           f"عدد المدخلات الآن {len(items)}، والصفحة الرئيسية تعرض أحدث {RECENT_LOG} منها فقط.", ""]
+    for it in items:
+        out.append(f"## {it['t'][:16].replace('T', ' ')} — {it['title']}")
+        out.append("")
+        out.append(it["body"])
+        out.append("")
+    with open(os.path.join(BASE, "docs", "08-log.md"), "w", encoding="utf-8") as f:
+        f.write("\n".join(out))
+
 def log_timeline():
+    items = sorted(state["log"], key=lambda x: x["t"], reverse=True)
     out = ['<ol class="log">']
-    for item in sorted(state["log"], key=lambda x: x["t"], reverse=True):
+    for item in items[:RECENT_LOG]:
         out.append(f'<li><div class="logt mono">{esc(item["t"][:16].replace("T"," "))}</div>'
                    f'<div class="logtitle">{esc(item["title"])}</div>'
                    f'<div class="logbody">{esc(item["body"])}</div></li>')
     out.append('</ol>')
+    if len(items) > RECENT_LOG:
+        out.append(f'<div class="note">هذه أحدث {ar(RECENT_LOG)} مدخلة من {ar(len(items))}. '
+                   f'<a href="https://github.com/NxEG/animal-signals/blob/main/docs/08-log.md" target="_blank" rel="noopener">السجل الكامل هنا</a>.</div>')
     return "\n".join(out)
 
 KPI = [
@@ -752,6 +773,7 @@ a{{color:#0b5c43;font-weight:600}}
 </html>
 """
 
+write_log_archive()
 with open(os.path.join(BASE, "index.html"), "w", encoding="utf-8") as f:
     f.write(PAGE)
 with open(os.path.join(BASE, "signals.html"), "w", encoding="utf-8") as f:
