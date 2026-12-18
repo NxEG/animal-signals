@@ -456,7 +456,7 @@ def species_summary():
 
 def top_three():
     import re as _re
-    picks = {"كلب": ["D15", "D25", "D22"], "قط": ["C14", "C20", "C18"], "سباع": ["B19", "B16", "B17"]}
+    picks = {"كلب": ["D15", "D25", "D28"], "قط": ["C14", "C20", "C25"], "سباع": ["B24", "B17", "B16"]}
     byid = {r["id"]: r for r in signals}
     def first_clause(txt, cap=190):
         parts = _re.split(r"(?<=[؛.])", txt)
