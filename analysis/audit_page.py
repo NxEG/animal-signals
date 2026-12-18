@@ -201,6 +201,19 @@ for r in sig:
     if hit and not any(m in r["signal"] for m in _name_markers):
         check(False, f'صف الإشارة {r["id"]} دليله قياس بشري ({",".join(hit)}) واسمه بلا وسم')
 
+
+# درجة صف الإشارة لا تعلو درجة أفضل دليل يسنده. أُضيف بعد تدقيق 19 ديسمبر الذي وجد صفر تجاوزات،
+# ليبقى الفحص حارساً على الترقيات القادمة.
+_rank = {"مُثبت": 4, "مُثبت بحدود": 3, "مُرجّح": 2, "مُرجّح جزئياً": 1, "وصفي": 0,
+         "غير مُثبت": -1, "مؤجل": -2, "قيد التحقق": -3, "غير مدروس": -4}
+for r in sig:
+    _sts = [_ev_by_id[e]["status"].strip() for e in re.findall(r"E\d{2}", r["sources"]) if e in _ev_by_id]
+    if not _sts:
+        continue
+    _best = max(_sts, key=lambda x: _rank.get(x, -9))
+    if _rank.get(r["status"].strip(), -9) > _rank.get(_best, -9):
+        check(False, f'صف الإشارة {r["id"]} حالته «{r["status"]}» أعلى من أفضل دليل يسنده «{_best}»')
+
 if fails:
     print("FAIL", len(fails))
     for f in fails:
