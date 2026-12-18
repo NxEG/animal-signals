@@ -189,6 +189,18 @@ for r in sig:
         check(bool(set(re.findall(r"E\d{2}", r["sources"])) & ev_ids),
               f'صف الإشارة {r["id"]} حالته «{r["status"]}» ولا يشير إلى أي صف دليل موجود')
 
+
+# الوسم البشري: إن كان دليل الصف قياساً بشرياً (مستمعون أو مرمّزون أو خبراء أو تصنيف بالأذن على تسجيلات)
+# فيجب أن يحمل اسم صف الإشارة الوسم نفسه. أُضيف بعد أن اكتُشفت ثلاث تسميات ناقصة يدوياً في 18 ديسمبر.
+_name_markers = ("استقبال بشري", "ترميز خبراء", "حكم مستمعين", "شمّ بشري", "مُرمَّز", "مرمّز", "ترميز بشري", "مصنّف", "بشرياً", "بالأذن")
+_claim_markers = ("مستمع", "مرمّز", "مراقب", "خبراء", "FACS", "مقياس ألم", "بالأذن على")
+_ev_by_id = {x["id"]: x for x in ev}
+for r in sig:
+    hit = [e for e in re.findall(r"E\d{2}", r["sources"])
+           if e in _ev_by_id and any(m in _ev_by_id[e]["claim"] for m in _claim_markers)]
+    if hit and not any(m in r["signal"] for m in _name_markers):
+        check(False, f'صف الإشارة {r["id"]} دليله قياس بشري ({",".join(hit)}) واسمه بلا وسم')
+
 if fails:
     print("FAIL", len(fails))
     for f in fails:
