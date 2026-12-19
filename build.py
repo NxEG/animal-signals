@@ -435,6 +435,35 @@ def signals_counts():
     return c
 
 
+def measurement_sides():
+    """خريطة ما يقيسه السجل فعلاً: جهة المستقبِل، جهة الإنتاج، قياس بشري، وصف.
+    التصنيف من اسم الصف وحالته ومحوره، لا حكماً على جودته."""
+    human = ("استقبال بشري", "ترميز خبراء", "حكم مستمعين", "شمّ بشري", "مُرمَّز", "مرمّز", "ترميز بشري", "مصنّف", "بشرياً", "بالأذن", "تصنيف آلي")
+    recv = ("استقبال", "استجابة")
+    cats = ["قياس مستقبِل", "قياس بشري/آلي", "ارتباط إنتاج", "وصفي بلا قياس"]
+    grid = {g: {c: 0 for c in cats} for g in ("كلب", "قط", "سباع")}
+    for r in signals:
+        name = r["signal"]
+        if "استقبال بشري" in name:
+            k = "قياس بشري/آلي"
+        elif any(m in name for m in recv):
+            k = "قياس مستقبِل"
+        elif any(m in name for m in human):
+            k = "قياس بشري/آلي"
+        elif r["status"].strip() == "وصفي":
+            k = "وصفي بلا قياس"
+        else:
+            k = "ارتباط إنتاج"
+        grid[r["group"]][k] += 1
+    rows = []
+    for g in ("كلب", "قط", "سباع"):
+        cells = "".join(f'<td style="text-align:center;{"font-weight:700;color:#0b4c39" if grid[g][c] else "color:#b9b1a0"}">{grid[g][c]}</td>' for c in cats)
+        rows.append(f'<tr><td><b>{esc(g)}</b></td>{cells}<td style="text-align:center"><b>{sum(grid[g].values())}</b></td></tr>')
+    heads = "".join(f"<th>{esc(c)}</th>" for c in cats)
+    return ('<div class="tablewrap"><table class="tbl"><thead><tr><th>النوع</th>' + heads + '<th>المجموع</th></tr></thead><tbody>'
+            + "".join(rows) + '</tbody></table></div>')
+
+
 def species_summary():
     order = ["مُثبت", "مُثبت بحدود", "مُرجّح", "مُرجّح جزئياً", "قيد التحقق", "وصفي", "غير مُثبت", "مؤجل", "غير مدروس"]
     groups = ["كلب", "قط", "سباع"]
@@ -514,6 +543,7 @@ def signals_page():
              '</ul><p class="lead">وشدة الحالة لا تحدد درجة الادعاء: درجة كل صف (1–6) تُقرأ من سلّم الادعاء في البروتوكول، وصف قد يكون «مُثبت بحدود» وهو في الدرجة الأولى.</p></section>')
     tops = ('<section><h2>أقوى ما نعرفه عند كل نوع</h2><p class="lead">ثلاثة صفوف لكل نوع، وكل سطر موسوم بنوع القياس: «قياس مستقبِل» حين قيس ما يفعله الحيوان حين يستقبل إشارة، و«ارتباط إنتاج» حين قيس ارتباط شكل الإشارة بسياق إنتاجها بلا مستقبِل مُختبر. وأُعطيت الأولوية للصفوف التي تقيس جهة المستقبِل وللأحدث. الاختيار تحريري لا ترتيب آلي، والمعنى مقطوع في كل سطر ويُقرأ كاملاً في الجدول.</p>'
             + top_three() + '</section>')
+    sides = ('<section><h2>ما يقيسه السجل فعلاً</h2><p class="lead">كل صف يُصنَّف مرة واحدة بحسب ما قيس فيه: «قياس مستقبِل» حين قيس ما يفعله الحيوان حين يستقبل إشارة، و«قياس بشري/آلي» حين كان المقياس مستمعين أو مرمّزين أو مصنّفاً، و«ارتباط إنتاج» حين قيس ارتباط شكل الإشارة بسياق إنتاجها، و«وصفي بلا قياس». التصنيف من اسم الصف وحالته، لا حكم على جودته، والغرض أن يُرى أي جهة يغطيها السجل فعلاً.</p>' + measurement_sides() + '</section>')
     summ = ('<section><h2>توزيع قوة الدليل حسب النوع</h2><p class="lead">أين يقف الدليل عند كل نوع. الأرقام محسوبة من الملف نفسه، والخلايا الفارغة تعني صفراً.</p>' + species_summary() + '</section>')
     t1 = ('<section><h2>1. الإشارات: الشكل والسياق والمعنى</h2>'
           '<p class="lead">المعنى الموثق مكتوب بحدوده: ما قيس، وعلى من، وبأي عينة. الصفوف التي لا مصدر لها تقول ذلك صراحة.</p>'
@@ -555,7 +585,7 @@ def signals_page():
           '<li><b>شفافية:</b> فيديو كامل لكل جولة، ترميز أعمى، وتسجيل مسبق لمعيار النجاح وحجم العينة.</li>'
           '<li><b>شروط فشل معلنة:</b> إن لم يفرّق الحيوان بين الترتيبين، فالنتيجة سلبية عن التركيب، وليست فشلاً للحيوان ولا دليلاً على أنه «لم يفهم السؤال».</li></ul></section>')
     foot = ('<footer>يُبنى هذا الملف آلياً من <span class="mono">data/signals.csv</span> و<span class="mono">data/signal_compare.csv</span> بواسطة <span class="mono">build.py</span>.</footer></div></body></html>')
-    return head + hero + rule + tops + summ + guide + t1 + t2 + t3 + t4 + foot
+    return head + hero + rule + tops + summ + sides + guide + t1 + t2 + t3 + t4 + foot
 
 PAGE = f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">

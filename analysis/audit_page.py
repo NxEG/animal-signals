@@ -214,6 +214,16 @@ for r in sig:
     if _rank.get(r["status"].strip(), -9) > _rank.get(_best, -9):
         check(False, f'صف الإشارة {r["id"]} حالته «{r["status"]}» أعلى من أفضل دليل يسنده «{_best}»')
 
+
+# جدول «ما يقيسه السجل فعلاً» يجب أن يكون موجوداً ومجموعه الكلي يساوي عدد الصفوف.
+check("ما يقيسه السجل فعلاً" in sigtext, "قسم «ما يقيسه السجل فعلاً» غير ظاهر")
+_side_total = 0
+for _g in ("كلب", "قط", "سباع"):
+    _m = re.search(r"<td><b>" + _g + r"</b></td>((?:<td[^>]*>\d+</td>){4})<td[^>]*><b>(\d+)</b></td>", sigh)
+    if _m:
+        _side_total += int(_m.group(2))
+check(_side_total == len(sig), f"مجموع جدول جهات القياس ({_side_total}) لا يساوي عدد صفوف الإشارات ({len(sig)})")
+
 if fails:
     print("FAIL", len(fails))
     for f in fails:
