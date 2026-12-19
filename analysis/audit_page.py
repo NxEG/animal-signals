@@ -192,8 +192,8 @@ for r in sig:
 
 # الوسم البشري: إن كان دليل الصف قياساً بشرياً (مستمعون أو مرمّزون أو خبراء أو تصنيف بالأذن على تسجيلات)
 # فيجب أن يحمل اسم صف الإشارة الوسم نفسه. أُضيف بعد أن اكتُشفت ثلاث تسميات ناقصة يدوياً في 18 ديسمبر.
-_name_markers = ("استقبال بشري", "ترميز خبراء", "حكم مستمعين", "شمّ بشري", "مُرمَّز", "مرمّز", "ترميز بشري", "مصنّف", "بشرياً", "بالأذن", "تصنيف آلي")
-_claim_markers = ("مستمع", "مرمّز", "مراقب", "خبراء", "FACS", "مقياس ألم", "بالأذن على", "تصنيف آلي", "مصنّف آلي")
+_name_markers = ("استقبال بشري", "ترميز خبراء", "حكم مستمعين", "شمّ بشري", "مُرمَّز", "مرمّز", "ترميز بشري", "قياس بشري", "مصنّف", "بشرياً", "بالأذن", "تصنيف آلي")
+_claim_markers = ("مستمع", "مرمّز", "مراقب", "خبراء", "FACS", "مقياس ألم", "بالأذن على", "تصنيف آلي", "مصنّف آلي", "ترميز بشري", "قياس بشري")
 _ev_by_id = {x["id"]: x for x in ev}
 for r in sig:
     hit = [e for e in re.findall(r"E\d{2}", r["sources"])
@@ -223,6 +223,30 @@ for _g in ("كلب", "قط", "سباع"):
     if _m:
         _side_total += int(_m.group(2))
 check(_side_total == len(sig), f"مجموع جدول جهات القياس ({_side_total}) لا يساوي عدد صفوف الإشارات ({len(sig)})")
+
+
+# جملة أعداد الحالات في رأس المراجعة يجب أن تطابق الملف الخام، لا أن تُكتب يدوياً.
+# أُضيف بعد أن كُتب رقم «مُرجّح» خطأً بـ11 بدل 10 في 19 ديسمبر ثم صُحّح يدوياً.
+_status_count = {}
+for _r in sig:
+    _status_count[_r["status"].strip()] = _status_count.get(_r["status"].strip(), 0) + 1
+_m = re.search(r"الأعداد من الملفات الخام في هذا التاريخ: (\d+) صف إشارة، منها (\d+) وصفي و(\d+) مُرجّح و(\d+) مُرجّح جزئياً", review)
+check(_m is not None, "جملة أعداد الحالات في رأس المراجعة غير موجودة")
+if _m:
+    _exp = (len(sig), _status_count.get("وصفي", 0), _status_count.get("مُرجّح", 0), _status_count.get("مُرجّح جزئياً", 0))
+    _got = tuple(int(x) for x in _m.groups())
+    check(_got == _exp, f"أعداد الحالات في رأس المراجعة {_got} لا تطابق الملف الخام {_exp}")
+
+# وجملة عدد الصفوف الموسومة بالقياس البشري في docs/09 كذلك.
+_contested = open(os.path.join(BASE, "docs", "09-contested-claims.md"), encoding="utf-8").read()
+_hum_sig = sum(1 for _r in sig if any(_k in _r["signal"] for _k in _name_markers))
+_hum_ev = sum(1 for _r in ev if any(_k in _r["signal"] for _k in _name_markers))
+_line9 = [l for l in _contested.split("\n") if l.startswith("**العدد الآن")]
+check(len(_line9) == 1, "جملة «العدد الآن» في docs/09 غير موجودة أو مكرّرة")
+if len(_line9) == 1:
+    _got2 = tuple(int(x) for x in re.findall(r"\d+", _line9[0].split(")", 1)[-1])[:4])
+    _exp2 = (_hum_sig, len(sig), _hum_ev, len(ev))
+    check(_got2 == _exp2, f"أعداد الوسم البشري في docs/09 {_got2} لا تطابق الملفات الخام {_exp2}")
 
 if fails:
     print("FAIL", len(fails))
