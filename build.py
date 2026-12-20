@@ -5,6 +5,17 @@ import csv, json, html, os, subprocess, sys
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 
+# الرسمان المحسوبان من الملفات يُعاد توليدهما مع كل بناء، حتى لا يبقى الرسم قديماً
+# بينما الأرقام في الصفحة محدَّثة. وإن غاب matplotlib يُبنى بالملف الموجود بدل أن يتوقف البناء.
+for _script in ("make_fig_status.py", "make_fig_contexts.py"):
+    _p = os.path.join(BASE, "analysis", _script)
+    if os.path.exists(_p):
+        try:
+            subprocess.run([sys.executable, _p], cwd=BASE, check=False,
+                           capture_output=True, timeout=110)
+        except Exception:
+            pass
+
 def rows(name):
     with open(os.path.join(BASE, "data", name), encoding="utf-8") as f:
         return list(csv.DictReader(f))
