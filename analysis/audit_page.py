@@ -239,6 +239,29 @@ if _m:
     _got = tuple(int(x) for x in _m.groups())
     check(_got == _exp, f"أعداد الحالات في رأس المراجعة {_got} لا تطابق الملف الخام {_exp}")
 
+# جملة «كل صف هنا (...) يقف على مصدر واحد» في صندوق أقوى ما نعرفه تُقارن بالحساب نفسه.
+_sigh2 = read("signals.html")
+_m = re.search(r"وكل صف هنا \((\d+) من (\d+)\) يقف على مصدر واحد", _sigh2)
+if not _m:
+    _m = re.search(r"<b>(\d+) من (\d+) صف هنا تقف على مصدر واحد", _sigh2)
+check(_m is not None, "جملة عدد المصادر في صندوق أقوى ما نعرفه غير موجودة في صفحة الإشارات")
+if _m:
+    _picks = ["D15", "D25", "D33", "C14", "C35", "C33", "B16", "B30", "B31"]
+    _byid = {r["id"]: r for r in sig}
+    _ev_by3 = {e["id"]: e for e in ev}
+    _src3 = {s["id"] for s in src}
+
+    def _nsrc(_r):
+        _i = set(re.findall(r"S\d{2,3}", _r["sources"]))
+        for _e in re.findall(r"E\d{2,3}", _r["sources"]):
+            if _e in _ev_by3:
+                _i |= set(re.findall(r"S\d{2,3}", _ev_by3[_e]["source_ids"]))
+        return len(_i & _src3)
+
+    _exp = (sum(1 for i in _picks if i in _byid and _nsrc(_byid[i]) <= 1), len(_picks))
+    _got = tuple(int(x) for x in _m.groups())
+    check(_got == _exp, f"جملة صندوق أقوى ما نعرفه {_got} لا تطابق الحساب {_exp}")
+
 # جملة عدد الصفوف التي تقف على مصدر واحد في الصفحة تُقارن بالحساب نفسه، لا تُكتب يدوياً.
 _idx = read("signals.html")
 _ev_by2 = {e["id"]: e for e in ev}

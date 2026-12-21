@@ -558,7 +558,15 @@ def top_three():
             if cut > 40:
                 out = out[:cut].rstrip(" ،؛")
         return out + ("…" if len(out) < len(txt.strip()) else "")
-    out = ['<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px">']
+    _all = [i for ids in picks.values() for i in ids]
+    _single = sum(1 for i in _all if i in byid and len(row_source_ids(byid[i])) <= 1)
+    if _single == len(_all):
+        note = (f'<p class="lead" style="margin-top:-4px"><b>وكل صف هنا ({_single} من {len(_all)}) يقف على مصدر واحد حتى الآن؛ '
+                'الرقم جنب كل سطر يقول كم مصدراً يقف عليه الصف.</b> «أقوى» هنا نسبةً إلى جدولنا لا إلى المجال.</p>')
+    else:
+        note = (f'<p class="lead" style="margin-top:-4px"><b>{_single} من {len(_all)} صف هنا تقف على مصدر واحد؛ '
+                'الرقم جنب كل سطر يقول كم مصدراً يقف عليه الصف.</b> «أقوى» هنا نسبةً إلى جدولنا لا إلى المجال.</p>')
+    out = [note, '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px">']
     for grp, ids in picks.items():
         items = []
         for i in ids:
