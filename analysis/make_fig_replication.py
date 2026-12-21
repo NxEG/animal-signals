@@ -23,37 +23,49 @@ def rows(name):
 
 sig = rows("signals.csv")
 ev = {r["id"]: r for r in rows("evidence.csv")}
-src_ids = {r["id"] for r in rows("sources.csv")}
+_src = rows("sources.csv")
+src_ids = {r["id"] for r in _src}
+src_lab = {r["id"]: (r.get("lab") or "").strip() for r in _src}
 
 groups = [("كلب", "dog"), ("قط", "cat"), ("سباع", "big cats")]
-grid = {g: {1: 0, 2: 0} for g, _ in groups}
+grid = {g: {"one": 0, "indep": 0, "same": 0} for g, _ in groups}
 for r in sig:
     ids = set(re.findall(r"S\d{2,3}", r["sources"]))
     for e in re.findall(r"E\d{2,3}", r["sources"]):
         if e in ev:
             ids |= set(re.findall(r"S\d{2,3}", ev[e]["source_ids"]))
     ids &= src_ids
-    grid[r["group"]][1 if len(ids) <= 1 else 2] += 1
+    labs = {src_lab[i] for i in ids} - {""}
+    if len(ids) <= 1:
+        grid[r["group"]]["one"] += 1
+    elif len(labs) >= 2:
+        grid[r["group"]]["indep"] += 1
+    else:
+        grid[r["group"]]["same"] += 1
 
 labels = [en for _, en in groups]
 fig, ax = plt.subplots(figsize=(9.5, 4.2), dpi=150)
-single = [grid[g][1] for g, _ in groups]
-multi = [grid[g][2] for g, _ in groups]
-ax.barh(labels, single, color="#9aa4ad", height=0.5, label="one source")
-ax.barh(labels, multi, left=single, color="#0f6b4f", height=0.5, label="two or more sources")
-for yi, (s, m) in enumerate(zip(single, multi)):
+one = [grid[g]["one"] for g, _ in groups]
+indep = [grid[g]["indep"] for g, _ in groups]
+same = [grid[g]["same"] for g, _ in groups]
+ax.barh(labels, one, color="#9aa4ad", height=0.5, label="one source")
+ax.barh(labels, indep, left=one, color="#0f6b4f", height=0.5, label="two labs or more")
+ax.barh(labels, same, left=[o + i for o, i in zip(one, indep)], color="#c9a227", height=0.5, label="more than one paper, one lab")
+for yi, (o, i, s) in enumerate(zip(one, indep, same)):
+    if o:
+        ax.text(o / 2, yi, str(o), ha="center", va="center", color="white", fontsize=11)
+    if i:
+        ax.text(o + i / 2, yi, str(i), ha="center", va="center", color="white", fontsize=11)
     if s:
-        ax.text(s / 2, yi, str(s), ha="center", va="center", color="white", fontsize=11)
-    if m:
-        ax.text(s + m / 2, yi, str(m), ha="center", va="center", color="white", fontsize=11)
-    ax.text(s + m + 0.6, yi, f"n = {s + m}", va="center", fontsize=10, color="#333333")
+        ax.text(o + i + s / 2, yi, str(s), ha="center", va="center", color="#1b1b1b", fontsize=11)
+    ax.text(o + i + s + 0.6, yi, f"n = {o + i + s}", va="center", fontsize=10, color="#333333")
 ax.set_xlabel("rows (count of register rows, not animals or studies)")
-ax.set_title("How many sources each row rests on")
-ax.legend(ncol=2, fontsize=9, frameon=False, loc="lower center", bbox_to_anchor=(0.5, -0.36))
-ax.set_xlim(0, max(s + m for s, m in zip(single, multi)) + 6)
+ax.set_title("How many independent groups each row rests on")
+ax.legend(ncol=3, fontsize=8.5, frameon=False, loc="lower center", bbox_to_anchor=(0.5, -0.36))
+ax.set_xlim(0, max(o + i + s for o, i, s in zip(one, indep, same)) + 6)
 for side in ("top", "right"):
     ax.spines[side].set_visible(False)
-fig.text(0.01, 0.01, "Two sources do not mean independent replication: they may be the same group or two parts of one claim.",
+fig.text(0.01, 0.01, "Independence is counted per lab (author or affiliation), not per paper; a blank lab is not counted as independent.",
          fontsize=7.5, color="#666666")
 fig.tight_layout(rect=(0, 0.06, 1, 1))
 fig.savefig(OUT)

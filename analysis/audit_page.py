@@ -239,51 +239,52 @@ if _m:
     _got = tuple(int(x) for x in _m.groups())
     check(_got == _exp, f"أعداد الحالات في رأس المراجعة {_got} لا تطابق الملف الخام {_exp}")
 
-# جملة «كل صف هنا (...) يقف على مصدر واحد» في صندوق أقوى ما نعرفه تُقارن بالحساب نفسه.
-_sigh2 = read("signals.html")
-_m = re.search(r"وكل صف هنا \((\d+) من (\d+)\) يقف على مصدر واحد", _sigh2)
+# الاستقلال على مستوى المختبر: عدّ المصادر وعدّ المختبرات لكل صف، ثم مقارنة الجملتين في الصفحة بالحساب.
+_ev_by3 = {e["id"]: e for e in ev}
+_src_lab = {s["id"]: (s.get("lab") or "").strip() for s in src}
+_src_ids3 = set(_src_lab)
+
+
+def _row_sids(_r):
+    _i = set(re.findall(r"S\d{2,3}", _r["sources"]))
+    for _e in re.findall(r"E\d{2,3}", _r["sources"]):
+        if _e in _ev_by3:
+            _i |= set(re.findall(r"S\d{2,3}", _ev_by3[_e]["source_ids"]))
+    return _i & _src_ids3
+
+
+def _row_labs(_r):
+    return {_src_lab[i] for i in _row_sids(_r)} - {""}
+
+
+_sigh3 = read("signals.html")
+_one = _indep = _same = 0
+for _r in sig:
+    _n = len(_row_sids(_r))
+    if _n <= 1:
+        _one += 1
+    elif len(_row_labs(_r)) >= 2:
+        _indep += 1
+    else:
+        _same += 1
+_total3 = _one + _indep + _same
+_m = re.search(r"<b>(\d+) من (\d+)</b> صفاً يقف على مصدر واحد، و<b>(\d+)</b> صفاً فقط على مصدرين من مختبرين مستقلين، و<b>(\d+)</b> صفاً", _sigh3)
+check(_m is not None, "جملة عدّ المصادر والمختبرات غير موجودة في صفحة الإشارات")
+if _m:
+    _got = tuple(int(x) for x in _m.groups())
+    check(_got == (_one, _total3, _indep, _same),
+          f"أعداد المصادر/المختبرات في الصفحة {_got} لا تطابق الحساب {(_one, _total3, _indep, _same)}")
+
+_m = re.search(r"وكل صف هنا \((\d+) من (\d+)\) يقف على مصدر واحد من مختبر واحد", _sigh3)
 if not _m:
-    _m = re.search(r"<b>(\d+) من (\d+) صف هنا تقف على مصدر واحد", _sigh2)
+    _m = re.search(r"<b>(\d+) من (\d+) صف هنا تقف على مصدر واحد من مختبر واحد", _sigh3)
 check(_m is not None, "جملة عدد المصادر في صندوق أقوى ما نعرفه غير موجودة في صفحة الإشارات")
 if _m:
     _picks = ["D15", "D25", "D33", "C14", "C35", "C33", "B16", "B30", "B31"]
     _byid = {r["id"]: r for r in sig}
-    _ev_by3 = {e["id"]: e for e in ev}
-    _src3 = {s["id"] for s in src}
-
-    def _nsrc(_r):
-        _i = set(re.findall(r"S\d{2,3}", _r["sources"]))
-        for _e in re.findall(r"E\d{2,3}", _r["sources"]):
-            if _e in _ev_by3:
-                _i |= set(re.findall(r"S\d{2,3}", _ev_by3[_e]["source_ids"]))
-        return len(_i & _src3)
-
-    _exp = (sum(1 for i in _picks if i in _byid and _nsrc(_byid[i]) <= 1), len(_picks))
+    _exp = (sum(1 for i in _picks if i in _byid and len(_row_sids(_byid[i])) <= 1), len(_picks))
     _got = tuple(int(x) for x in _m.groups())
     check(_got == _exp, f"جملة صندوق أقوى ما نعرفه {_got} لا تطابق الحساب {_exp}")
-
-# جملة عدد الصفوف التي تقف على مصدر واحد في الصفحة تُقارن بالحساب نفسه، لا تُكتب يدوياً.
-_idx = read("signals.html")
-_ev_by2 = {e["id"]: e for e in ev}
-_src_ids2 = {s["id"] for s in src}
-_multi2 = 0
-_total2 = 0
-for _r in sig:
-    _ids = set(re.findall(r"S\d{2,3}", _r["sources"]))
-    for _e in re.findall(r"E\d{2,3}", _r["sources"]):
-        if _e in _ev_by2:
-            _ids |= set(re.findall(r"S\d{2,3}", _ev_by2[_e]["source_ids"]))
-    _ids &= _src_ids2
-    _total2 += 1
-    if len(_ids) > 1:
-        _multi2 += 1
-_single2 = _total2 - _multi2
-_m = re.search(r"(\d+) من (\d+)</b> صفاً في السجل يقف على مصدر واحد، و<b>(\d+)</b> صفاً فقط", _idx)
-check(_m is not None, "جملة عدد الصفوف على مصدر واحد غير موجودة في صفحة الإشارات")
-if _m:
-    _got = tuple(int(x) for x in _m.groups())
-    check(_got == (_single2, _total2, _multi2),
-          f"أعداد المصادر في الصفحة {_got} لا تطابق الحساب {(_single2, _total2, _multi2)}")
 
 # وجملة عدد الصفوف الموسومة بالقياس البشري في docs/09 كذلك.
 _contested = open(os.path.join(BASE, "docs", "09-contested-claims.md"), encoding="utf-8").read()

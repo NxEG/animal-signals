@@ -489,37 +489,51 @@ def row_source_ids(r):
     return ids & src_ids
 
 
+def row_labs(r):
+    """المختبرات المسجّلة لمصادر الصف. الفارغ = غير متحقق، ولا يُحتسب استقلالاً."""
+    src_lab = {s["id"]: (s.get("lab") or "").strip() for s in sources}
+    return {src_lab.get(i, "") for i in row_source_ids(r)} - {""}
+
+
 def replication_counts():
-    """كم صفاً يقف على مصدر واحد وكم على أكثر من مصدر، لكل نوع.
-    وأكثر من مصدر ليس تكراراً مستقلاً بالضرورة."""
-    grid = {g: {1: 0, 2: 0} for g in ("كلب", "قط", "سباع")}
+    """ثلاث حالات لكل صف: مصدر واحد؛ أكثر من مصدر بمختبرات مختلفة؛ أكثر من مصدر من مختبر واحد أو باستقلال غير متحقق."""
+    grid = {g: {"one": 0, "indep": 0, "same": 0} for g in ("كلب", "قط", "سباع")}
     for r in signals:
-        grid[r["group"]][1 if len(row_source_ids(r)) <= 1 else 2] += 1
+        n = len(row_source_ids(r))
+        if n <= 1:
+            grid[r["group"]]["one"] += 1
+        elif len(row_labs(r)) >= 2:
+            grid[r["group"]]["indep"] += 1
+        else:
+            grid[r["group"]]["same"] += 1
     return grid
 
 
 def replication_block():
     grid = replication_counts()
-    single = sum(grid[g][1] for g in grid)
-    multi = sum(grid[g][2] for g in grid)
-    total = single + multi
+    one = sum(grid[g]["one"] for g in grid)
+    indep = sum(grid[g]["indep"] for g in grid)
+    same = sum(grid[g]["same"] for g in grid)
+    total = one + indep + same
     rows_ = []
     for g in ("كلب", "قط", "سباع"):
-        s, m = grid[g][1], grid[g][2]
-        rows_.append(f'<tr><td><b>{esc(g)}</b></td><td style="text-align:center">{s}</td>'
-                     f'<td style="text-align:center;{"font-weight:700;color:#0b4c39" if m else "color:#b9b1a0"}">{m}</td>'
-                     f'<td style="text-align:center"><b>{s + m}</b></td></tr>')
+        a, b, c = grid[g]["one"], grid[g]["indep"], grid[g]["same"]
+        rows_.append(f'<tr><td><b>{esc(g)}</b></td><td style="text-align:center">{a}</td>'
+                     f'<td style="text-align:center;{"font-weight:700;color:#0b4c39" if b else "color:#b9b1a0"}">{b}</td>'
+                     f'<td style="text-align:center;{"color:#7a6a3a" if c else "color:#b9b1a0"}">{c}</td>'
+                     f'<td style="text-align:center"><b>{a + b + c}</b></td></tr>')
     table = ('<div class="tablewrap"><table class="tbl"><thead><tr><th>النوع</th><th>مصدر واحد</th>'
-             '<th>مصدران أو أكثر</th><th>المجموع</th></tr></thead><tbody>' + "".join(rows_) + '</tbody></table></div>')
-    lead = (f'<p class="lead">هذا عدّ للمصادر لا للتكرار المستقل: <b>{single} من {total}</b> صفاً في السجل يقف على '
-            f'مصدر واحد، و<b>{multi}</b> صفاً فقط يستند إلى أكثر من مصدر. وصفّان بمصدرين ليسا بالضرورة تكراراً '
-            'مستقلاً: قد يكون المصدران لنفس مجموعة الباحثين، أو لجزأين مختلفين من الادعاء نفسه. '
-            'والغرض أن يُرى حجم ما لم يُعَد قياسه بعد.</p>')
-    fig = ('<figure class="figwrap"><img src="media/fig-replication.png" alt="How many sources each row rests on">'
+             '<th>مصدران بمختبرين مستقلين</th><th>أكثر من مصدر من مختبر واحد</th><th>المجموع</th></tr></thead><tbody>'
+             + "".join(rows_) + '</tbody></table></div>')
+    lead = (f'<p class="lead">العدّ على مستوى المختبر لا الورقة: <b>{one} من {total}</b> صفاً يقف على مصدر واحد، '
+            f'و<b>{indep}</b> صفاً فقط على مصدرين من مختبرين مستقلين، و<b>{same}</b> صفاً على أكثر من ورقة من '
+            'المختبر نفسه. والاستقلال يُقرأ من المؤلف أو الانتماء المسجّل في عمود المختبر لكل مصدر، وما لم يُتحقق '
+            'منه يبقى فارغاً ولا يُحتسب استقلالاً. والغرض أن يُرى حجم ما لم يُعَد قياسه بعد.</p>')
+    fig = ('<figure class="figwrap"><img src="media/fig-replication.png" alt="How many independent groups each row rests on">'
            '<figcaption class="figcap">رسم أصلي محسوب في المستودع من `data/signals.csv` و`data/evidence.csv` '
-           'و`data/sources.csv`: كم صفاً يقف على مصدر واحد وكم على أكثر من مصدر، لكل نوع. العدّ صفوف لا حيوانات '
-           'ولا دراسات.</figcaption></figure>')
-    return '<section><h2>كم صفاً يقف على أكثر من مصدر</h2>' + lead + table + fig + '</section>'
+           'و`data/sources.csv`: كم صفاً يقف على مصدر واحد، وكم على مختبرين مستقلين، وكم على أكثر من ورقة من مختبر '
+           'واحد، لكل نوع. العدّ صفوف لا حيوانات ولا دراسات.</figcaption></figure>')
+    return '<section><h2>كم صفاً يقف على أكثر من مختبر</h2>' + lead + table + fig + '</section>'
 
 
 def species_summary():
@@ -561,8 +575,8 @@ def top_three():
     _all = [i for ids in picks.values() for i in ids]
     _single = sum(1 for i in _all if i in byid and len(row_source_ids(byid[i])) <= 1)
     if _single == len(_all):
-        note = (f'<p class="lead" style="margin-top:-4px"><b>وكل صف هنا ({_single} من {len(_all)}) يقف على مصدر واحد حتى الآن؛ '
-                'الرقم جنب كل سطر يقول كم مصدراً يقف عليه الصف.</b> «أقوى» هنا نسبةً إلى جدولنا لا إلى المجال.</p>')
+        note = (f'<p class="lead" style="margin-top:-4px"><b>وكل صف هنا ({_single} من {len(_all)}) يقف على مصدر واحد من مختبر واحد حتى الآن؛ '
+                'الرقم جنب كل سطر يقول على كم مصدر وكم مختبر يقف الصف.</b> «أقوى» هنا نسبةً إلى جدولنا لا إلى المجال.</p>')
     else:
         note = (f'<p class="lead" style="margin-top:-4px"><b>{_single} من {len(_all)} صف هنا تقف على مصدر واحد؛ '
                 'الرقم جنب كل سطر يقول كم مصدراً يقف عليه الصف.</b> «أقوى» هنا نسبةً إلى جدولنا لا إلى المجال.</p>')
@@ -575,7 +589,13 @@ def top_three():
                 continue
             tag = "قياس مستقبِل" if any(k in r["signal"] for k in ("استقبال", "استجابة", "مستقبِل", "مستقبل")) else "ارتباط إنتاج"
             nsrc = len(row_source_ids(r))
-            srctxt = "مصدر واحد" if nsrc <= 1 else f"{nsrc} مصادر"
+            nlab = len(row_labs(r))
+            if nsrc <= 1:
+                srctxt = "مصدر واحد (مختبر واحد)"
+            elif nlab >= 2:
+                srctxt = f"{nsrc} مصادر من {nlab} مختبرين مستقلين"
+            else:
+                srctxt = f"{nsrc} مصادر من مختبر واحد"
             items.append(f'<li style="margin-bottom:10px"><b>{esc(r["signal"])}</b>'
                          f'<div class="sub"><span class="mono" style="font-size:11px;color:#7a6a3a">{tag}</span>'
                          f' · <span style="font-size:11px;color:#7a6a3a">{esc(srctxt)}</span></div>'
