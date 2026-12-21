@@ -94,21 +94,21 @@ check("70.7" in review and "91.5" in review, "أرقام Wijers غير ظاهر�
 
 # 10) كل معرّف صف مذكور في المراجعة موجود فعلاً في جدول الأدلة
 ids = {r["id"] for r in ev}
-mentioned = set(re.findall(r"E\d{2}", review))
+mentioned = set(re.findall(r"E\d{2,3}", review))
 missing = sorted(m for m in mentioned if m not in ids)
 check(not missing, "معرّفات صفوف مذكورة في المراجعة وغير موجودة: " + ", ".join(missing))
 
 # 11) لا صف دليل يشير إلى مصدر غير موجود
 src_ids = {x["id"] for x in src}
 for r in ev:
-    for sid in re.findall(r"S\d{2}", r["source_ids"]):
+    for sid in re.findall(r"S\d{2,3}", r["source_ids"]):
         check(sid in src_ids, f'صف الدليل {r["id"]} يشير إلى مصدر غير موجود: {sid}')
 
 # 12) صف «مُثبت» لا بد أن يستند إلى مصدر مقروء كاملاً
 full_read = {x["id"] for x in src if x["verified"].strip() == "نعم"}
 for r in ev:
     if r["status"].strip() == "مُثبت":
-        refs = re.findall(r"S\d{2}", r["source_ids"])
+        refs = re.findall(r"S\d{2,3}", r["source_ids"])
         check(any(x in full_read for x in refs), f'صف الدليل {r["id"]} حالته «مُثبت» بلا مصدر مقروء كاملاً')
 
 # 13) كل مورد قُرئ ترخيصه له نص ترخيص غير فارغ
@@ -126,7 +126,7 @@ for page in ("index.html", "signals.html"):
         check(os.path.exists(os.path.join(BASE, ref)), f'ملف محلي مفقود في {page}: {ref}')
 
 # كل معرّف مذكور في الوثائق لا بد أن يقابل صفاً موجوداً في ملفاته الخام
-NEGATIVE_TEST_IDS = {"S99"}  # يُذكر عمداً في وصف الاختبار السلبي للتدقيق
+NEGATIVE_TEST_IDS = {"S99", "E49"}  # S99 يُذكر عمداً في وصف الاختبار السلبي، وE49 معرّف غير مستخدم حُذف صفّه في 12 ديسمبر (انظر docs/08-log.md)
 _doc_ids = {"E": {x["id"] for x in ev}, "S": {x["id"] for x in src},
             "SIG": set(sig_ids) if "sig_ids" in globals() else set()}
 GENERATED_DOCS = {"08-log.md"}  # يُولَّد من state.json، ويحكي ما حدث فعلاً بما فيه الاختبارات السلبية
@@ -134,9 +134,11 @@ for _f in sorted(glob.glob(os.path.join(BASE, "docs", "*.md"))):
     if os.path.basename(_f) in GENERATED_DOCS:
         continue
     _t = open(_f, encoding="utf-8").read()
-    for _m in set(re.findall(r"\bE\d{2}\b", _t)):
+    for _m in set(re.findall(r"\bE\d{2,3}\b", _t)):
+        if _m in NEGATIVE_TEST_IDS:
+            continue
         check(_m in _doc_ids["E"], f"وثيقة {os.path.basename(_f)} تشير إلى صف دليل غير موجود: {_m}")
-    for _m in set(re.findall(r"\bS\d{2}\b", _t)):
+    for _m in set(re.findall(r"\bS\d{2,3}\b", _t)):
         if _m in NEGATIVE_TEST_IDS:
             continue
         check(_m in _doc_ids["S"], f"وثيقة {os.path.basename(_f)} تشير إلى مصدر غير موجود: {_m}")
@@ -164,9 +166,9 @@ sigtext = re.sub(r"<[^>]+>", " ", sigh)
 check(f'{len(sig)} إشارة مسجّلة' in sigtext, "عدد الإشارات على صفحة الإشارات لا يطابق signals.csv")
 for r in sig:
     check(r["id"] in sigh, f'صف الإشارة {r["id"]} غير ظاهر على صفحة الإشارات')
-    for sid in re.findall(r"S\d{2}", r["sources"]):
+    for sid in re.findall(r"S\d{2,3}", r["sources"]):
         check(sid in {x["id"] for x in src}, f'الإشارة {r["id"]} تشير إلى مصدر غير موجود: {sid}')
-    for eid in re.findall(r"E\d{2}", r["sources"]):
+    for eid in re.findall(r"E\d{2,3}", r["sources"]):
         check(eid in {x["id"] for x in ev}, f'الإشارة {r["id"]} تشير إلى صف دليل غير موجود: {eid}')
 
 counts = {}
@@ -186,7 +188,7 @@ measured = {"مُثبت", "مُثبت بحدود", "مُرجّح", "مُرجّح
 ev_ids = {x["id"] for x in ev}
 for r in sig:
     if r["status"].strip() in measured:
-        check(bool(set(re.findall(r"E\d{2}", r["sources"])) & ev_ids),
+        check(bool(set(re.findall(r"E\d{2,3}", r["sources"])) & ev_ids),
               f'صف الإشارة {r["id"]} حالته «{r["status"]}» ولا يشير إلى أي صف دليل موجود')
 
 
@@ -196,7 +198,7 @@ _name_markers = ("استقبال بشري", "ترميز خبراء", "حكم م�
 _claim_markers = ("مستمع", "مرمّز", "مراقب", "خبراء", "FACS", "مقياس ألم", "بالأذن على", "تصنيف آلي", "مصنّف آلي", "ترميز بشري", "قياس بشري")
 _ev_by_id = {x["id"]: x for x in ev}
 for r in sig:
-    hit = [e for e in re.findall(r"E\d{2}", r["sources"])
+    hit = [e for e in re.findall(r"E\d{2,3}", r["sources"])
            if e in _ev_by_id and any(m in _ev_by_id[e]["claim"] for m in _claim_markers)]
     if hit and not any(m in r["signal"] for m in _name_markers):
         check(False, f'صف الإشارة {r["id"]} دليله قياس بشري ({",".join(hit)}) واسمه بلا وسم')
@@ -207,7 +209,7 @@ for r in sig:
 _rank = {"مُثبت": 4, "مُثبت بحدود": 3, "مُرجّح": 2, "مُرجّح جزئياً": 1, "وصفي": 0,
          "غير مُثبت": -1, "مؤجل": -2, "قيد التحقق": -3, "غير مدروس": -4}
 for r in sig:
-    _sts = [_ev_by_id[e]["status"].strip() for e in re.findall(r"E\d{2}", r["sources"]) if e in _ev_by_id]
+    _sts = [_ev_by_id[e]["status"].strip() for e in re.findall(r"E\d{2,3}", r["sources"]) if e in _ev_by_id]
     if not _sts:
         continue
     _best = max(_sts, key=lambda x: _rank.get(x, -9))
