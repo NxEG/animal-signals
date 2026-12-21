@@ -268,6 +268,13 @@ for _r in sig:
     else:
         _same += 1
 _total3 = _one + _indep + _same
+# كل صف له أكثر من مصدر لا بد أن يكون لكل مصدراته مختبر مسجّل، وإلا فالعدّ على مستوى المختبر غير مكتمل.
+for _r in sig:
+    _ids = _row_sids(_r)
+    if len(_ids) > 1:
+        _miss = sorted(i for i in _ids if not _src_lab.get(i, ""))
+        check(not _miss, f'صف {_r["id"]} له أكثر من مصدر وبعض مصادره بلا مختبر: {", ".join(_miss)}')
+
 _m = re.search(r"<b>(\d+) من (\d+)</b> صفاً في هذا السجل يقف على مصدر واحد من مختبر واحد، و<b>(\d+)</b> صفاً فقط على مصدرين من مختبرين مستقلين", _sigh3)
 check(_m is not None, "جملة حجم الأدلة في أعلى صفحة الإشارات غير موجودة")
 if _m:
