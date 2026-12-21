@@ -529,7 +529,7 @@ def most_tested():
            '<div class="tablewrap"><table class="tbl"><thead><tr><th>#</th><th>الإشارة</th><th>النوع</th>'
            '<th>المختبرات المستقلة</th><th>المصادر</th><th>قوة الدليل</th></tr></thead><tbody>']
     for n, k, r, labs in items:
-        names = " · ".join(f'{esc(byid[i]["short"])} <span class="mono" style="font-size:11px">({esc(src_lab[i])})</span>'
+        names = " · ".join(f'{esc(byid[i]["short"])} <span class="mono" style="font-size:11px">— {esc(src_lab[i])}</span>'
                            for i in sorted(row_source_ids(r)) if src_lab.get(i))
         out.append(f'<tr><td class="mono">{esc(r["id"])}</td><td><b>{esc(r["signal"])}</b></td><td>{esc(r["group"])}</td>'
                    f'<td>{names}</td><td style="text-align:center">{k}</td>'
