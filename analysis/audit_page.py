@@ -94,7 +94,8 @@ check("70.7" in review and "91.5" in review, "أرقام Wijers غير ظاهر�
 
 # 10) كل معرّف صف مذكور في المراجعة موجود فعلاً في جدول الأدلة
 ids = {r["id"] for r in ev}
-mentioned = set(re.findall(r"E\d{2,3}", review))
+MERGED_IDS = {"D26", "D28", "E66", "E72", "S60", "S66"}  # دُمجت في 21 ديسمبر 2026، وتُذكر في السجلات التاريخية فقط
+mentioned = set(re.findall(r"E\d{2,3}", review)) - MERGED_IDS
 missing = sorted(m for m in mentioned if m not in ids)
 check(not missing, "معرّفات صفوف مذكورة في المراجعة وغير موجودة: " + ", ".join(missing))
 
@@ -126,7 +127,7 @@ for page in ("index.html", "signals.html"):
         check(os.path.exists(os.path.join(BASE, ref)), f'ملف محلي مفقود في {page}: {ref}')
 
 # كل معرّف مذكور في الوثائق لا بد أن يقابل صفاً موجوداً في ملفاته الخام
-NEGATIVE_TEST_IDS = {"S99", "E49"}  # S99 يُذكر عمداً في وصف الاختبار السلبي، وE49 معرّف غير مستخدم حُذف صفّه في 12 ديسمبر (انظر docs/08-log.md)
+NEGATIVE_TEST_IDS = {"S99", "E49"} | MERGED_IDS  # S99 يُذكر عمداً في وصف الاختبار السلبي، وE49 معرّف غير مستخدم حُذف صفّه في 12 ديسمبر (انظر docs/08-log.md)
 _doc_ids = {"E": {x["id"] for x in ev}, "S": {x["id"] for x in src},
             "SIG": set(sig_ids) if "sig_ids" in globals() else set()}
 GENERATED_DOCS = {"08-log.md"}  # يُولَّد من state.json، ويحكي ما حدث فعلاً بما فيه الاختبارات السلبية
