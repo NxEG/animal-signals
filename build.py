@@ -424,7 +424,7 @@ def signal_rows(group):
         out.append(
             f'<tr><td class="mono">{esc(r["id"])}</td><td><b>{esc(r["signal"])}</b></td><td>{esc(r["modality"])}</td>'
             f'<td>{esc(r["form"])}</td><td>{esc(r["context"])}</td><td>{esc(r["meaning"])}</td>'
-            f'<td class="mono">{esc(r["sources"])}</td>'
+            f'<td class="mono">{esc(r["sources"])}' + (f'<div class="sub" style="margin-top:4px">مصادر مساندة: {esc(r.get("support",""))}</div>' if (r.get("support") or "").strip() else "") + '</td>'
             f'<td><span class="chip" style="background:{color(r["status"])}">{esc(r["status"])}</span></td></tr>'
         )
     out.append('</tbody></table></div>')
@@ -509,6 +509,34 @@ def replication_counts():
     return grid
 
 
+def most_tested():
+    """ترتيب آلي للصفوف التي تقف على أكثر من مختبر مستقل، بالعدد ثم بعدد المصادر."""
+    import re as _re
+    src_lab = {s["id"]: (s.get("lab") or "").strip() for s in sources}
+    byid = {s["id"]: s for s in sources}
+    items = []
+    for r in signals:
+        labs = row_labs(r)
+        if len(labs) < 2:
+            continue
+        items.append((len(labs), len(row_source_ids(r)), r, labs))
+    items.sort(key=lambda x: (-x[0], -x[1], x[2]["id"]))
+    out = ['<section><h2>أكثر الإشارات تعرّضًا للاختبار</h2>',
+           f'<p class="lead">ترتيب آلي لا تحريري: الصفوف التي يقف كل منها على <b>{len(items)}</b> صفاً من سجلنا على مصدرين من مختبرين مستقلين على الأقل، '
+           'بالعدد ثم بعدد المصادر. الصفوف هنا ليست «أقوى» بالضرورة؛ هي فقط الأكثر تعرّضًا لاختبار من جهة مستقلة. '
+           'والترتيب يُحسب من عمود المختبر لكل مصدر، وما لم يُتحقق من مختبره لا يدخل الترتيب.</p>',
+           '<div class="tablewrap"><table class="tbl"><thead><tr><th>#</th><th>الإشارة</th><th>النوع</th>'
+           '<th>المختبرات المستقلة</th><th>المصادر</th><th>قوة الدليل</th></tr></thead><tbody>']
+    for n, k, r, labs in items:
+        names = " · ".join(f'{esc(byid[i]["short"])} <span class="mono" style="font-size:11px">({esc(src_lab[i])})</span>'
+                           for i in sorted(row_source_ids(r)) if src_lab.get(i))
+        out.append(f'<tr><td class="mono">{esc(r["id"])}</td><td><b>{esc(r["signal"])}</b></td><td>{esc(r["group"])}</td>'
+                   f'<td>{names}</td><td style="text-align:center">{k}</td>'
+                   f'<td><span class="chip" style="background:{color(r["status"])}">{esc(r["status"])}</span></td></tr>')
+    out.append('</tbody></table></div></section>')
+    return "".join(out)
+
+
 def replication_block():
     grid = replication_counts()
     one = sum(grid[g]["one"] for g in grid)
@@ -578,7 +606,8 @@ def top_three():
     if _single == len(_all):
         note = (f'<p class="lead" style="margin-top:-4px"><b>وكل صف هنا ({_single} من {len(_all)}) يقف على مصدر واحد من مختبر واحد حتى الآن؛ '
                 'الرقم جنب كل سطر يقول على كم مصدر وكم مختبر يقف الصف.</b> «أقوى» هنا نسبةً إلى جدولنا لا إلى المجال. '
-                f'و({_searched} من {len(_all)}) من صفوف الصندوق ملاحظتها تحمل بحثاً مؤرخاً عن تكرار من مختبر مستقل لم يجده.</p>')
+                f'و({_searched} من {len(_all)}) من صفوف الصندوق ملاحظتها تحمل بحثاً مؤرخاً عن تكرار من مختبر مستقل لم يجده. '
+                'أغلب صفوف الصندوق دراسة واحدة، وده أقوى ما عندنا حاليًا مش أقوى ما في الأدبيات.</p>')
     else:
         note = (f'<p class="lead" style="margin-top:-4px"><b>{_single} من {len(_all)} صف هنا تقف على مصدر واحد؛ '
                 'الرقم جنب كل سطر يقول كم مصدراً يقف عليه الصف.</b> «أقوى» هنا نسبةً إلى جدولنا لا إلى المجال.</p>')
@@ -642,6 +671,7 @@ def signals_page():
              '</ul><p class="lead">وشدة الحالة لا تحدد درجة الادعاء: درجة كل صف (1–6) تُقرأ من سلّم الادعاء في البروتوكول، وصف قد يكون «مُثبت بحدود» وهو في الدرجة الأولى.</p></section>')
     tops = ('<section><h2>أقوى ما نعرفه عند كل نوع</h2><p class="lead">ثلاثة صفوف لكل نوع، وكل سطر موسوم بنوع القياس: «قياس مستقبِل» حين قيس ما يفعله الحيوان حين يستقبل إشارة، و«ارتباط إنتاج» حين قيس ارتباط شكل الإشارة بسياق إنتاجها بلا مستقبِل مُختبر. وأُعطيت الأولوية للصفوف التي تقيس جهة المستقبِل وللأحدث. الاختيار تحريري لا ترتيب آلي، والمعنى مقطوع في كل سطر ويُقرأ كاملاً في الجدول، ومع كل سطر عدد المصادر التي يقف عليها الصف حتى لا يُقرأ «أقوى ما نعرفه» كأنه معاد القياس.</p>'
             + top_three() + '</section>')
+    tested = most_tested()
     sides = ('<section><h2>ما يقيسه السجل فعلاً</h2><p class="lead">كل صف يُصنَّف مرة واحدة بحسب ما قيس فيه: «قياس مستقبِل» حين قيس ما يفعله الحيوان حين يستقبل إشارة، و«قياس بشري/آلي» حين كان المقياس مستمعين أو مرمّزين أو مصنّفاً، و«ارتباط إنتاج» حين قيس ارتباط شكل الإشارة بسياق إنتاجها، و«وصفي بلا قياس». التصنيف من اسم الصف وحالته، لا حكم على جودته، والغرض أن يُرى أي جهة يغطيها السجل فعلاً.</p>' + measurement_sides() + '</section>')
     repl = replication_block()
     summ = ('<section><h2>توزيع قوة الدليل حسب النوع</h2><p class="lead">أين يقف الدليل عند كل نوع. الأرقام محسوبة من الملف نفسه، والخلايا الفارغة تعني صفراً.</p>' + species_summary() + '</section>')
@@ -685,7 +715,7 @@ def signals_page():
           '<li><b>شفافية:</b> فيديو كامل لكل جولة، ترميز أعمى، وتسجيل مسبق لمعيار النجاح وحجم العينة.</li>'
           '<li><b>شروط فشل معلنة:</b> إن لم يفرّق الحيوان بين الترتيبين، فالنتيجة سلبية عن التركيب، وليست فشلاً للحيوان ولا دليلاً على أنه «لم يفهم السؤال».</li></ul></section>')
     foot = ('<footer>يُبنى هذا الملف آلياً من <span class="mono">data/signals.csv</span> و<span class="mono">data/signal_compare.csv</span> بواسطة <span class="mono">build.py</span>.</footer></div></body></html>')
-    return head + hero + topnote + rule + tops + summ + sides + repl + guide + t1 + t2 + t3 + t4 + foot
+    return head + hero + topnote + rule + tops + tested + summ + sides + repl + guide + t1 + t2 + t3 + t4 + foot
 
 PAGE = f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">

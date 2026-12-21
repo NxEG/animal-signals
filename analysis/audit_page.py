@@ -310,6 +310,27 @@ if _m:
     _got2 = tuple(int(x) for x in _m.groups())
     check(_got2 == _exp2, f"عدد صفوف الصندوق ذات البحث المؤرخ {_got2} لا يطابق الحساب {_exp2}")
 
+# قسم «أكثر الإشارات تعرّضًا للاختبار»: العدد المذكور، وكل صف فيه، ووجود الصفوف المستحقة.
+_m = re.search(r"التي يقف كل منها على <b>(\d+)</b> صفاً من سجلنا على مصدرين من مختبرين مستقلين", _sigh3)
+check(_m is not None, "قسم «أكثر الإشارات تعرّضًا للاختبار» غير موجود في صفحة الإشارات")
+if _m:
+    _should = sorted(r["id"] for r in sig if len(_row_labs(r)) >= 2)
+    _stated = int(_m.group(1))
+    check(_stated == len(_should), f"عدد الصفوف في قسم أكثر الإشارات تعرّضًا ({_stated}) لا يطابق الحساب ({len(_should)})")
+    _sec = _sigh3.split("أكثر الإشارات تعرّضًا للاختبار", 1)[1].split("</section>", 1)[0]
+    _listed = sorted(set(re.findall(r'<td class="mono">([A-D]\d{2})</td>', _sec)))
+    check(_listed == _should, f"صفوف قسم أكثر الإشارات تعرّضًا {_listed} لا تطابق المحسوب {_should}")
+
+# المصادر المساندة: موجودة في السجل، ولا تُحتسب استقلالاً (لا تُذكر في عمود إسناد الصف).
+for _r in sig:
+    _sup = (_r.get("support") or "").strip()
+    if not _sup:
+        continue
+    for _s in re.findall(r"S\d{2,3}", _sup):
+        check(_s in _src_ids3, f"مصدر مساند غير موجود في السجل: {_s} (صف {_r['id']})")
+        check(_s not in _row_sids(_r), f"مصدر مساند يُحتسب استقلالاً في الصف {_r['id']}: {_s}")
+        check(_s in _sigh3, f"مصدر مساند لا يظهر على صفحة الإشارات: {_s} (صف {_r['id']})")
+
 # وجملة عدد الصفوف الموسومة بالقياس البشري في docs/09 كذلك.
 _contested = open(os.path.join(BASE, "docs", "09-contested-claims.md"), encoding="utf-8").read()
 _hum_sig = sum(1 for _r in sig if any(_k in _r["signal"] for _k in _name_markers))
