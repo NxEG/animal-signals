@@ -402,6 +402,7 @@ h3{font-size:17px;margin:20px 0 6px;color:#0b4c39}
 .lead{margin:0 0 12px;color:var(--muted);font-size:14.5px}
 .note{background:#f4eeda;border-inline-start:4px solid var(--gold);padding:13px 15px;border-radius:10px;font-size:14.5px}
 .tablewrap{overflow-x:auto;margin:0 -4px}
+img{max-width:100%;height:auto}
 table.tbl{width:100%;border-collapse:collapse;font-size:13.6px;min-width:820px}
 table.tbl th{text-align:right;font-size:12.5px;color:#3b4d45;border-bottom:2px solid var(--line);padding:9px 6px;white-space:nowrap}
 table.tbl td{border-bottom:1px solid #ebe4d4;padding:10px 6px;vertical-align:top}
@@ -779,6 +780,7 @@ h2 .n{{color:var(--gold);font-family:'IBM Plex Mono',monospace;font-size:15px;ma
 .line{{stroke:#0f6b4f;stroke-width:2.6;fill:none}}
 .dot{{fill:#8a6114;stroke:#fffdf8;stroke-width:2}}
 .tablewrap{{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px}}
+img{{max-width:100%;height:auto}}
 .tablewrap table.tbl{{min-width:760px}}
 table.tbl{{width:100%;border-collapse:collapse;font-size:14px}}
 table.tbl th{{text-align:right;font-size:12.5px;color:#3b4d45;border-bottom:2px solid var(--line);padding:9px 6px;white-space:nowrap;font-weight:700}}
