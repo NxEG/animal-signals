@@ -477,21 +477,24 @@ def measurement_sides():
             + "".join(rows) + '</tbody></table></div>')
 
 
-def replication_counts():
-    """كم صفاً يقف على مصدر واحد وكم على أكثر من مصدر، لكل نوع.
-    عدد المصادر لصف = اتحاد معرّفات S في عمود إسناده وفي صفوف الأدلة التي يشير إليها.
-    وأكثر من مصدر ليس تكراراً مستقلاً بالضرورة."""
+def row_source_ids(r):
+    """مصادر صف واحد: اتحاد معرّفات S في عمود إسناده وفي صفوف الأدلة التي يشير إليها."""
     import re as _re
     ev_by = {e["id"]: e for e in evidence}
     src_ids = {s["id"] for s in sources}
+    ids = set(_re.findall(r"S\d{2,3}", r["sources"]))
+    for e in _re.findall(r"E\d{2,3}", r["sources"]):
+        if e in ev_by:
+            ids |= set(_re.findall(r"S\d{2,3}", ev_by[e]["source_ids"]))
+    return ids & src_ids
+
+
+def replication_counts():
+    """كم صفاً يقف على مصدر واحد وكم على أكثر من مصدر، لكل نوع.
+    وأكثر من مصدر ليس تكراراً مستقلاً بالضرورة."""
     grid = {g: {1: 0, 2: 0} for g in ("كلب", "قط", "سباع")}
     for r in signals:
-        ids = set(_re.findall(r"S\d{2,3}", r["sources"]))
-        for e in _re.findall(r"E\d{2,3}", r["sources"]):
-            if e in ev_by:
-                ids |= set(_re.findall(r"S\d{2,3}", ev_by[e]["source_ids"]))
-        ids &= src_ids
-        grid[r["group"]][1 if len(ids) <= 1 else 2] += 1
+        grid[r["group"]][1 if len(row_source_ids(r)) <= 1 else 2] += 1
     return grid
 
 
@@ -540,7 +543,7 @@ def species_summary():
 
 def top_three():
     import re as _re
-    picks = {"كلب": ["D15", "D25", "D28"], "قط": ["C14", "C20", "C25"], "سباع": ["B24", "B17", "B16"]}
+    picks = {"كلب": ["D15", "D25", "D33"], "قط": ["C14", "C35", "C33"], "سباع": ["B16", "B30", "B31"]}
     byid = {r["id"]: r for r in signals}
     def first_clause(txt, cap=190):
         parts = _re.split(r"(?<=[؛.])", txt)
@@ -563,8 +566,11 @@ def top_three():
             if not r:
                 continue
             tag = "قياس مستقبِل" if any(k in r["signal"] for k in ("استقبال", "استجابة", "مستقبِل", "مستقبل")) else "ارتباط إنتاج"
+            nsrc = len(row_source_ids(r))
+            srctxt = "مصدر واحد" if nsrc <= 1 else f"{nsrc} مصادر"
             items.append(f'<li style="margin-bottom:10px"><b>{esc(r["signal"])}</b>'
-                         f'<div class="sub"><span class="mono" style="font-size:11px;color:#7a6a3a">{tag}</span></div>'
+                         f'<div class="sub"><span class="mono" style="font-size:11px;color:#7a6a3a">{tag}</span>'
+                         f' · <span style="font-size:11px;color:#7a6a3a">{esc(srctxt)}</span></div>'
                          f'<div class="sub">{esc(first_clause(r["meaning"]))}</div>'
                          f'<div class="sub">{esc(r["id"])} · {esc(r["sources"])}</div></li>')
         out.append(f'<div style="border:1px solid #e2d9c6;border-radius:14px;padding:12px 14px;background:#fdfbf5">'
@@ -596,7 +602,7 @@ def signals_page():
              '<li><b>وصفي:</b> وصف أدبيات بلا قياس، ويبقى وصفياً حتى يأتي قياس ولو تكرر في عدة مصادر.</li>'
              '<li><b>غير مُثبت / مؤجل / قيد التحقق:</b> ما لا يسنده دليل منشور، أو ما ينتظر مصدراً أو وصولاً.</li>'
              '</ul><p class="lead">وشدة الحالة لا تحدد درجة الادعاء: درجة كل صف (1–6) تُقرأ من سلّم الادعاء في البروتوكول، وصف قد يكون «مُثبت بحدود» وهو في الدرجة الأولى.</p></section>')
-    tops = ('<section><h2>أقوى ما نعرفه عند كل نوع</h2><p class="lead">ثلاثة صفوف لكل نوع، وكل سطر موسوم بنوع القياس: «قياس مستقبِل» حين قيس ما يفعله الحيوان حين يستقبل إشارة، و«ارتباط إنتاج» حين قيس ارتباط شكل الإشارة بسياق إنتاجها بلا مستقبِل مُختبر. وأُعطيت الأولوية للصفوف التي تقيس جهة المستقبِل وللأحدث. الاختيار تحريري لا ترتيب آلي، والمعنى مقطوع في كل سطر ويُقرأ كاملاً في الجدول.</p>'
+    tops = ('<section><h2>أقوى ما نعرفه عند كل نوع</h2><p class="lead">ثلاثة صفوف لكل نوع، وكل سطر موسوم بنوع القياس: «قياس مستقبِل» حين قيس ما يفعله الحيوان حين يستقبل إشارة، و«ارتباط إنتاج» حين قيس ارتباط شكل الإشارة بسياق إنتاجها بلا مستقبِل مُختبر. وأُعطيت الأولوية للصفوف التي تقيس جهة المستقبِل وللأحدث. الاختيار تحريري لا ترتيب آلي، والمعنى مقطوع في كل سطر ويُقرأ كاملاً في الجدول، ومع كل سطر عدد المصادر التي يقف عليها الصف حتى لا يُقرأ «أقوى ما نعرفه» كأنه معاد القياس.</p>'
             + top_three() + '</section>')
     sides = ('<section><h2>ما يقيسه السجل فعلاً</h2><p class="lead">كل صف يُصنَّف مرة واحدة بحسب ما قيس فيه: «قياس مستقبِل» حين قيس ما يفعله الحيوان حين يستقبل إشارة، و«قياس بشري/آلي» حين كان المقياس مستمعين أو مرمّزين أو مصنّفاً، و«ارتباط إنتاج» حين قيس ارتباط شكل الإشارة بسياق إنتاجها، و«وصفي بلا قياس». التصنيف من اسم الصف وحالته، لا حكم على جودته، والغرض أن يُرى أي جهة يغطيها السجل فعلاً.</p>' + measurement_sides() + '</section>')
     repl = replication_block()
