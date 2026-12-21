@@ -301,6 +301,15 @@ if _m:
     _got = tuple(int(x) for x in _m.groups())
     check(_got == _exp, f"جملة صندوق أقوى ما نعرفه {_got} لا تطابق الحساب {_exp}")
 
+_m = re.search(r"و\((\d+) من (\d+)\) من صفوف الصندوق ملاحظتها تحمل بحثاً مؤرخاً عن تكرار من مختبر مستقل", _sigh3)
+check(_m is not None, "جملة البحث المؤرخ عن تكرار مستقل في صندوق أقوى ما نعرفه غير موجودة")
+if _m:
+    _picks2 = ["D15", "D25", "D33", "C14", "C35", "C33", "B16", "B30", "B31"]
+    _byid2 = {r["id"]: r for r in sig}
+    _exp2 = (sum(1 for i in _picks2 if i in _byid2 and "بحثت في" in (_byid2[i].get("note") or "")), len(_picks2))
+    _got2 = tuple(int(x) for x in _m.groups())
+    check(_got2 == _exp2, f"عدد صفوف الصندوق ذات البحث المؤرخ {_got2} لا يطابق الحساب {_exp2}")
+
 # وجملة عدد الصفوف الموسومة بالقياس البشري في docs/09 كذلك.
 _contested = open(os.path.join(BASE, "docs", "09-contested-claims.md"), encoding="utf-8").read()
 _hum_sig = sum(1 for _r in sig if any(_k in _r["signal"] for _k in _name_markers))

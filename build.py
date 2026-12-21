@@ -574,9 +574,11 @@ def top_three():
         return out + ("…" if len(out) < len(txt.strip()) else "")
     _all = [i for ids in picks.values() for i in ids]
     _single = sum(1 for i in _all if i in byid and len(row_source_ids(byid[i])) <= 1)
+    _searched = sum(1 for i in _all if i in byid and 'بحثت في' in (byid[i].get('note') or ''))
     if _single == len(_all):
         note = (f'<p class="lead" style="margin-top:-4px"><b>وكل صف هنا ({_single} من {len(_all)}) يقف على مصدر واحد من مختبر واحد حتى الآن؛ '
-                'الرقم جنب كل سطر يقول على كم مصدر وكم مختبر يقف الصف.</b> «أقوى» هنا نسبةً إلى جدولنا لا إلى المجال.</p>')
+                'الرقم جنب كل سطر يقول على كم مصدر وكم مختبر يقف الصف.</b> «أقوى» هنا نسبةً إلى جدولنا لا إلى المجال. '
+                f'و({_searched} من {len(_all)}) من صفوف الصندوق ملاحظتها تحمل بحثاً مؤرخاً عن تكرار من مختبر مستقل لم يجده.</p>')
     else:
         note = (f'<p class="lead" style="margin-top:-4px"><b>{_single} من {len(_all)} صف هنا تقف على مصدر واحد؛ '
                 'الرقم جنب كل سطر يقول كم مصدراً يقف عليه الصف.</b> «أقوى» هنا نسبةً إلى جدولنا لا إلى المجال.</p>')
