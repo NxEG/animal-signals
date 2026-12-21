@@ -7,7 +7,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 
 # الرسمان المحسوبان من الملفات يُعاد توليدهما مع كل بناء، حتى لا يبقى الرسم قديماً
 # بينما الأرقام في الصفحة محدَّثة. وإن غاب matplotlib يُبنى بالملف الموجود بدل أن يتوقف البناء.
-for _script in ("make_fig_status.py", "make_fig_contexts.py", "make_fig_sides.py"):
+for _script in ("make_fig_status.py", "make_fig_contexts.py", "make_fig_sides.py", "make_fig_replication.py"):
     _p = os.path.join(BASE, "analysis", _script)
     if os.path.exists(_p):
         try:
@@ -477,6 +477,48 @@ def measurement_sides():
             + "".join(rows) + '</tbody></table></div>')
 
 
+def replication_counts():
+    """كم صفاً يقف على مصدر واحد وكم على أكثر من مصدر، لكل نوع.
+    عدد المصادر لصف = اتحاد معرّفات S في عمود إسناده وفي صفوف الأدلة التي يشير إليها.
+    وأكثر من مصدر ليس تكراراً مستقلاً بالضرورة."""
+    import re as _re
+    ev_by = {e["id"]: e for e in evidence}
+    src_ids = {s["id"] for s in sources}
+    grid = {g: {1: 0, 2: 0} for g in ("كلب", "قط", "سباع")}
+    for r in signals:
+        ids = set(_re.findall(r"S\d{2,3}", r["sources"]))
+        for e in _re.findall(r"E\d{2,3}", r["sources"]):
+            if e in ev_by:
+                ids |= set(_re.findall(r"S\d{2,3}", ev_by[e]["source_ids"]))
+        ids &= src_ids
+        grid[r["group"]][1 if len(ids) <= 1 else 2] += 1
+    return grid
+
+
+def replication_block():
+    grid = replication_counts()
+    single = sum(grid[g][1] for g in grid)
+    multi = sum(grid[g][2] for g in grid)
+    total = single + multi
+    rows_ = []
+    for g in ("كلب", "قط", "سباع"):
+        s, m = grid[g][1], grid[g][2]
+        rows_.append(f'<tr><td><b>{esc(g)}</b></td><td style="text-align:center">{s}</td>'
+                     f'<td style="text-align:center;{"font-weight:700;color:#0b4c39" if m else "color:#b9b1a0"}">{m}</td>'
+                     f'<td style="text-align:center"><b>{s + m}</b></td></tr>')
+    table = ('<div class="tablewrap"><table class="tbl"><thead><tr><th>النوع</th><th>مصدر واحد</th>'
+             '<th>مصدران أو أكثر</th><th>المجموع</th></tr></thead><tbody>' + "".join(rows_) + '</tbody></table></div>')
+    lead = (f'<p class="lead">هذا عدّ للمصادر لا للتكرار المستقل: <b>{single} من {total}</b> صفاً في السجل يقف على '
+            f'مصدر واحد، و<b>{multi}</b> صفاً فقط يستند إلى أكثر من مصدر. وصفّان بمصدرين ليسا بالضرورة تكراراً '
+            'مستقلاً: قد يكون المصدران لنفس مجموعة الباحثين، أو لجزأين مختلفين من الادعاء نفسه. '
+            'والغرض أن يُرى حجم ما لم يُعَد قياسه بعد.</p>')
+    fig = ('<figure class="figwrap"><img src="media/fig-replication.png" alt="How many sources each row rests on">'
+           '<figcaption class="figcap">رسم أصلي محسوب في المستودع من `data/signals.csv` و`data/evidence.csv` '
+           'و`data/sources.csv`: كم صفاً يقف على مصدر واحد وكم على أكثر من مصدر، لكل نوع. العدّ صفوف لا حيوانات '
+           'ولا دراسات.</figcaption></figure>')
+    return '<section><h2>كم صفاً يقف على أكثر من مصدر</h2>' + lead + table + fig + '</section>'
+
+
 def species_summary():
     order = ["مُثبت", "مُثبت بحدود", "مُرجّح", "مُرجّح جزئياً", "قيد التحقق", "وصفي", "غير مُثبت", "مؤجل", "غير مدروس"]
     groups = ["كلب", "قط", "سباع"]
@@ -557,6 +599,7 @@ def signals_page():
     tops = ('<section><h2>أقوى ما نعرفه عند كل نوع</h2><p class="lead">ثلاثة صفوف لكل نوع، وكل سطر موسوم بنوع القياس: «قياس مستقبِل» حين قيس ما يفعله الحيوان حين يستقبل إشارة، و«ارتباط إنتاج» حين قيس ارتباط شكل الإشارة بسياق إنتاجها بلا مستقبِل مُختبر. وأُعطيت الأولوية للصفوف التي تقيس جهة المستقبِل وللأحدث. الاختيار تحريري لا ترتيب آلي، والمعنى مقطوع في كل سطر ويُقرأ كاملاً في الجدول.</p>'
             + top_three() + '</section>')
     sides = ('<section><h2>ما يقيسه السجل فعلاً</h2><p class="lead">كل صف يُصنَّف مرة واحدة بحسب ما قيس فيه: «قياس مستقبِل» حين قيس ما يفعله الحيوان حين يستقبل إشارة، و«قياس بشري/آلي» حين كان المقياس مستمعين أو مرمّزين أو مصنّفاً، و«ارتباط إنتاج» حين قيس ارتباط شكل الإشارة بسياق إنتاجها، و«وصفي بلا قياس». التصنيف من اسم الصف وحالته، لا حكم على جودته، والغرض أن يُرى أي جهة يغطيها السجل فعلاً.</p>' + measurement_sides() + '</section>')
+    repl = replication_block()
     summ = ('<section><h2>توزيع قوة الدليل حسب النوع</h2><p class="lead">أين يقف الدليل عند كل نوع. الأرقام محسوبة من الملف نفسه، والخلايا الفارغة تعني صفراً.</p>' + species_summary() + '</section>')
     t1 = ('<section><h2>1. الإشارات: الشكل والسياق والمعنى</h2>'
           '<p class="lead">المعنى الموثق مكتوب بحدوده: ما قيس، وعلى من، وبأي عينة. الصفوف التي لا مصدر لها تقول ذلك صراحة.</p>'
@@ -598,7 +641,7 @@ def signals_page():
           '<li><b>شفافية:</b> فيديو كامل لكل جولة، ترميز أعمى، وتسجيل مسبق لمعيار النجاح وحجم العينة.</li>'
           '<li><b>شروط فشل معلنة:</b> إن لم يفرّق الحيوان بين الترتيبين، فالنتيجة سلبية عن التركيب، وليست فشلاً للحيوان ولا دليلاً على أنه «لم يفهم السؤال».</li></ul></section>')
     foot = ('<footer>يُبنى هذا الملف آلياً من <span class="mono">data/signals.csv</span> و<span class="mono">data/signal_compare.csv</span> بواسطة <span class="mono">build.py</span>.</footer></div></body></html>')
-    return head + hero + rule + tops + summ + sides + guide + t1 + t2 + t3 + t4 + foot
+    return head + hero + rule + tops + summ + sides + repl + guide + t1 + t2 + t3 + t4 + foot
 
 PAGE = f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">

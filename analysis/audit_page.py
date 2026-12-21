@@ -239,6 +239,29 @@ if _m:
     _got = tuple(int(x) for x in _m.groups())
     check(_got == _exp, f"أعداد الحالات في رأس المراجعة {_got} لا تطابق الملف الخام {_exp}")
 
+# جملة عدد الصفوف التي تقف على مصدر واحد في الصفحة تُقارن بالحساب نفسه، لا تُكتب يدوياً.
+_idx = read("signals.html")
+_ev_by2 = {e["id"]: e for e in ev}
+_src_ids2 = {s["id"] for s in src}
+_multi2 = 0
+_total2 = 0
+for _r in sig:
+    _ids = set(re.findall(r"S\d{2,3}", _r["sources"]))
+    for _e in re.findall(r"E\d{2,3}", _r["sources"]):
+        if _e in _ev_by2:
+            _ids |= set(re.findall(r"S\d{2,3}", _ev_by2[_e]["source_ids"]))
+    _ids &= _src_ids2
+    _total2 += 1
+    if len(_ids) > 1:
+        _multi2 += 1
+_single2 = _total2 - _multi2
+_m = re.search(r"(\d+) من (\d+)</b> صفاً في السجل يقف على مصدر واحد، و<b>(\d+)</b> صفاً فقط", _idx)
+check(_m is not None, "جملة عدد الصفوف على مصدر واحد غير موجودة في صفحة الإشارات")
+if _m:
+    _got = tuple(int(x) for x in _m.groups())
+    check(_got == (_single2, _total2, _multi2),
+          f"أعداد المصادر في الصفحة {_got} لا تطابق الحساب {(_single2, _total2, _multi2)}")
+
 # وجملة عدد الصفوف الموسومة بالقياس البشري في docs/09 كذلك.
 _contested = open(os.path.join(BASE, "docs", "09-contested-claims.md"), encoding="utf-8").read()
 _hum_sig = sum(1 for _r in sig if any(_k in _r["signal"] for _k in _name_markers))
