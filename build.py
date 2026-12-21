@@ -619,6 +619,14 @@ def signals_page():
             f'<span>آخر تحديث: {esc(state["updated"][:16].replace("T"," "))}</span>'
             '<span><a href="index.html">← الصفحة الرئيسية</a></span>'
             '<span><a href="https://github.com/NxEG/animal-signals">المستودع على GitHub</a></span></div></header>')
+    _g = replication_counts()
+    _one = sum(_g[g]["one"] for g in _g)
+    _ind = sum(_g[g]["indep"] for g in _g)
+    _tot = sum(sum(_g[g].values()) for g in _g)
+    topnote = ('<section><div class="note"><b>حجم الأدلة أولاً:</b> '
+               f'<b>{_one} من {_tot}</b> صفاً في هذا السجل يقف على مصدر واحد من مختبر واحد، و<b>{_ind}</b> صفاً فقط '
+               'على مصدرين من مختبرين مستقلين. أي أن معظم ما هنا قيس مرة واحدة، والاستقلال يُعدّ على مستوى المختبر '
+               'لا الورقة (التفصيل في قسم «كم صفاً يقف على أكثر من مختبر»).</div></section>')
     rule = ('<section><div class="note"><b>القاعدة الحاكمة:</b> أي صف دليله قياس لاستقبال بشري (حكم مستمعين) أو لترميز خبراء مكتوب ذلك في اسم الإشارة نفسه، ولا يُحسب دليلاً على معنى الإشارة عند الحيوان. '
             'ودرجة كل صف تُقرأ من سلّم الادعاء ذي الست درجات في البروتوكول: أعلى ما يصل إليه السجل اليوم الدرجة الثالثة (ارتباط بسلوك لاحق)، ولا صف يصل إلى محتوى دلالي. '
             'ولا ادعاء في هذه الصفحة بأن حيواناً «يفهم جملة كاملة». أعلى ما تسنده الأدلة المقروءة هنا: تمييز كلمة واحدة أو اسم، واستجابات مرتبطة بكلمة واحدة، وتركيبات زرّين غير عشوائية لا تُثبت تركيب معنى. وكل إشارة بلا دراسة مساندة مكتوب عليها «غير مدروس» أو «مؤجل» مع السبب.</div>'
@@ -675,7 +683,7 @@ def signals_page():
           '<li><b>شفافية:</b> فيديو كامل لكل جولة، ترميز أعمى، وتسجيل مسبق لمعيار النجاح وحجم العينة.</li>'
           '<li><b>شروط فشل معلنة:</b> إن لم يفرّق الحيوان بين الترتيبين، فالنتيجة سلبية عن التركيب، وليست فشلاً للحيوان ولا دليلاً على أنه «لم يفهم السؤال».</li></ul></section>')
     foot = ('<footer>يُبنى هذا الملف آلياً من <span class="mono">data/signals.csv</span> و<span class="mono">data/signal_compare.csv</span> بواسطة <span class="mono">build.py</span>.</footer></div></body></html>')
-    return head + hero + rule + tops + summ + sides + repl + guide + t1 + t2 + t3 + t4 + foot
+    return head + hero + topnote + rule + tops + summ + sides + repl + guide + t1 + t2 + t3 + t4 + foot
 
 PAGE = f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">
