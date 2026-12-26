@@ -952,4 +952,12 @@ if _audit.returncode != 0:
     print("BUILD BLOCKED: تدقيق الصفحة فشل، فلا يُنشر هذا البناء")
     sys.exit(1)
 
+# ملفات ثابتة لا يبنيها هذا السكربت — وجودها شرط لبناء ناجح، فلا يحذفها أو يطمسها أي تعديل
+# لاحق في خط البناء. أيقونة الموقع أُضيفت 26 Dec 2026 وكانت غائبة (404).
+STATIC_FILES = ("icon.svg",)
+_missing = [n for n in STATIC_FILES if not os.path.exists(os.path.join(BASE, n))]
+if _missing:
+    print("BUILD BLOCKED: ملفات ثابتة ناقصة: " + ", ".join(_missing))
+    sys.exit(1)
+
 print(f"built | milestones {ms_done}/{ms_total} ({desk_pct:.0f}%) | live 0/{state['live']['total']} | evidence={len(evidence)} | register={len(register)} ({n_lic} licences read) | sources={len(sources)} ({n_full} full / {n_part} partial / {n_title} title-only)")
