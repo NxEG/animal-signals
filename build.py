@@ -646,7 +646,7 @@ def signals_page():
     chips = "".join(f'<span class="chip" style="background:{color(k)};margin-inline-end:6px">{esc(k)} {c.get(k,0)}</span>' for k in order)
     total = len(signals)
     legend = "".join(f'<span><i style="background:{color(k)}"></i>{esc(k)}</span>' for k in order)
-    head = '<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>الإشارات والأصوات ومعانيها — ' + esc(state["project"]) + '</title>\n<style>' + SIG_CSS + '</style>\n</head>\n<body>\n<div class="wrap">'
+    head = '<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>الإشارات والأصوات ومعانيها — ' + esc(state["project"]) + '</title>\n\n<meta name="description" content="كل إشارة مسجّلة في هذا المشروع: شكلها، والسياق الذي تظهر فيه، والمعنى الموثق لها، ومصدره، وقوة دليلها.">\n<link rel="canonical" href="https://nxeg.github.io/animal-signals/signals.html">\n<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="أدوات ومواقع أحمد عاشور">\n<meta property="og:locale" content="ar_AR">\n<meta property="og:url" content="https://nxeg.github.io/animal-signals/signals.html">\n<meta property="og:title" content="الإشارات والأصوات ومعانيها">\n<meta property="og:description" content="كل إشارة مسجّلة في هذا المشروع: شكلها، والسياق الذي تظهر فيه، والمعنى الموثق لها، ومصدره، وقوة دليلها.">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="الإشارات والأصوات ومعانيها">\n<meta name="twitter:description" content="كل إشارة مسجّلة في هذا المشروع: شكلها، والسياق الذي تظهر فيه، والمعنى الموثق لها، ومصدره، وقوة دليلها.">\n<script type="application/ld+json">' + LD_SIGNALS_JSON + '</script>\n<style>' + SIG_CSS + '</style>\n</head>\n<body>\n<div class="wrap">'
     hero = ('<header class="hero"><h1>الإشارات والأصوات ومعانيها</h1>'
             '<p>كل إشارة مسجّلة في هذا المشروع: شكلها، والسياق الذي تظهر فيه، والمعنى الموثق لها، ومصدره، وقوة دليلها. الصفحة تُبنى آلياً من <span class="mono">data/signals.csv</span> و<span class="mono">data/signal_compare.csv</span>، فكل صف هنا يقابل صفاً في جدول الأدلة.</p>'
             f'<div class="meta"><span>{total} إشارة مسجّلة</span>'
@@ -720,6 +720,23 @@ def signals_page():
     foot = ('<footer>يُبنى هذا الملف آلياً من <span class="mono">data/signals.csv</span> و<span class="mono">data/signal_compare.csv</span> بواسطة <span class="mono">build.py</span>.</footer></div></body></html>')
     return head + hero + topnote + rule + tops + tested + summ + sides + repl + guide + t1 + t2 + t3 + t4 + foot
 
+LD_JSON = json.dumps({
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": state["project"],
+    "description": state["subtitle"],
+    "url": "https://nxeg.github.io/animal-signals/",
+    "inLanguage": "ar",
+}, ensure_ascii=False).replace("</", "<\\/")
+LD_SIGNALS_JSON = json.dumps({
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "الإشارات والأصوات ومعانيها",
+    "description": "كل إشارة مسجّلة في هذا المشروع: شكلها، والسياق الذي تظهر فيه، والمعنى الموثق لها، ومصدره، وقوة دليلها.",
+    "url": "https://nxeg.github.io/animal-signals/signals.html",
+    "inLanguage": "ar",
+}, ensure_ascii=False).replace("</", "<\\/")
+
 PAGE = f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -727,6 +744,18 @@ PAGE = f"""<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(state["project"])} — متتبع بحثي</title>
 <meta name="description" content="{esc(state["subtitle"])}">
+<link rel="canonical" href="https://nxeg.github.io/animal-signals/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أدوات ومواقع أحمد عاشور">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:url" content="https://nxeg.github.io/animal-signals/">
+<meta property="og:title" content="{esc(state["project"])} — متتبع بحثي">
+<meta property="og:description" content="{esc(state["subtitle"])}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(state["project"])} — متتبع بحثي">
+<meta name="twitter:description" content="{esc(state["subtitle"])}">
+<script type="application/ld+json">{LD_JSON}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
