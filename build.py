@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """يبني index.html من data/*.csv و data/state.json. لا يعتمد على أي مكتبة خارجية."""
-import csv, json, html, os, subprocess, sys
+import csv, json, html, os, re, subprocess, sys
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 
@@ -63,6 +63,19 @@ n_lic = sum(1 for r in register if r["checked"].strip().startswith("نعم"))
 
 def esc(s):
     return html.escape(str(s), quote=True)
+
+# A numeric range or an ISO date in an RTL paragraph renders end-start: the separator is
+# bidi-neutral, so it splits the digits into two runs and the RTL base direction orders them
+# right-to-left. Measured on pixels at 390px on 29 Dec 2026 ("0.43-0.97" showed as 0.97-0.43,
+# "2026-12-22" as 22-12-2026). Fixed in the render layer, not in the data: every match is
+# wrapped in .num-run, which is isolated AND forced LTR (dir=ltr alone does not fix
+# Arabic-Indic digits, bidi class AN - measured identical geometry with and without it).
+RANGE_RE = r'(\d[\d.,]*(?:\s*[\u2013\u2014\u2212-]\s*\d[\d.,]*)+)'
+
+
+def bidi(s):
+    # compiled at call time: this module imports re further down
+    return re.sub(RANGE_RE, r'<span class="num-run">\1</span>', str(s))
 
 AR_DIGITS = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
 
@@ -199,7 +212,7 @@ def results_block():
     ]
     out = ['<table class="tbl"><tbody>']
     for k, v in rows:
-        cell = v if str(v).startswith("<span") else esc(v)
+        cell = v if str(v).startswith("<span") else bidi(esc(v))
         out.append(f'<tr><th style="width:230px">{esc(k)}</th><td class="claim">{cell}</td></tr>')
     out.append('</tbody></table>')
     acc = r["balanced_accuracy"] * 100
@@ -309,7 +322,7 @@ def evidence_table():
     for e in evidence:
         out.append(
             f'<tr><td class="mono">{esc(e["id"])}</td><td>{esc(e["species"])}</td><td>{esc(e["modality"])}</td>'
-            f'<td><b>{esc(e["signal"])}</b></td><td class="claim">{esc(e["claim"])}</td>'
+            f'<td><b>{esc(e["signal"])}</b></td><td class="claim">{bidi(esc(e["claim"]))}</td>'
             f'<td><span class="chip" style="background:{color(e["status"])}">{esc(e["status"])}</span></td>'
             f'<td class="mono">{esc(e["source_ids"]).replace(" ", " · ")}</td></tr>'
         )
@@ -322,8 +335,8 @@ def register_table():
         mark = "✓" if r["checked"].strip() == "نعم" else "—"
         out.append(
             f'<tr><td class="mono">{esc(r["id"])}</td><td><b>{esc(r["name"])}</b></td><td>{esc(r["kind"])}</td>'
-            f'<td class="mono">{esc(r["scope"])}</td><td class="claim">{esc(r["license"])}</td>'
-            f'<td class="claim">{esc(r["use"])}</td><td class="mono">{mark}</td></tr>'
+            f'<td class="mono">{bidi(esc(r["scope"]))}</td><td class="claim">{bidi(esc(r["license"]))}</td>'
+            f'<td class="claim">{bidi(esc(r["use"]))}</td><td class="mono">{mark}</td></tr>'
         )
     out.append('</tbody></table></div>')
     return "\n".join(out)
@@ -387,6 +400,7 @@ kpi_html = "\n".join(
 
 # ---------- صفحة الإشارات والأصوات ومعانيها ----------
 SIG_CSS = """
+.num-run{direction:ltr;unicode-bidi:isolate-override}
 :root{--ink:#1d2a24;--muted:#5b6b62;--line:#e3dcc9;--bg:#fbf8f0;--gold:#b8862b}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}
@@ -650,7 +664,7 @@ def signals_page():
     hero = ('<header class="hero"><h1>الإشارات والأصوات ومعانيها</h1>'
             '<p>كل إشارة مسجّلة في هذا المشروع: شكلها، والسياق الذي تظهر فيه، والمعنى الموثق لها، ومصدره، وقوة دليلها. الصفحة تُبنى آلياً من <span class="mono">data/signals.csv</span> و<span class="mono">data/signal_compare.csv</span>، فكل صف هنا يقابل صفاً في جدول الأدلة.</p>'
             f'<div class="meta"><span>{total} إشارة مسجّلة</span>'
-            f'<span>آخر تحديث: {esc(state["updated"][:16].replace("T"," "))}</span>'
+            f'<span>آخر تحديث: {bidi(esc(state["updated"][:16].replace("T"," ")))}</span>'
             '<span><a href="index.html">← الصفحة الرئيسية</a></span>'
             '<span><a href="https://github.com/NxEG/animal-signals">المستودع على GitHub</a></span></div></header>')
     _g = replication_counts()
@@ -671,7 +685,7 @@ def signals_page():
              '<li><b>مُرجّح / مُرجّح جزئياً:</b> دليل غير حاسم، أو قراءة جزئية لسؤال أوسع.</li>'
              '<li><b>وصفي:</b> وصف أدبيات بلا قياس، ويبقى وصفياً حتى يأتي قياس ولو تكرر في عدة مصادر.</li>'
              '<li><b>غير مُثبت / مؤجل / قيد التحقق:</b> ما لا يسنده دليل منشور، أو ما ينتظر مصدراً أو وصولاً.</li>'
-             '</ul><p class="lead">وشدة الحالة لا تحدد درجة الادعاء: درجة كل صف (1–6) تُقرأ من سلّم الادعاء في البروتوكول، وصف قد يكون «مُثبت بحدود» وهو في الدرجة الأولى.</p></section>')
+             '</ul><p class="lead">وشدة الحالة لا تحدد درجة الادعاء: درجة كل صف (<span class="num-run">1–6</span>) تُقرأ من سلّم الادعاء في البروتوكول، وصف قد يكون «مُثبت بحدود» وهو في الدرجة الأولى.</p></section>')
     tops = ('<section><h2>أقوى ما نعرفه عند كل نوع</h2><p class="lead">ثلاثة صفوف لكل نوع، وكل سطر موسوم بنوع القياس: «قياس مستقبِل» حين قيس ما يفعله الحيوان حين يستقبل إشارة، و«ارتباط إنتاج» حين قيس ارتباط شكل الإشارة بسياق إنتاجها بلا مستقبِل مُختبر. وأُعطيت الأولوية للصفوف التي تقيس جهة المستقبِل وللأحدث. الاختيار تحريري لا ترتيب آلي، والمعنى مقطوع في كل سطر ويُقرأ كاملاً في الجدول، ومع كل سطر عدد المصادر التي يقف عليها الصف حتى لا يُقرأ «أقوى ما نعرفه» كأنه معاد القياس.</p>'
             + top_three() + '</section>')
     tested = most_tested()
@@ -760,6 +774,7 @@ PAGE = f"""<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
+.num-run{{direction:ltr;unicode-bidi:isolate-override}}
 :root{{--bg:#fbf7ef;--ink:#12241d;--green:#0f6b4f;--gold:#8a6114;--muted:#46574f;--line:#ded5c1;--card:#fffdf8}}
 *{{box-sizing:border-box}}
 body{{margin:0;background:var(--bg);color:var(--ink);font-family:'Tajawal',system-ui,'Segoe UI',Tahoma,sans-serif;line-height:1.8;font-size:16px}}
@@ -857,7 +872,7 @@ a{{color:#0b5c43;font-weight:600}}
   <h1>{esc(state["project"])}</h1>
   <p class="hero-sub">{esc(state["subtitle"])}</p>
   <div class="meta">
-    <span>آخر تحديث: {esc(state["updated"][:16].replace("T"," "))}</span>
+    <span>آخر تحديث: {bidi(esc(state["updated"][:16].replace("T"," ")))}</span>
     <span>الدورة: {state["cycle"]}</span>
     <span>تجارب حية: صفر</span>
     <span><a href="signals.html" style="color:#f0d9a8">الإشارات والأصوات ومعانيها ←</a></span>
