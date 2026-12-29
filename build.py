@@ -77,6 +77,25 @@ def bidi(s):
     # compiled at call time: this module imports re further down
     return re.sub(RANGE_RE, r'<span class="num-run">\1</span>', str(s))
 
+
+# one pass over the finished document: every numeric range that sits in a text node gets
+# wrapped, wherever it came from - table cells, the signal tree, a heading, a caption.
+# Script/style bodies and already-wrapped runs are protected, so the pass is idempotent and
+# never writes markup into a <script> string or inside a tag.
+_PROT = re.compile(r'(<span class="num-run">.*?</span>|<(?:script|style)\b[^>]*>.*?</(?:script|style)>)',
+                   re.S | re.I)
+
+
+def bidi_html(s):
+    out = []
+    for i, part in enumerate(_PROT.split(str(s))):
+        if i % 2 == 1:
+            out.append(part)
+            continue
+        chunks = re.split(r'(<[^>]*>)', part)
+        out.append(''.join(c if c.startswith('<') else bidi(c) for c in chunks))
+    return ''.join(out)
+
 AR_DIGITS = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
 
 def ar(n):
@@ -368,7 +387,7 @@ def write_log_archive():
         out.append(it["body"])
         out.append("")
     with open(os.path.join(BASE, "docs", "08-log.md"), "w", encoding="utf-8") as f:
-        f.write("\n".join(out))
+        f.write(bidi_html("\n".join(out)))
 
 def log_timeline():
     items = sorted(state["log"], key=lambda x: x["t"], reverse=True)
@@ -985,9 +1004,9 @@ a{{color:#0b5c43;font-weight:600}}
 
 write_log_archive()
 with open(os.path.join(BASE, "index.html"), "w", encoding="utf-8") as f:
-    f.write(PAGE)
+    f.write(bidi_html(PAGE))
 with open(os.path.join(BASE, "signals.html"), "w", encoding="utf-8") as f:
-    f.write(signals_page())
+    f.write(bidi_html(signals_page()))
 # تدقيق إلزامي: لا يُعدّ البناء ناجحاً إذا خالف رقمٌ على الصفحة ملفّه الخام
 _audit = subprocess.run([sys.executable, os.path.join(BASE, "analysis", "audit_page.py")],
                         capture_output=True, text=True)
