@@ -5,6 +5,24 @@ import csv, json, html, os, re, subprocess, sys
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 
+# A count followed by ": " and a second number is not a time - it is a broken sentence
+# ("استُبعد 20: 11 لمشكلة تقنية"). The reader reads it as a clock and it reverses in RTL, so it
+# is caught in the data before it can reach the page.
+_COLON_NUM = re.compile(r"[0-9]{1,3}: [0-9]")
+_bad = []
+for _f in ("evidence.csv", "signals.csv", "register.csv", "sources.csv", "media.csv", "signal_compare.csv"):
+    _p = os.path.join(BASE, "data", _f)
+    if not os.path.exists(_p):
+        continue
+    for _ln, _line in enumerate(open(_p, encoding="utf-8"), 1):
+        for _m in _COLON_NUM.finditer(_line):
+            _bad.append("%s:%d  ...%s..." % (_f, _ln, _line[max(0, _m.start() - 30):_m.end() + 26].strip()))
+if _bad:
+    print("BUILD BLOCKED: نص فيه «رقم: رقم» - النقطتين مكانها غلط، اقفل بقوس أو فاصلة:")
+    for _b in _bad[:6]:
+        print("   " + _b)
+    sys.exit(1)
+
 # الرسمان المحسوبان من الملفات يُعاد توليدهما مع كل بناء، حتى لا يبقى الرسم قديماً
 # بينما الأرقام في الصفحة محدَّثة. وإن غاب matplotlib يُبنى بالملف الموجود بدل أن يتوقف البناء.
 for _script in ("make_fig_status.py", "make_fig_contexts.py", "make_fig_sides.py", "make_fig_replication.py"):
@@ -1022,5 +1040,7 @@ _missing = [n for n in STATIC_FILES if not os.path.exists(os.path.join(BASE, n))
 if _missing:
     print("BUILD BLOCKED: ملفات ثابتة ناقصة: " + ", ".join(_missing))
     sys.exit(1)
+
+
 
 print(f"built | milestones {ms_done}/{ms_total} ({desk_pct:.0f}%) | live 0/{state['live']['total']} | evidence={len(evidence)} | register={len(register)} ({n_lic} licences read) | sources={len(sources)} ({n_full} full / {n_part} partial / {n_title} title-only)")
